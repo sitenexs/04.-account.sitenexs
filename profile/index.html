@@ -244,7 +244,7 @@
             width: 100%; height: 100%; object-fit: cover; display: block;
         }
         .avatar-initials {
-            font-size: 2rem; font-weight: 800; color: var(--text-muted); background: #cbd5e1;
+            font-size: 2.6rem; font-weight: 800; color: #94a3b8; background: #e2e8f0;
             width: 100%; height: 100%; display: grid; place-items: center;
         }
         .create-post-trigger-btn {
@@ -592,6 +592,39 @@
         .close-modal { background: var(--bg-body); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); border: none; }
         .close-modal:hover { background: #fef2f2; color: #ef4444; }
 
+        /* ONBOARDING MODAL ("SIAPKAN PROFIL ANDA") */
+        .onboarding-steps-bar {
+            display: flex; align-items: center; gap: 0.4rem; margin-bottom: 1rem;
+        }
+        .onboarding-step-dot {
+            flex: 1; height: 5px; border-radius: var(--radius-full); background: var(--border-subtle);
+            transition: var(--transition);
+        }
+        .onboarding-step-dot.active { background: var(--primary); }
+        .onboarding-step-dot.done { background: var(--accent); }
+        .onboarding-step-panel { display: none; animation: fadeIn 0.25s ease; }
+        .onboarding-step-panel.active { display: block; }
+        .onboarding-hero-icon {
+            width: 68px; height: 68px; border-radius: 50%; background: var(--primary-light); color: var(--primary);
+            display: flex; align-items: center; justify-content: center; font-size: 1.75rem;
+            margin: 0.25rem auto 0.85rem auto; border: 2px solid rgba(37, 99, 235, 0.15);
+        }
+        .onboarding-avatar-preview {
+            width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+            border: 3px solid var(--primary-light); box-shadow: var(--shadow-md);
+            background: #e2e8f0; margin: 0.25rem auto 0.85rem auto; display: block;
+        }
+        .onboarding-title {
+            font-size: 1.05rem; font-weight: 800; color: var(--text-main); text-align: center; margin-bottom: 0.35rem;
+        }
+        .onboarding-desc {
+            font-size: 0.82rem; color: var(--text-muted); text-align: center; margin-bottom: 1.15rem; line-height: 1.5;
+        }
+        .onboarding-actions {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+            margin-top: 1.15rem; padding-top: 0.85rem; border-top: 1px solid var(--border-subtle);
+        }
+
         /* UPLOAD FOTO POSTINGAN */
         .image-upload-wrapper { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
         .image-upload-label { 
@@ -674,8 +707,8 @@
         <div class="form-group" style="text-align: center; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem;">
             <label class="form-label" style="text-align: left;">Foto Profil Utama</label>
             <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;">
-                <div style="width: 55px; height: 55px; border-radius: 50%; overflow: hidden; background: #cbd5e1; flex-shrink: 0; border: 2px solid var(--border-medium);">
-                    <img id="sidebarAvatarPreview" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://ui-avatars.com/api/?name=User&background=2563eb&color=fff'">
+                <div style="width: 55px; height: 55px; border-radius: 50%; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 2px solid var(--border-medium);">
+                    <img id="sidebarAvatarPreview" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23e2e8f0'/%3E%3Ccircle cx='64' cy='46' r='22' fill='%2394a3b8'/%3E%3Cpath d='M24 114c0-22.1 17.9-40 40-40s40 17.9 40 40' fill='%2394a3b8'/%3E%3C/svg%3E" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 <label for="avatarFileInput" class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.45rem 0.85rem; cursor: pointer; width: 100%;">
                     <i class="fas fa-camera"></i> Ganti Foto Profil
@@ -832,6 +865,75 @@
         </div>
     </div>
 
+    <!-- MODAL ONBOARDING ("SIAPKAN PROFIL ANDA") -->
+    <div class="modal-overlay" id="onboardingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sparkles text-primary"></i> Siapkan Profil Anda</h3>
+                <span id="onboardingStepLabel" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">Langkah 1 dari 3</span>
+            </div>
+
+            <div class="onboarding-steps-bar">
+                <div class="onboarding-step-dot active" id="onboardingDot1"></div>
+                <div class="onboarding-step-dot" id="onboardingDot2"></div>
+                <div class="onboarding-step-dot" id="onboardingDot3"></div>
+            </div>
+
+            <!-- STEP 1: FOTO PROFIL -->
+            <div class="onboarding-step-panel active" id="onboardingStep1">
+                <img id="onboardingAvatarPreview" class="onboarding-avatar-preview" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23e2e8f0'/%3E%3Ccircle cx='64' cy='46' r='22' fill='%2394a3b8'/%3E%3Cpath d='M24 114c0-22.1 17.9-40 40-40s40 17.9 40 40' fill='%2394a3b8'/%3E%3C/svg%3E" alt="Foto Profil">
+                <h4 class="onboarding-title">Tambahkan Foto Profil</h4>
+                <p class="onboarding-desc">Pasang foto profil agar mitra lain di komunitas Sitenexs lebih mudah mengenali Anda.</p>
+                <div style="text-align: center;">
+                    <label for="avatarFileInput" class="btn btn-primary" style="cursor: pointer;">
+                        <i class="fas fa-camera"></i> Pilih Foto Profil
+                    </label>
+                </div>
+                <div class="onboarding-actions">
+                    <button type="button" class="btn btn-secondary" onclick="nextOnboardingStep(2)">Lewati</button>
+                    <button type="button" class="btn btn-primary" onclick="nextOnboardingStep(2)">Lanjut <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- STEP 2: POSTINGAN PERTAMA -->
+            <div class="onboarding-step-panel" id="onboardingStep2">
+                <div class="onboarding-hero-icon"><i class="fas fa-pen-nib"></i></div>
+                <h4 class="onboarding-title">Buat Postingan Pertama Anda</h4>
+                <p class="onboarding-desc">Perkenalkan diri atau usaha Anda di komunitas Sitenexs agar mulai terhubung dengan mitra lain.</p>
+                <form id="onboardingPostForm" onsubmit="submitOnboardingPost(event)">
+                    <div class="form-group">
+                        <input type="text" id="onboardingPostTitle" class="form-control" placeholder="Judul Singkat (Opsional)" style="font-weight: 700;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0.5rem;">
+                        <textarea id="onboardingPostContent" class="form-control" rows="3" placeholder="Halo semuanya! Saya baru bergabung di Sitenexs..." required></textarea>
+                    </div>
+                    <div class="onboarding-actions">
+                        <button type="button" class="btn btn-secondary" onclick="nextOnboardingStep(3)">Lewati</button>
+                        <button type="submit" class="btn btn-primary" id="onboardingPostBtn">
+                            <i class="fas fa-paper-plane"></i> Posting & Lanjut
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- STEP 3: IZINKAN NOTIFIKASI -->
+            <div class="onboarding-step-panel" id="onboardingStep3">
+                <div class="onboarding-hero-icon"><i class="fas fa-bell"></i></div>
+                <h4 class="onboarding-title">Izinkan Notifikasi</h4>
+                <p class="onboarding-desc">Aktifkan notifikasi agar Anda tidak ketinggalan pesan masuk, balasan komentar, maupun panggilan dari mitra.</p>
+                <div style="text-align: center;">
+                    <button type="button" class="btn btn-primary" id="onboardingNotifBtn" onclick="requestOnboardingNotification()">
+                        <i class="fas fa-bell"></i> Izinkan Notifikasi
+                    </button>
+                </div>
+                <div class="onboarding-actions">
+                    <button type="button" class="btn btn-secondary" onclick="finishOnboarding()">Lewati</button>
+                    <button type="button" class="btn btn-primary" onclick="finishOnboarding()">Selesai <i class="fas fa-check"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- DIALOG CROP FOTO PROFIL -->
     <dialog id="avatarCropDialog" class="crop-dialog" aria-labelledby="crop-title">
         <h2 id="crop-title" style="margin-top:0; font-size: 1.1rem; font-weight: 800;">Sesuaikan Foto Profil</h2>
@@ -878,6 +980,8 @@
         const logoBucket = 'business-logos';
         const forumBucket = 'forum-photos';
 
+        const defaultPersonAvatar = "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' fill='%23e2e8f0'/%3E%3Ccircle cx='64' cy='46' r='22' fill='%2394a3b8'/%3E%3Cpath d='M24 114c0-22.1 17.9-40 40-40s40 17.9 40 40' fill='%2394a3b8'/%3E%3C/svg%3E";
+
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const rtdb = getDatabase(app);
@@ -895,6 +999,7 @@
 
         const avatarImg = document.getElementById('profileAvatarImg');
         const sidebarAvatarPreview = document.getElementById('sidebarAvatarPreview');
+        const onboardingAvatarPreview = document.getElementById('onboardingAvatarPreview');
         const avatarInitials = document.getElementById('avatarInitials');
         const avatarFileInput = document.getElementById('avatarFileInput');
 
@@ -911,6 +1016,7 @@
         const myPostsContainer = document.getElementById('myPostsContainer');
 
         const modal = document.getElementById('postModal');
+        const onboardingModal = document.getElementById('onboardingModal');
         const form = document.getElementById('createPostForm');
         const submitBtn = document.getElementById('submitPostBtn');
         const forumCollection = collection(db, "forum_posts");
@@ -934,6 +1040,107 @@
             document.body.style.overflow = '';
             removeImage();
         }
+
+        // ONBOARDING FUNCTIONS ("SIAPKAN PROFIL ANDA")
+        window.openOnboardingModal = function() {
+            if (!onboardingModal) return;
+            window.nextOnboardingStep(1);
+            onboardingModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.nextOnboardingStep = function(step) {
+            const label = document.getElementById('onboardingStepLabel');
+            if (label) label.innerText = `Langkah ${step} dari 3`;
+
+            for (let i = 1; i <= 3; i++) {
+                const panel = document.getElementById(`onboardingStep${i}`);
+                const dot = document.getElementById(`onboardingDot${i}`);
+                if (panel) panel.classList.toggle('active', i === step);
+                if (dot) {
+                    dot.classList.remove('active', 'done');
+                    if (i < step) dot.classList.add('done');
+                    else if (i === step) dot.classList.add('active');
+                }
+            }
+        };
+
+        window.submitOnboardingPost = async function(e) {
+            e.preventDefault();
+            if (!currentUid) return;
+
+            const title = document.getElementById('onboardingPostTitle').value.trim();
+            const content = document.getElementById('onboardingPostContent').value.trim();
+            if (!content) return;
+
+            const btn = document.getElementById('onboardingPostBtn');
+            btn.disabled = true;
+            btn.innerHTML = 'Memposting...';
+
+            try {
+                const nameVal = headerName.innerText || currentUser?.displayName || "Mitra Sitenexs";
+                const verifiedVal = currentUserData ? Boolean(currentUserData.isVerified) : false;
+
+                await addDoc(forumCollection, {
+                    authorUid: currentUid,
+                    penulis: nameVal,
+                    isVerified: verifiedVal,
+                    judul: title,
+                    isi: content,
+                    imageUrl: null,
+                    likes: [],
+                    comments: [],
+                    isPrivate: false,
+                    commentsDisabled: false,
+                    hideStats: false,
+                    createdAt: serverTimestamp()
+                });
+
+                document.getElementById('onboardingPostForm').reset();
+                showToast("Postingan pertama berhasil dibuat!");
+                window.nextOnboardingStep(3);
+            } catch (err) {
+                console.error("Gagal membuat postingan onboarding:", err);
+                showToast("Gagal membuat postingan.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Posting & Lanjut';
+            }
+        };
+
+        window.requestOnboardingNotification = async function() {
+            if (!('Notification' in window)) {
+                showToast("Browser Anda tidak mendukung notifikasi.", "info");
+                window.finishOnboarding();
+                return;
+            }
+            try {
+                const permission = await Notification.requestPermission();
+                if (permission === 'granted') {
+                    showToast("Notifikasi berhasil diaktifkan!");
+                } else {
+                    showToast("Izin notifikasi tidak diberikan.", "info");
+                }
+            } catch (err) {
+                console.error("Gagal meminta izin notifikasi:", err);
+            }
+            window.finishOnboarding();
+        };
+
+        window.finishOnboarding = async function() {
+            if (onboardingModal) {
+                onboardingModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            if (currentUid) {
+                localStorage.setItem(`sitenexs_onboarding_done_${currentUid}`, 'true');
+                try {
+                    await setDoc(doc(db, "users", currentUid), { onboardingCompleted: true }, { merge: true });
+                } catch (err) {
+                    console.error("Gagal menyimpan status onboarding:", err);
+                }
+            }
+        };
 
         window.previewImage = function(event) {
             const file = event.target.files[0];
@@ -1056,10 +1263,9 @@
                 if (filtered.length > 0) {
                     let html = '';
                     filtered.forEach(u => {
-                        const fallbackAv = `https://ui-avatars.com/api/?name=${encodeURIComponent(u.nama)}&background=2563eb&color=fff`;
                         html += `
                             <div class="mention-item" onclick="selectMention('${postId}', '${u.nama.replace(/'/g, "\\'")}')">
-                                <img src="${u.avatar}" onerror="this.src='${fallbackAv}'">
+                                <img src="${u.avatar}" onerror="this.src='${defaultPersonAvatar}'">
                                 <span>${u.nama}</span>
                             </div>
                         `;
@@ -1172,11 +1378,7 @@
         }
 
         function renderAvatar(user) {
-            const name = user.displayName || 'Pengguna';
-            const initials = name.trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
             const profilePhotoUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(user.uid)}/profile-photo?t=${Date.now()}`;
-            
-            const fallbackText = initials || 'S';
 
             avatarImg.onload = () => {
                 avatarImg.hidden = false;
@@ -1184,14 +1386,24 @@
             };
             avatarImg.onerror = () => {
                 avatarImg.hidden = true;
-                avatarInitials.innerHTML = `<span style="font-size: 2rem; font-weight:800; color:#475569;">${fallbackText}</span>`;
+                avatarInitials.innerHTML = `<i class="fas fa-user" style="color: #94a3b8;"></i>`;
                 avatarInitials.hidden = false;
             };
             avatarImg.src = profilePhotoUrl;
-            sidebarAvatarPreview.src = profilePhotoUrl;
+
             sidebarAvatarPreview.onerror = () => {
-                sidebarAvatarPreview.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=2563eb&color=fff`;
+                sidebarAvatarPreview.onerror = null;
+                sidebarAvatarPreview.src = defaultPersonAvatar;
             };
+            sidebarAvatarPreview.src = profilePhotoUrl;
+
+            if (onboardingAvatarPreview) {
+                onboardingAvatarPreview.onerror = () => {
+                    onboardingAvatarPreview.onerror = null;
+                    onboardingAvatarPreview.src = defaultPersonAvatar;
+                };
+                onboardingAvatarPreview.src = profilePhotoUrl;
+            }
         }
 
         async function loadUserData(user) {
@@ -1230,7 +1442,8 @@
                     paketLangganan: 'Basic',
                     email: user.email || '',
                     isVerified: false,
-                    isPro: false
+                    isPro: false,
+                    onboardingCompleted: false
                 };
 
                 if (userDocSnap.exists()) {
@@ -1252,6 +1465,7 @@
                     d.email = data.email || user.email || '';
                     d.isVerified = Boolean(data.isVerified);
                     d.isPro = Boolean(data.isPro) || Boolean(data.lencanaKuning) || Boolean(data.isLencanaKuning);
+                    d.onboardingCompleted = Boolean(data.onboardingCompleted);
                 }
 
                 applyUserPackageTheme(d.paketLangganan);
@@ -1278,7 +1492,7 @@
                     isVerified: d.isVerified,
                     isPro: d.isPro,
                     avatar: `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(user.uid)}/profile-photo?t=${Date.now()}`,
-                    fallbackAvatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(d.namaLengkap)}&background=2563eb&color=fff`
+                    fallbackAvatar: defaultPersonAvatar
                 };
 
                 const logoUrl = `${supabaseUrl}/storage/v1/object/public/${logoBucket}/${encodeURIComponent(user.uid)}/business-logo?t=${Date.now()}`;
@@ -1287,6 +1501,11 @@
                 logoPreviewImg.onerror = () => { logoPreviewImg.src = fallbackLogoUrl; };
 
                 subscribeUserPosts(user.uid);
+
+                const localOnboardingDone = localStorage.getItem(`sitenexs_onboarding_done_${user.uid}`) === 'true';
+                if (!localOnboardingDone && !d.onboardingCompleted) {
+                    openOnboardingModal();
+                }
 
             } catch (err) {
                 console.error("Gagal memuat profil:", err);
@@ -1405,6 +1624,7 @@
                 avatarImg.hidden = false;
                 avatarInitials.hidden = true;
                 sidebarAvatarPreview.src = newPhotoUrl;
+                if (onboardingAvatarPreview) onboardingAvatarPreview.src = newPhotoUrl;
 
                 cropDialog.close();
                 showToast("Foto profil berhasil diperbarui!");
@@ -1607,7 +1827,7 @@
             const commentDisplay = hideStats ? 'Komentar' : `${commentCount > 0 ? commentCount : ''} Komentar`;
 
             const authorPhoto = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(authorUid)}/profile-photo`;
-            const authorFallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(penulis)}&background=2563eb&color=fff`;
+            const authorFallback = defaultPersonAvatar;
             
             const verifiedIcon = `<span class="async-verif-badge" data-uid="${authorUid}"></span>`;
 
@@ -1615,8 +1835,8 @@
             const postImageHtml = data.imageUrl ? `<img src="${data.imageUrl}" alt="Foto Diskusi" class="post-image">` : '';
             const isLiked = Array.isArray(data.likes) && data.likes.includes(currentActiveUid);
 
-            const activeAvatarUrl = currentUserData ? currentUserData.avatar : 'https://ui-avatars.com/api/?name=User&background=cbd5e1&color=fff';
-            const activeFallback = currentUserData ? currentUserData.fallbackAvatar : activeAvatarUrl;
+            const activeAvatarUrl = currentUserData ? currentUserData.avatar : defaultPersonAvatar;
+            const activeFallback = defaultPersonAvatar;
 
             let commentsHtml = '';
             if (!commentsDisabled) {
@@ -1624,7 +1844,7 @@
                     const cDate = c.createdAt ? timeAgo(new Date(c.createdAt)) : 'Baru saja';
                     const cAuthorUid = c.authorUid || 'unknown';
                     const cAvatar = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(cAuthorUid)}/profile-photo`;
-                    const cFallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(c.penulis || 'Mitra')}&background=random&color=fff`;
+                    const cFallback = defaultPersonAvatar;
                     
                     const cVerified = `<span class="async-verif-badge" data-uid="${cAuthorUid}"></span>`;
 
@@ -1860,7 +2080,7 @@
                                 const cDate = c.createdAt ? timeAgo(new Date(c.createdAt)) : 'Baru saja';
                                 const cAuthorUid = c.authorUid || 'unknown';
                                 const cAvatar = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(cAuthorUid)}/profile-photo`;
-                                const cFallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(c.penulis || 'Mitra')}&background=random&color=fff`;
+                                const cFallback = defaultPersonAvatar;
                                 
                                 const cVerified = `<span class="async-verif-badge" data-uid="${cAuthorUid}"></span>`;
 
