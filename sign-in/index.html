@@ -18,9 +18,7 @@
             --text-muted: #64748b;
             --border-light: #cbd5e1;
             --border-focus: #93c5fd;
-            
             --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-            
             --radius-sm: 0.4rem;  
             --radius-md: 0.75rem; 
         }
@@ -217,6 +215,7 @@
         }
         
         .link:hover { text-decoration: underline; }
+        .link:disabled { color: var(--text-muted); cursor: not-allowed; text-decoration: none; }
 
         .btn {
             display: flex;
@@ -335,61 +334,83 @@
     <main class="auth-wrap">
         <section class="card">
             <div class="header-text">
-                <h1 class="brand-text">Selamat Datang</h1>
-                <p class="subtext">Masuk untuk mengelola akun Anda.</p>
+                <h1 class="brand-text" id="cardTitle">Selamat Datang</h1>
+                <p class="subtext" id="cardSubtext">Masuk untuk mengelola akun Anda.</p>
             </div>
 
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="email">Alamat Email</label>
-                    <div class="input-wrap">
-                        <i class="fas fa-envelope icon-left"></i>
-                        <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com" required>
+            <!-- FORM LOGIN UTAMA -->
+            <div id="login-container">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-envelope icon-left"></i>
+                            <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com" required>
+                        </div>
                     </div>
-                </div>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <div class="input-wrap">
-                        <i class="fas fa-lock icon-left"></i>
-                        <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
-                        <button type="button" class="toggle-password" id="togglePassword" aria-label="Tampilkan password">
-                            <i class="fas fa-eye"></i>
-                        </button>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-lock icon-left"></i>
+                            <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Tampilkan password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
                     </div>
+
+                    <div class="row">
+                        <label class="remember">
+                            <input type="checkbox" id="rememberMe" />
+                            Ingat saya
+                        </label>
+                        <button id="reset-password" type="button" class="link">Lupa password?</button>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span id="btnText">Masuk</span>
+                    </button>
+                </form>
+
+                <div class="divider">
+                    <span>Atau</span>
                 </div>
 
-                <div class="row">
-                    <label class="remember">
-                        <input type="checkbox" id="rememberMe" />
-                        Ingat saya
-                    </label>
-                    <button id="reset-password" type="button" class="link">Lupa password?</button>
-                </div>
-
-                <button type="submit" class="btn btn-primary" id="submitBtn">
-                    <span id="btnText">Masuk</span>
+                <button type="button" class="btn btn-google" id="googleBtn">
+                    <svg class="google-icon" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                    <span id="googleBtnText">Lanjutkan dengan Google</span>
                 </button>
-            </form>
-
-            <div class="divider">
-                <span>Atau</span>
             </div>
 
-            <!-- Tombol Google Sign-In Asli & Profesional -->
-            <button type="button" class="btn btn-google" id="googleBtn">
-                <svg class="google-icon" viewBox="0 0 24 24">
-                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                </svg>
-                <span id="googleBtnText">Lanjutkan dengan Google</span>
-            </button>
+            <!-- FORM VERIFIKASI OTP WHATSAPP -->
+            <div id="otp-container" style="display: none;">
+                <div class="form-group">
+                    <label for="otpInput">Kode OTP WhatsApp (6 Digit)</label>
+                    <div class="input-wrap">
+                        <i class="fab fa-whatsapp icon-left" style="color: #10b981;"></i>
+                        <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="letter-spacing: 0.3em; font-weight: 700; text-align: center; font-size: 1rem;">
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="verifyOtpBtn">
+                    <span id="verifyOtpText">Verifikasi & Masuk</span>
+                </button>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                    <button type="button" class="link" id="cancelOtpBtn" style="color: var(--text-muted);">Ganti akun</button>
+                    <button type="button" class="link" id="resendOtpBtn">Kirim ulang kode</button>
+                </div>
+            </div>
 
             <div id="auth-message" role="status" aria-live="polite"></div>
 
-            <div class="alt">
+            <div class="alt" id="registerAlt">
                 Belum punya akun? <a href="https://account.sitenexs.com/register/">Daftar di sini</a>
             </div>
         </section>
@@ -412,6 +433,9 @@
         } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
         
         import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
+
+        // GANTI DENGAN URL CLOUDFLARE WORKER ANDA:
+        const WORKER_URL = 'https://sitenexs-otp.namaakun.workers.dev';
 
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
@@ -436,8 +460,21 @@
         const googleBtnText = document.getElementById('googleBtnText');
         const googleProvider = new GoogleAuthProvider();
 
+        const loginContainer = document.getElementById('login-container');
+        const otpContainer = document.getElementById('otp-container');
+        const otpInput = document.getElementById('otpInput');
+        const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+        const verifyOtpText = document.getElementById('verifyOtpText');
+        const resendOtpBtn = document.getElementById('resendOtpBtn');
+        const cancelOtpBtn = document.getElementById('cancelOtpBtn');
+
         const mainSiteOrigin = 'https://sitenexs.com';
         
+        let pendingUser = null;
+        let pendingPhone = '';
+        let otpSession = { token: '', expiredAt: 0 };
+        let resendTimer = null;
+
         const togglePassword = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('password');
 
@@ -454,14 +491,14 @@
             btnText.textContent = 'Masuk';
         });
 
-        async function checkUserRegistered(user) {
+        async function getUserData(user) {
             try {
                 const userRef = doc(db, 'users', user.uid);
                 const userSnap = await getDoc(userRef);
-                return userSnap.exists();
+                return userSnap.exists() ? userSnap.data() : null;
             } catch (err) {
                 console.error("Gagal memeriksa data user:", err);
-                return false;
+                return null;
             }
         }
 
@@ -478,6 +515,140 @@
             message.textContent = msg;
             message.className = type;
         }
+
+        function completeLoginRedirect(user) {
+            localStorage.setItem('sitenexs_logged_in', 'true');
+            localStorage.setItem('sitenexs_uid', user.uid);
+            localStorage.setItem('sitenexs_show_welcome', 'true');
+            window.location.assign(`https://sitenexs.com/?welcome=true&uid=${user.uid}`);
+        }
+
+        function startResendCooldown(seconds = 60) {
+            clearInterval(resendTimer);
+            resendOtpBtn.disabled = true;
+            let sisa = seconds;
+            resendOtpBtn.textContent = `Kirim ulang (${sisa}d)`;
+            resendTimer = setInterval(() => {
+                sisa--;
+                if (sisa <= 0) {
+                    clearInterval(resendTimer);
+                    resendOtpBtn.disabled = false;
+                    resendOtpBtn.textContent = 'Kirim ulang kode';
+                } else {
+                    resendOtpBtn.textContent = `Kirim ulang (${sisa}d)`;
+                }
+            }, 1000);
+        }
+
+        async function sendWhatsAppOtp() {
+            showMessage('Mengirim kode OTP ke WhatsApp Anda...', 'success');
+            startResendCooldown(60);
+
+            try {
+                const res = await fetch(`${WORKER_URL}/send`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uid: pendingUser.uid,
+                        phone: pendingPhone
+                    })
+                });
+                const data = await res.json();
+                if (data.status) {
+                    otpSession.token = data.token;
+                    otpSession.expiredAt = data.expiredAt;
+                    showMessage(data.message, 'success');
+                } else {
+                    showMessage(data.message, 'error');
+                }
+            } catch (err) {
+                showMessage('Gagal terhubung ke server OTP.', 'error');
+            }
+        }
+
+        async function handlePostAuth(user, userData) {
+            // Sesuaikan dengan nama field nomor WA di database Firestore Anda (misal: noWa, phone, whatsapp, atau noHp)
+            const phone = userData.noWa || userData.phone || userData.whatsapp || userData.noHp || '';
+
+            if (!phone) {
+                // Jika akun belum menyimpan nomor WA, langsung izinkan masuk
+                completeLoginRedirect(user);
+                return;
+            }
+
+            pendingUser = user;
+            pendingPhone = phone;
+
+            // Tampilkan layar verifikasi OTP
+            loginContainer.style.display = 'none';
+            document.getElementById('registerAlt').style.display = 'none';
+            otpContainer.style.display = 'block';
+            document.getElementById('cardTitle').textContent = 'Verifikasi WhatsApp';
+            document.getElementById('cardSubtext').textContent = 'Masukkan 6 digit kode yang dikirim ke WhatsApp Anda.';
+            otpInput.value = '';
+            otpInput.focus();
+
+            await sendWhatsAppOtp();
+        }
+
+        verifyOtpBtn.addEventListener('click', async () => {
+            const code = otpInput.value.trim();
+            if (code.length !== 6) {
+                showMessage('Masukkan 6 digit kode OTP.', 'error');
+                otpInput.focus();
+                return;
+            }
+
+            verifyOtpBtn.disabled = true;
+            verifyOtpText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memeriksa...';
+
+            try {
+                const res = await fetch(`${WORKER_URL}/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uid: pendingUser.uid,
+                        code: code,
+                        token: otpSession.token,
+                        expiredAt: otpSession.expiredAt
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    verifyOtpText.innerHTML = '<i class="fas fa-check"></i> Berhasil';
+                    showMessage('Verifikasi berhasil! Mengalihkan ke Sitenexs...', 'success');
+                    completeLoginRedirect(pendingUser);
+                } else {
+                    showMessage(data.message, 'error');
+                    verifyOtpBtn.disabled = false;
+                    verifyOtpText.textContent = 'Verifikasi & Masuk';
+                }
+            } catch (err) {
+                showMessage('Terjadi kesalahan saat verifikasi OTP.', 'error');
+                verifyOtpBtn.disabled = false;
+                verifyOtpText.textContent = 'Verifikasi & Masuk';
+            }
+        });
+
+        resendOtpBtn.addEventListener('click', sendWhatsAppOtp);
+
+        cancelOtpBtn.addEventListener('click', async () => {
+            await signOut(auth);
+            pendingUser = null;
+            pendingPhone = '';
+            otpContainer.style.display = 'none';
+            loginContainer.style.display = 'block';
+            document.getElementById('registerAlt').style.display = 'block';
+            document.getElementById('cardTitle').textContent = 'Selamat Datang';
+            document.getElementById('cardSubtext').textContent = 'Masuk untuk mengelola akun Anda.';
+            message.className = '';
+            message.textContent = '';
+            submitButton.disabled = false;
+            btnText.textContent = 'Masuk';
+            googleBtn.disabled = false;
+            googleBtnText.textContent = 'Lanjutkan dengan Google';
+        });
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
@@ -500,9 +671,9 @@
                 );
                 
                 const user = userCredential.user;
+                const userData = await getUserData(user);
 
-                const isRegistered = await checkUserRegistered(user);
-                if (!isRegistered) {
+                if (!userData) {
                     await signOut(auth);
                     showMessage('Anda belum mempunyai akun, silahkan mendaftar dulu', 'error');
                     setTimeout(() => {
@@ -511,12 +682,7 @@
                     return;
                 }
 
-                localStorage.setItem('sitenexs_logged_in', 'true');
-                localStorage.setItem('sitenexs_uid', user.uid);
-                localStorage.setItem('sitenexs_show_welcome', 'true');
-
-                btnText.innerHTML = '<i class="fas fa-check"></i> Berhasil';
-                window.location.assign(`https://sitenexs.com/?welcome=true&uid=${user.uid}`);
+                await handlePostAuth(user, userData);
 
             } catch (error) {
                 const messages = {
@@ -543,10 +709,9 @@
                 const result = await signInWithPopup(auth, googleProvider);
                 const user = result.user;
 
-                const isRegistered = await checkUserRegistered(user);
+                const userData = await getUserData(user);
                 
-                if (!isRegistered) {
-                    // Hapus akun dari Firebase Authentication agar tidak tersimpan jika belum mendaftar
+                if (!userData) {
                     await deleteUser(user).catch(async () => {
                         await signOut(auth);
                     });
@@ -558,14 +723,8 @@
                     return;
                 }
 
-                localStorage.setItem('sitenexs_logged_in', 'true');
-                localStorage.setItem('sitenexs_uid', user.uid);
-                localStorage.setItem('sitenexs_show_welcome', 'true');
+                await handlePostAuth(user, userData);
 
-                googleBtnText.innerHTML = 'Berhasil';
-                showMessage('Login berhasil! Mengalihkan ke Sitenexs...', 'success');
-
-                window.location.assign(`https://sitenexs.com/?welcome=true&uid=${user.uid}`);
             } catch (error) {
                 console.error("Google Popup Error:", error);
                 googleBtn.disabled = false;
