@@ -240,6 +240,15 @@
             background: var(--primary-dark);
         }
 
+        .btn-whatsapp {
+            background: #10b981;
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover:not(:disabled) {
+            background: #059669;
+        }
+
         .btn-google {
             background: #ffffff;
             color: #3c4043;
@@ -254,11 +263,6 @@
             background: #f8f9fa;
             border-color: #d2d5dc;
             box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.15), 0 4px 8px 3px rgba(60, 64, 67, 0.05);
-        }
-
-        .btn-google:active:not(:disabled) {
-            background: #f1f3f4;
-            box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.3);
         }
 
         .google-icon {
@@ -338,7 +342,7 @@
                 <p class="subtext" id="cardSubtext">Masuk untuk mengelola akun Anda.</p>
             </div>
 
-            <!-- FORM LOGIN UTAMA -->
+            <!-- LANGKAH 1: FORM LOGIN UTAMA -->
             <div id="login-container">
                 <form id="login-form">
                     <div class="form-group">
@@ -388,23 +392,38 @@
                 </button>
             </div>
 
-            <!-- FORM VERIFIKASI OTP WHATSAPP -->
+            <!-- LANGKAH 2: INPUT NOMOR WHATSAPP & VERIFIKASI KODE OTP -->
             <div id="otp-container" style="display: none;">
                 <div class="form-group">
-                    <label for="otpInput">Kode OTP WhatsApp (6 Digit)</label>
+                    <label for="waPhoneInput">Nomor WhatsApp</label>
                     <div class="input-wrap">
                         <i class="fab fa-whatsapp icon-left" style="color: #10b981;"></i>
-                        <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="letter-spacing: 0.3em; font-weight: 700; text-align: center; font-size: 1rem;">
+                        <input id="waPhoneInput" type="tel" inputmode="tel" placeholder="Contoh: 085177137899" required>
                     </div>
                 </div>
 
-                <button type="button" class="btn btn-primary" id="verifyOtpBtn">
-                    <span id="verifyOtpText">Verifikasi & Masuk</span>
+                <button type="button" class="btn btn-whatsapp" id="sendOtpBtn">
+                    <i class="fab fa-whatsapp"></i>
+                    <span id="sendOtpText">Kirim Kode OTP</span>
                 </button>
 
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                <!-- Kotak input 6 digit muncul setelah tombol Kirim Kode OTP diklik -->
+                <div id="otp-code-section" style="display: none; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-light);">
+                    <div class="form-group">
+                        <label for="otpInput">Masukkan 6 Digit Kode OTP</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-key icon-left"></i>
+                            <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="letter-spacing: 0.3em; font-weight: 700; text-align: center; font-size: 1rem;">
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="verifyOtpBtn">
+                        <span id="verifyOtpText">Verifikasi & Masuk</span>
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 1rem;">
                     <button type="button" class="link" id="cancelOtpBtn" style="color: var(--text-muted);">Ganti akun</button>
-                    <button type="button" class="link" id="resendOtpBtn">Kirim ulang kode</button>
                 </div>
             </div>
 
@@ -434,7 +453,6 @@
         
         import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
-        // GANTI DENGAN URL CLOUDFLARE WORKER ANDA:
         const WORKER_URL = 'https://sitenexs-otp.sitenexs.workers.dev';
 
         const firebaseConfig = {
@@ -462,16 +480,18 @@
 
         const loginContainer = document.getElementById('login-container');
         const otpContainer = document.getElementById('otp-container');
+        const waPhoneInput = document.getElementById('waPhoneInput');
+        const sendOtpBtn = document.getElementById('sendOtpBtn');
+        const sendOtpText = document.getElementById('sendOtpText');
+        const otpCodeSection = document.getElementById('otp-code-section');
         const otpInput = document.getElementById('otpInput');
         const verifyOtpBtn = document.getElementById('verifyOtpBtn');
         const verifyOtpText = document.getElementById('verifyOtpText');
-        const resendOtpBtn = document.getElementById('resendOtpBtn');
         const cancelOtpBtn = document.getElementById('cancelOtpBtn');
 
         const mainSiteOrigin = 'https://sitenexs.com';
         
         let pendingUser = null;
-        let pendingPhone = '';
         let otpSession = { token: '', expiredAt: 0 };
         let resendTimer = null;
 
@@ -525,24 +545,51 @@
 
         function startResendCooldown(seconds = 60) {
             clearInterval(resendTimer);
-            resendOtpBtn.disabled = true;
+            sendOtpBtn.disabled = true;
             let sisa = seconds;
-            resendOtpBtn.textContent = `Kirim ulang (${sisa}d)`;
+            sendOtpText.textContent = `Kirim Ulang (${sisa}d)`;
             resendTimer = setInterval(() => {
                 sisa--;
                 if (sisa <= 0) {
                     clearInterval(resendTimer);
-                    resendOtpBtn.disabled = false;
-                    resendOtpBtn.textContent = 'Kirim ulang kode';
+                    sendOtpBtn.disabled = false;
+                    sendOtpText.textContent = 'Kirim Ulang Kode OTP';
                 } else {
-                    resendOtpBtn.textContent = `Kirim ulang (${sisa}d)`;
+                    sendOtpText.textContent = `Kirim Ulang (${sisa}d)`;
                 }
             }, 1000);
         }
 
-        async function sendWhatsAppOtp() {
-            showMessage('Mengirim kode OTP ke WhatsApp Anda...', 'success');
-            startResendCooldown(60);
+        // Tampilkan form input nomor WhatsApp setelah login Email/Google berhasil
+        function showWhatsAppInputStep(user, userData) {
+            pendingUser = user;
+            const savedPhone = userData.noWa || userData.phone || userData.whatsapp || userData.noHp || '';
+
+            loginContainer.style.display = 'none';
+            document.getElementById('registerAlt').style.display = 'none';
+            otpContainer.style.display = 'block';
+            otpCodeSection.style.display = 'none';
+            
+            document.getElementById('cardTitle').textContent = 'Verifikasi WhatsApp';
+            document.getElementById('cardSubtext').textContent = 'Masukkan nomor WhatsApp aktif Anda untuk menerima kode OTP.';
+            
+            waPhoneInput.value = savedPhone;
+            waPhoneInput.focus();
+            message.className = '';
+            message.textContent = '';
+        }
+
+        // Tombol Kirim Kode OTP ke WhatsApp
+        sendOtpBtn.addEventListener('click', async () => {
+            const phone = waPhoneInput.value.trim();
+            if (phone.length < 9) {
+                showMessage('Masukkan nomor WhatsApp yang valid.', 'error');
+                waPhoneInput.focus();
+                return;
+            }
+
+            sendOtpBtn.disabled = true;
+            sendOtpText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim OTP...';
 
             try {
                 const res = await fetch(`${WORKER_URL}/send`, {
@@ -550,47 +597,32 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         uid: pendingUser.uid,
-                        phone: pendingPhone
+                        phone: phone
                     })
                 });
                 const data = await res.json();
+
                 if (data.status) {
                     otpSession.token = data.token;
                     otpSession.expiredAt = data.expiredAt;
+                    otpCodeSection.style.display = 'block';
+                    otpInput.value = '';
+                    otpInput.focus();
                     showMessage(data.message, 'success');
+                    startResendCooldown(60);
                 } else {
                     showMessage(data.message, 'error');
+                    sendOtpBtn.disabled = false;
+                    sendOtpText.textContent = 'Kirim Kode OTP';
                 }
             } catch (err) {
-                showMessage('Gagal terhubung ke server OTP.', 'error');
+                showMessage('Gagal terhubung ke server OTP. Pastikan Cloudflare Worker aktif.', 'error');
+                sendOtpBtn.disabled = false;
+                sendOtpText.textContent = 'Kirim Kode OTP';
             }
-        }
+        });
 
-        async function handlePostAuth(user, userData) {
-            // Sesuaikan dengan nama field nomor WA di database Firestore Anda (misal: noWa, phone, whatsapp, atau noHp)
-            const phone = userData.noWa || userData.phone || userData.whatsapp || userData.noHp || '';
-
-            if (!phone) {
-                // Jika akun belum menyimpan nomor WA, langsung izinkan masuk
-                completeLoginRedirect(user);
-                return;
-            }
-
-            pendingUser = user;
-            pendingPhone = phone;
-
-            // Tampilkan layar verifikasi OTP
-            loginContainer.style.display = 'none';
-            document.getElementById('registerAlt').style.display = 'none';
-            otpContainer.style.display = 'block';
-            document.getElementById('cardTitle').textContent = 'Verifikasi WhatsApp';
-            document.getElementById('cardSubtext').textContent = 'Masukkan 6 digit kode yang dikirim ke WhatsApp Anda.';
-            otpInput.value = '';
-            otpInput.focus();
-
-            await sendWhatsAppOtp();
-        }
-
+        // Tombol Verifikasi 6 Digit Kode OTP
         verifyOtpBtn.addEventListener('click', async () => {
             const code = otpInput.value.trim();
             if (code.length !== 6) {
@@ -631,13 +663,12 @@
             }
         });
 
-        resendOtpBtn.addEventListener('click', sendWhatsAppOtp);
-
         cancelOtpBtn.addEventListener('click', async () => {
+            clearInterval(resendTimer);
             await signOut(auth);
             pendingUser = null;
-            pendingPhone = '';
             otpContainer.style.display = 'none';
+            otpCodeSection.style.display = 'none';
             loginContainer.style.display = 'block';
             document.getElementById('registerAlt').style.display = 'block';
             document.getElementById('cardTitle').textContent = 'Selamat Datang';
@@ -648,6 +679,8 @@
             btnText.textContent = 'Masuk';
             googleBtn.disabled = false;
             googleBtnText.textContent = 'Lanjutkan dengan Google';
+            sendOtpBtn.disabled = false;
+            sendOtpText.textContent = 'Kirim Kode OTP';
         });
 
         form.addEventListener('submit', async (event) => {
@@ -682,7 +715,7 @@
                     return;
                 }
 
-                await handlePostAuth(user, userData);
+                showWhatsAppInputStep(user, userData);
 
             } catch (error) {
                 const messages = {
@@ -723,7 +756,7 @@
                     return;
                 }
 
-                await handlePostAuth(user, userData);
+                showWhatsAppInputStep(user, userData);
 
             } catch (error) {
                 console.error("Google Popup Error:", error);
