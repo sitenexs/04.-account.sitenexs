@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verifikasi WhatsApp - Sitenexs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-body: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #cbd5e1;
+            --border-focus: #93c5fd;
+            --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+            --radius-sm: 0.4rem;
+            --radius-md: 0.75rem;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.2s; }
+        button, input { font: inherit; outline: none; border: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topbar {
+            width: min(900px, calc(100% - 2rem));
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border-light);
+        }
+
+        .brand-text {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.01em;
+        }
+
+        .auth-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 360px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-md);
+            padding: 2rem 1.75rem;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .header-text { text-align: center; margin-bottom: 1.5rem; }
+
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtext {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .form-group { margin-bottom: 1rem; }
+
+        label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .input-wrap { position: relative; }
+
+        .input-wrap i.icon-left {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        input {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 0.6rem 0.8rem 0.6rem 2.2rem;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--border-focus);
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+
+        .btn-whatsapp { background: #10b981; color: #fff; }
+        .btn-whatsapp:hover:not(:disabled) { background: #059669; }
+
+        .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .link {
+            color: var(--text-muted);
+            font-weight: 600;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .link:hover { color: var(--primary); text-decoration: underline; }
+
+        #auth-message {
+            margin-top: 1rem;
+            padding: 0.6rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            display: none;
+            text-align: center;
+        }
+
+        #auth-message.error {
+            display: block;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        #auth-message.success {
+            display: block;
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a href="https://sitenexs.com/" class="brand">
+            <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo" class="brand-mark" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=28&rounded=true';">
+            <span class="brand-text">Sitenexs</span>
+        </a>
+    </header>
+
+    <main class="auth-wrap">
+        <section class="card">
+            <div class="header-text">
+                <h1 class="brand-text">Verifikasi WhatsApp</h1>
+                <p class="subtext">Verifikasi nomor WhatsApp satu kali untuk mengamankan akun Anda.</p>
+            </div>
+
+            <div id="loading-state" style="text-align: center; padding: 1.5rem 0; color: var(--text-muted); font-size: 0.85rem;">
+                <i class="fas fa-spinner fa-spin"></i> Memeriksa status akun...
+            </div>
+
+            <div id="verify-container" style="display: none;">
+                <div class="form-group">
+                    <label for="waPhoneInput">Nomor WhatsApp Aktif</label>
+                    <div class="input-wrap">
+                        <i class="fab fa-whatsapp icon-left" style="color: #10b981;"></i>
+                        <input id="waPhoneInput" type="tel" inputmode="tel" placeholder="Contoh: 085177137899" required>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-whatsapp" id="sendOtpBtn">
+                    <i class="fab fa-whatsapp"></i>
+                    <span id="sendOtpText">Kirim Kode OTP</span>
+                </button>
+
+                <div id="otp-code-section" style="display: none; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-light);">
+                    <div class="form-group">
+                        <label for="otpInput">Masukkan 6 Digit Kode OTP</label>
+                        <div class="input-wrap">
+                            <i class="fas fa-key icon-left"></i>
+                            <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="letter-spacing: 0.3em; font-weight: 700; text-align: center; font-size: 1rem;">
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="verifyOtpBtn">
+                        <span id="verifyOtpText">Verifikasi & Lanjutkan</span>
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 1.25rem;">
+                    <button type="button" class="link" id="logoutBtn">Keluar / Ganti Akun</button>
+                </div>
+            </div>
+
+            <div id="auth-message" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
+        import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
+        import { getFirestore, doc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
+
+        const WORKER_URL = 'https://sitenexs-otp.sitenexs.workers.dev';
+        const SIGNIN_URL = 'https://account.sitenexs.com/sign-in/';
+
+        const firebaseConfig = {
+            apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
+            authDomain: 'sitenexs-62919.firebaseapp.com',
+            projectId: 'sitenexs-62919',
+            storageBucket: 'sitenexs-62919.firebasestorage.app',
+            messagingSenderId: '1060348110644',
+            appId: '1:1060348110644:web:e45af14d5f26a9cf8e6761',
+            measurementId: 'G-C7YL0Q7YRQ'
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const loadingState = document.getElementById('loading-state');
+        const verifyContainer = document.getElementById('verify-container');
+        const waPhoneInput = document.getElementById('waPhoneInput');
+        const sendOtpBtn = document.getElementById('sendOtpBtn');
+        const sendOtpText = document.getElementById('sendOtpText');
+        const otpCodeSection = document.getElementById('otp-code-section');
+        const otpInput = document.getElementById('otpInput');
+        const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+        const verifyOtpText = document.getElementById('verifyOtpText');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const message = document.getElementById('auth-message');
+
+        let currentUser = null;
+        let verifiedPhone = '';
+        let otpSession = { token: '', expiredAt: 0 };
+        let resendTimer = null;
+
+        function showMessage(msg, type = 'error') {
+            message.textContent = msg;
+            message.className = type;
+        }
+
+        function redirectToMainApp(uid) {
+            localStorage.setItem('sitenexs_logged_in', 'true');
+            localStorage.setItem('sitenexs_uid', uid);
+            localStorage.setItem('sitenexs_show_welcome', 'true');
+            window.location.assign(`https://sitenexs.com/?welcome=true&uid=${uid}`);
+        }
+
+        function startResendCooldown(seconds = 60) {
+            clearInterval(resendTimer);
+            sendOtpBtn.disabled = true;
+            let sisa = seconds;
+            sendOtpText.textContent = `Kirim Ulang (${sisa}d)`;
+            resendTimer = setInterval(() => {
+                sisa--;
+                if (sisa <= 0) {
+                    clearInterval(resendTimer);
+                    sendOtpBtn.disabled = false;
+                    sendOtpText.textContent = 'Kirim Ulang Kode OTP';
+                } else {
+                    sendOtpText.textContent = `Kirim Ulang (${sisa}d)`;
+                }
+            }, 1000);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.assign(SIGNIN_URL);
+                return;
+            }
+
+            currentUser = user;
+            try {
+                const userSnap = await getDoc(doc(db, 'users', user.uid));
+                if (!userSnap.exists()) {
+                    await signOut(auth);
+                    window.location.assign(SIGNIN_URL);
+                    return;
+                }
+
+                const userData = userSnap.data();
+                if (userData.waVerified === true) {
+                    redirectToMainApp(user.uid);
+                    return;
+                }
+
+                const savedPhone = userData.noWa || userData.phone || userData.whatsapp || userData.noHp || '';
+                waPhoneInput.value = savedPhone;
+                loadingState.style.display = 'none';
+                verifyContainer.style.display = 'block';
+                waPhoneInput.focus();
+            } catch (err) {
+                loadingState.style.display = 'none';
+                verifyContainer.style.display = 'block';
+                showMessage('Gagal memuat data akun.', 'error');
+            }
+        });
+
+        sendOtpBtn.addEventListener('click', async () => {
+            const phone = waPhoneInput.value.trim();
+            if (phone.length < 9) {
+                showMessage('Masukkan nomor WhatsApp yang valid.', 'error');
+                waPhoneInput.focus();
+                return;
+            }
+
+            sendOtpBtn.disabled = true;
+            sendOtpText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim OTP...';
+
+            try {
+                const res = await fetch(`${WORKER_URL}/send`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uid: currentUser.uid,
+                        phone: phone
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    verifiedPhone = phone;
+                    otpSession.token = data.token;
+                    otpSession.expiredAt = data.expiredAt;
+                    otpCodeSection.style.display = 'block';
+                    otpInput.value = '';
+                    otpInput.focus();
+                    showMessage(data.message, 'success');
+                    startResendCooldown(60);
+                } else {
+                    showMessage(data.message, 'error');
+                    sendOtpBtn.disabled = false;
+                    sendOtpText.textContent = 'Kirim Kode OTP';
+                }
+            } catch (err) {
+                showMessage('Gagal terhubung ke server OTP.', 'error');
+                sendOtpBtn.disabled = false;
+                sendOtpText.textContent = 'Kirim Kode OTP';
+            }
+        });
+
+        verifyOtpBtn.addEventListener('click', async () => {
+            const code = otpInput.value.trim();
+            if (code.length !== 6) {
+                showMessage('Masukkan 6 digit kode OTP.', 'error');
+                otpInput.focus();
+                return;
+            }
+
+            verifyOtpBtn.disabled = true;
+            verifyOtpText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memeriksa...';
+
+            try {
+                const res = await fetch(`${WORKER_URL}/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uid: currentUser.uid,
+                        code: code,
+                        token: otpSession.token,
+                        expiredAt: otpSession.expiredAt
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    // Simpan status terverifikasi dan nomor WA ke Firestore
+                    await updateDoc(doc(db, 'users', currentUser.uid), {
+                        noWa: verifiedPhone,
+                        waVerified: true
+                    });
+
+                    verifyOtpText.innerHTML = '<i class="fas fa-check"></i> Berhasil';
+                    showMessage('Nomor WhatsApp terverifikasi! Mengalihkan...', 'success');
+                    redirectToMainApp(currentUser.uid);
+                } else {
+                    showMessage(data.message, 'error');
+                    verifyOtpBtn.disabled = false;
+                    verifyOtpText.textContent = 'Verifikasi & Lanjutkan';
+                }
+            } catch (err) {
+                showMessage('Terjadi kesalahan saat menyimpan verifikasi.', 'error');
+                verifyOtpBtn.disabled = false;
+                verifyOtpText.textContent = 'Verifikasi & Lanjutkan';
+            }
+        });
+
+        logoutBtn.addEventListener('click', async () => {
+            clearInterval(resendTimer);
+            await signOut(auth);
+            window.location.assign(SIGNIN_URL);
+        });
+    </script>
+</body>
+</html>
