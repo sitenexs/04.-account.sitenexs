@@ -329,15 +329,15 @@
         <section class="card">
             <div class="header-text">
                 <h1 class="brand-text">Selamat Datang</h1>
-                <p class="subtext">Masuk untuk mengelola akun Anda.</p>
+                <p class="subtext">Masuk dengan Email atau Nomor / Username WA.</p>
             </div>
 
             <form id="login-form">
                 <div class="form-group">
-                    <label for="email">Alamat Email</label>
+                    <label for="loginIdentifier">Email atau Nomor / Username WA</label>
                     <div class="input-wrap">
-                        <i class="fas fa-envelope icon-left"></i>
-                        <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com" required>
+                        <i class="fas fa-user icon-left"></i>
+                        <input id="loginIdentifier" type="text" autocomplete="username" placeholder="email@contoh.com atau 0851xxx / username" required>
                     </div>
                 </div>
 
@@ -403,10 +403,16 @@
             deleteUser
         } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
         
-        import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
-
-        // URL halaman verifikasi WhatsApp terpisah:
-        const VERIFY_WA_URL = 'https://account.sitenexs.com/verify/';
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            collection,
+            query,
+            where,
+            getDocs,
+            limit
+        } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
@@ -426,6 +432,7 @@
         const message = document.getElementById('auth-message');
         const submitButton = document.getElementById('submitBtn');
         const btnText = document.getElementById('btnText');
+        const loginIdentifierInput = document.getElementById('loginIdentifier');
         
         const googleBtn = document.getElementById('googleBtn');
         const googleBtnText = document.getElementById('googleBtnText');
@@ -460,6 +467,65 @@
             }
         }
 
+        // Mencari email akun berdasarkan input Email, Username WA, atau Nomor WA
+        async function resolveEmailFromIdentifier(rawInput) {
+            const trimmed = rawInput.trim();
+            if (!trimmed) return null;
+
+            // Jika format email langsung kembalikan
+            if (trimmed.includes('@') && !trimmed.startsWith('@')) {
+                return trimmed;
+            }
+
+            const usersRef = collection(db, 'users');
+            const cleanUsername = trimmed.replace(/^@/, '').toLowerCase();
+            const digitsOnly = trimmed.replace(/\D/g, '');
+
+            // Cek jika input merupakan nomor WhatsApp / Telepon
+            if (digitsOnly.length >= 7 && /^[\d+\s()-]+$/.test(trimmed)) {
+                const normalized62 = digitsOnly.startsWith('0')
+                    ? '62' + digitsOnly.slice(1)
+                    : (digitsOnly.startsWith('8') ? '62' + digitsOnly : digitsOnly);
+                const localZero = normalized62.startsWith('62')
+                    ? '0' + normalized62.slice(2)
+                    : digitsOnly;
+
+                const phoneCandidates = [...new Set([
+                    normalized62,
+                    `+${normalized62}`,
+                    localZero,
+                    digitsOnly,
+                    trimmed
+                ])];
+
+                for (const field of ['noWa', 'noTelepon']) {
+                    const qPhone = query(usersRef, where(field, 'in', phoneCandidates.slice(0, 10)), limit(1));
+                    const snap = await getDocs(qPhone);
+                    if (!snap.empty && snap.docs[0].data().email) {
+                        return snap.docs[0].data().email;
+                    }
+                }
+            }
+
+            // Cek berdasarkan username WA / username akun
+            const usernameCandidates = [...new Set([
+                trimmed,
+                trimmed.toLowerCase(),
+                cleanUsername,
+                `@${cleanUsername}`
+            ])];
+
+            for (const field of ['username', 'waUsername']) {
+                const qUser = query(usersRef, where(field, 'in', usernameCandidates), limit(1));
+                const snap = await getDocs(qUser);
+                if (!snap.empty && snap.docs[0].data().email) {
+                    return snap.docs[0].data().email;
+                }
+            }
+
+            return null;
+        }
+
         onAuthStateChanged(auth, (user) => {
             if (window.parent !== window) {
                 window.parent.postMessage({
@@ -474,18 +540,11 @@
             message.className = type;
         }
 
-        function handlePostAuthRedirect(user, userData) {
-            // Cek apakah nomor WA sudah terverifikasi di Firestore
-            if (userData.waVerified === true) {
-                localStorage.setItem('sitenexs_logged_in', 'true');
-                localStorage.setItem('sitenexs_uid', user.uid);
-                localStorage.setItem('sitenexs_show_welcome', 'true');
-                window.location.assign(`https://sitenexs.com/?welcome=true&uid=${user.uid}`);
-            } else {
-                // Belum terverifikasi -> arahkan ke halaman verifikasi WA terpisah
-                showMessage('Mengalihkan ke halaman verifikasi WhatsApp...', 'success');
-                window.location.assign(VERIFY_WA_URL);
-            }
+        function handlePostAuthRedirect(user) {
+            localStorage.setItem('sitenexs_logged_in', 'true');
+            localStorage.setItem('sitenexs_uid', user.uid);
+            localStorage.setItem('sitenexs_show_welcome', 'true');
+            window.location.assign(`https://sitenexs.com/?welcome=true&uid=${user.uid}`);
         }
 
         form.addEventListener('submit', async (event) => {
@@ -501,10 +560,18 @@
                     : browserSessionPersistence;
                 
                 await setPersistence(auth, persistence);
+
+                const resolvedEmail = await resolveEmailFromIdentifier(loginIdentifierInput.value);
+                if (!resolvedEmail) {
+                    showMessage('Akun dengan email, nomor WA, atau username tersebut tidak ditemukan.', 'error');
+                    submitButton.disabled = false;
+                    btnText.textContent = 'Masuk';
+                    return;
+                }
                 
                 const userCredential = await signInWithEmailAndPassword(
                     auth,
-                    document.getElementById('email').value.trim(),
+                    resolvedEmail,
                     document.getElementById('password').value
                 );
                 
@@ -520,12 +587,12 @@
                     return;
                 }
 
-                handlePostAuthRedirect(user, userData);
+                handlePostAuthRedirect(user);
 
             } catch (error) {
                 const messages = {
-                    'auth/invalid-credential': 'Email atau password salah.',
-                    'auth/invalid-email': 'Masukkan alamat email yang valid.',
+                    'auth/invalid-credential': 'Email / Username WA atau password salah.',
+                    'auth/invalid-email': 'Format email atau akun tidak valid.',
                     'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.',
                     'auth/network-request-failed': 'Koneksi bermasalah. Periksa internet Anda.'
                 };
@@ -561,7 +628,7 @@
                     return;
                 }
 
-                handlePostAuthRedirect(user, userData);
+                handlePostAuthRedirect(user);
 
             } catch (error) {
                 console.error("Google Popup Error:", error);
@@ -578,16 +645,21 @@
         });
 
         document.getElementById('reset-password').addEventListener('click', async () => {
-            const email = document.getElementById('email').value.trim();
-            if (!email) {
-                showMessage('Masukkan email Anda terlebih dahulu untuk reset password.', 'error');
-                document.getElementById('email').focus();
+            const rawIdentifier = loginIdentifierInput.value.trim();
+            if (!rawIdentifier) {
+                showMessage('Masukkan email atau nomor/username WA Anda terlebih dahulu untuk reset password.', 'error');
+                loginIdentifierInput.focus();
                 return;
             }
 
             try {
+                const email = await resolveEmailFromIdentifier(rawIdentifier);
+                if (!email) {
+                    showMessage('Email atau username WA tidak terdaftar.', 'error');
+                    return;
+                }
                 await sendPasswordResetEmail(auth, email);
-                showMessage('Tautan reset password telah dikirim ke email Anda.', 'success');
+                showMessage(`Tautan reset password telah dikirim ke ${email}.`, 'success');
             } catch (error) {
                 const messages = {
                     'auth/invalid-email': 'Masukkan alamat email yang valid.',
