@@ -12,14 +12,16 @@
         :root {
             --primary: #2563eb;
             --primary-dark: #1d4ed8;
+            --wa-green: #10b981;
+            --wa-green-dark: #059669;
             --bg-body: #f1f5f9;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-light: #cbd5e1;
             --border-focus: #93c5fd;
             --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-            --radius-sm: 0.4rem;
-            --radius-md: 0.75rem;
+            --radius-sm: 0.5rem;
+            --radius-md: 0.85rem;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,7 +37,7 @@
         }
 
         a { text-decoration: none; color: inherit; transition: 0.2s; }
-        button, input { font: inherit; outline: none; border: none; }
+        button, input, select { font: inherit; outline: none; border: none; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -85,7 +87,7 @@
 
         .card {
             width: 100%;
-            max-width: 360px;
+            max-width: 390px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
             box-shadow: var(--shadow-card);
@@ -94,55 +96,155 @@
             animation: fadeIn 0.4s ease-out forwards;
         }
 
+        .wa-badge {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 0.85rem;
+            border-radius: 50%;
+            background: #ecfdf5;
+            color: var(--wa-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid #a7f3d0;
+        }
+
         .header-text { text-align: center; margin-bottom: 1.5rem; }
 
         h1 {
             font-size: 1.35rem;
             font-weight: 700;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
         .subtext {
             color: var(--text-muted);
             font-size: 0.8rem;
-            line-height: 1.4;
+            line-height: 1.45;
         }
 
         .form-group { margin-bottom: 1rem; }
 
         label {
             display: block;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.4rem;
             font-size: 0.75rem;
             font-weight: 600;
             color: #475569;
         }
 
-        .input-wrap { position: relative; }
-
-        .input-wrap i.icon-left {
-            position: absolute;
-            left: 0.85rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #94a3b8;
-            font-size: 0.85rem;
-        }
-
-        input {
-            width: 100%;
+        /* Input Nomor Telepon Internasional Terpadu */
+        .phone-group {
+            display: flex;
+            align-items: stretch;
             background: #ffffff;
             border: 1px solid var(--border-light);
             border-radius: var(--radius-sm);
-            padding: 0.6rem 0.8rem 0.6rem 2.2rem;
-            font-size: 0.85rem;
-            color: var(--text-main);
+            overflow: hidden;
             transition: all 0.2s ease;
         }
 
-        input:focus {
+        .phone-group:hover {
+            border-color: #94a3b8;
+        }
+
+        .phone-group:focus-within {
             border-color: var(--primary);
             box-shadow: 0 0 0 3px var(--border-focus);
+        }
+
+        .country-select-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border-right: 1px solid var(--border-light);
+            padding: 0 0.65rem;
+            min-width: 105px;
+        }
+
+        .country-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background: transparent;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            padding-right: 1.1rem;
+            width: 100%;
+        }
+
+        .country-select-wrap i {
+            position: absolute;
+            right: 0.55rem;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .phone-input {
+            flex: 1;
+            width: 100%;
+            background: #ffffff;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            letter-spacing: 0.02em;
+        }
+
+        .phone-input::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .helper-hint {
+            margin-top: 0.35rem;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        /* 6 Kotak Input OTP */
+        .otp-boxes {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.45rem;
+            margin-top: 0.35rem;
+        }
+
+        .otp-digit {
+            width: 100%;
+            height: 46px;
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #f8fafc;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s ease;
+            caret-color: var(--primary);
+        }
+
+        .otp-digit:hover {
+            border-color: #94a3b8;
+        }
+
+        .otp-digit:focus {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--border-focus);
+            transform: translateY(-1px);
+        }
+
+        .otp-digit.filled {
+            background: #ffffff;
+            border-color: #93c5fd;
         }
 
         .btn {
@@ -151,7 +253,7 @@
             justify-content: center;
             gap: 0.5rem;
             width: 100%;
-            padding: 0.65rem;
+            padding: 0.7rem;
             border-radius: var(--radius-sm);
             font-weight: 600;
             font-size: 0.85rem;
@@ -162,10 +264,10 @@
         .btn-primary { background: var(--primary); color: #fff; }
         .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
 
-        .btn-whatsapp { background: #10b981; color: #fff; }
-        .btn-whatsapp:hover:not(:disabled) { background: #059669; }
+        .btn-whatsapp { background: var(--wa-green); color: #fff; }
+        .btn-whatsapp:hover:not(:disabled) { background: var(--wa-green-dark); }
 
-        .btn:disabled { opacity: 0.7; cursor: not-allowed; }
+        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
         .link {
             color: var(--text-muted);
@@ -179,11 +281,12 @@
 
         #auth-message {
             margin-top: 1rem;
-            padding: 0.6rem;
+            padding: 0.65rem;
             border-radius: var(--radius-sm);
             font-size: 0.75rem;
             display: none;
             text-align: center;
+            line-height: 1.4;
         }
 
         #auth-message.error {
@@ -212,6 +315,9 @@
     <main class="auth-wrap">
         <section class="card">
             <div class="header-text">
+                <div class="wa-badge">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
                 <h1 class="brand-text">Verifikasi WhatsApp</h1>
                 <p class="subtext">Verifikasi nomor WhatsApp satu kali untuk mengamankan akun Anda.</p>
             </div>
@@ -223,10 +329,17 @@
             <div id="verify-container" style="display: none;">
                 <div class="form-group">
                     <label for="waPhoneInput">Nomor WhatsApp Aktif</label>
-                    <div class="input-wrap">
-                        <i class="fab fa-whatsapp icon-left" style="color: #10b981;"></i>
-                        <input id="waPhoneInput" type="tel" inputmode="tel" placeholder="Contoh: 085177137899" required>
+                    <div class="phone-group">
+                        <div class="country-select-wrap">
+                            <select id="countryCodeSelect" class="country-select" aria-label="Pilih Kode Negara"></select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <input id="waPhoneInput" class="phone-input" type="tel" inputmode="numeric" placeholder="85177137899" autocomplete="tel-national" required>
                     </div>
+                    <p class="helper-hint">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Langsung tulis tanpa angka 0 di depan (misal: <b>851...</b>)</span>
+                    </p>
                 </div>
 
                 <button type="button" class="btn btn-whatsapp" id="sendOtpBtn">
@@ -234,12 +347,16 @@
                     <span id="sendOtpText">Kirim Kode OTP</span>
                 </button>
 
-                <div id="otp-code-section" style="display: none; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-light);">
+                <div id="otp-code-section" style="display: none; margin-top: 1.35rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-light);">
                     <div class="form-group">
-                        <label for="otpInput">Masukkan 6 Digit Kode OTP</label>
-                        <div class="input-wrap">
-                            <i class="fas fa-key icon-left"></i>
-                            <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="000000" style="letter-spacing: 0.3em; font-weight: 700; text-align: center; font-size: 1rem;">
+                        <label style="text-align: center;">Masukkan 6 Digit Kode OTP</label>
+                        <div class="otp-boxes" id="otpBoxes">
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 1" />
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 2" />
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 3" />
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 4" />
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 5" />
+                            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" aria-label="Digit 6" />
                         </div>
                     </div>
 
@@ -279,22 +396,160 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        // Daftar kode negara internasional (Indonesia di urutan pertama)
+        const COUNTRIES = [
+            { code: '62', flag: '🇮🇩', name: 'Indonesia' },
+            { code: '60', flag: '🇲🇾', name: 'Malaysia' },
+            { code: '65', flag: '🇸🇬', name: 'Singapura' },
+            { code: '673', flag: '🇧🇳', name: 'Brunei' },
+            { code: '66', flag: '🇹🇭', name: 'Thailand' },
+            { code: '63', flag: '🇵🇭', name: 'Filipina' },
+            { code: '84', flag: '🇻🇳', name: 'Vietnam' },
+            { code: '81', flag: '🇯🇵', name: 'Jepang' },
+            { code: '82', flag: '🇰🇷', name: 'Korea Selatan' },
+            { code: '86', flag: '🇨🇳', name: 'Tiongkok' },
+            { code: '852', flag: '🇭🇰', name: 'Hong Kong' },
+            { code: '886', flag: '🇹🇼', name: 'Taiwan' },
+            { code: '91', flag: '🇮🇳', name: 'India' },
+            { code: '966', flag: '🇸🇦', name: 'Arab Saudi' },
+            { code: '971', flag: '🇦🇪', name: 'UEA' },
+            { code: '974', flag: '🇶🇦', name: 'Qatar' },
+            { code: '61', flag: '🇦🇺', name: 'Australia' },
+            { code: '64', flag: '🇳🇿', name: 'Selandia Baru' },
+            { code: '1', flag: '🇺🇸', name: 'Amerika Serikat / Kanada' },
+            { code: '44', flag: '🇬🇧', name: 'Inggris (UK)' },
+            { code: '49', flag: '🇩🇪', name: 'Jerman' },
+            { code: '31', flag: '🇳🇱', name: 'Belanda' },
+            { code: '33', flag: '🇫🇷', name: 'Prancis' },
+            { code: '39', flag: '🇮🇹', name: 'Italia' },
+            { code: '34', flag: '🇪🇸', name: 'Spanyol' },
+            { code: '7', flag: '🇷🇺', name: 'Rusia' },
+            { code: '90', flag: '🇹🇷', name: 'Turki' },
+            { code: '55', flag: '🇧🇷', name: 'Brasil' },
+            { code: '20', flag: '🇪🇬', name: 'Mesir' },
+            { code: '27', flag: '🇿🇦', name: 'Afrika Selatan' }
+        ];
+
         const loadingState = document.getElementById('loading-state');
         const verifyContainer = document.getElementById('verify-container');
+        const countryCodeSelect = document.getElementById('countryCodeSelect');
         const waPhoneInput = document.getElementById('waPhoneInput');
         const sendOtpBtn = document.getElementById('sendOtpBtn');
         const sendOtpText = document.getElementById('sendOtpText');
         const otpCodeSection = document.getElementById('otp-code-section');
-        const otpInput = document.getElementById('otpInput');
+        const otpDigitInputs = Array.from(document.querySelectorAll('.otp-digit'));
         const verifyOtpBtn = document.getElementById('verifyOtpBtn');
         const verifyOtpText = document.getElementById('verifyOtpText');
         const logoutBtn = document.getElementById('logoutBtn');
         const message = document.getElementById('auth-message');
 
         let currentUser = null;
-        let verifiedPhone = '';
+        let verifiedFullPhone = '';
         let otpSession = { token: '', expiredAt: 0 };
         let resendTimer = null;
+
+        // Isi dropdown kode negara
+        COUNTRIES.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.code;
+            opt.textContent = `${c.flag} +${c.code}`;
+            opt.title = `${c.name} (+${c.code})`;
+            countryCodeSelect.appendChild(opt);
+        });
+
+        // Normalisasi input nomor HP: hapus karakter non-angka & hapus angka 0 di awal (0851 -> 851)
+        function sanitizeLocalPhone(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            // Jika user mem-paste nomor berawalan 62 saat kode negara 62 terpilih, potong 62-nya
+            const selectedCode = countryCodeSelect.value;
+            if (digits.startsWith(selectedCode) && digits.length > selectedCode.length + 7) {
+                digits = digits.slice(selectedCode.length);
+            }
+            // Hapus semua angka 0 di paling depan (misal 0851 -> 851)
+            digits = digits.replace(/^0+/, '');
+            return digits;
+        }
+
+        waPhoneInput.addEventListener('input', () => {
+            const cleaned = sanitizeLocalPhone(waPhoneInput.value);
+            if (waPhoneInput.value !== cleaned) {
+                waPhoneInput.value = cleaned;
+            }
+        });
+
+        countryCodeSelect.addEventListener('change', () => {
+            waPhoneInput.placeholder = countryCodeSelect.value === '62' ? '85177137899' : 'Nomor tanpa 0 di depan';
+            waPhoneInput.focus();
+        });
+
+        // Logika 6 kotak input OTP (1 digit per kotak, auto-next, backspace, dan paste)
+        function getOtpCode() {
+            return otpDigitInputs.map(input => input.value.trim()).join('');
+        }
+
+        function clearOtpBoxes() {
+            otpDigitInputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('filled');
+            });
+        }
+
+        otpDigitInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                const val = e.target.value.replace(/\D/g, '');
+                if (!val) {
+                    e.target.value = '';
+                    e.target.classList.remove('filled');
+                    return;
+                }
+
+                // Ambil 1 angka terakhir jika mengetik cepat
+                e.target.value = val.slice(-1);
+                e.target.classList.add('filled');
+
+                if (index < otpDigitInputs.length - 1) {
+                    otpDigitInputs[index + 1].focus();
+                } else if (getOtpCode().length === 6) {
+                    verifyOtpBtn.focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace') {
+                    if (input.value === '' && index > 0) {
+                        otpDigitInputs[index - 1].value = '';
+                        otpDigitInputs[index - 1].classList.remove('filled');
+                        otpDigitInputs[index - 1].focus();
+                    } else {
+                        input.value = '';
+                        input.classList.remove('filled');
+                    }
+                } else if (e.key === 'ArrowLeft' && index > 0) {
+                    otpDigitInputs[index - 1].focus();
+                } else if (e.key === 'ArrowRight' && index < otpDigitInputs.length - 1) {
+                    otpDigitInputs[index + 1].focus();
+                } else if (e.key === 'Enter' && getOtpCode().length === 6) {
+                    verifyOtpBtn.click();
+                }
+            });
+
+            // Mendukung paste langsung 6 digit OTP ke salah satu kotak
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                if (!pasted) return;
+
+                pasted.split('').forEach((char, i) => {
+                    if (otpDigitInputs[i]) {
+                        otpDigitInputs[i].value = char;
+                        otpDigitInputs[i].classList.add('filled');
+                    }
+                });
+
+                const nextFocus = Math.min(pasted.length, otpDigitInputs.length - 1);
+                otpDigitInputs[nextFocus].focus();
+            });
+        });
 
         function showMessage(msg, type = 'error') {
             message.textContent = msg;
@@ -347,7 +602,7 @@
                 }
 
                 const savedPhone = userData.noWa || userData.phone || userData.whatsapp || userData.noHp || '';
-                waPhoneInput.value = savedPhone;
+                waPhoneInput.value = sanitizeLocalPhone(savedPhone);
                 loadingState.style.display = 'none';
                 verifyContainer.style.display = 'block';
                 waPhoneInput.focus();
@@ -359,12 +614,16 @@
         });
 
         sendOtpBtn.addEventListener('click', async () => {
-            const phone = waPhoneInput.value.trim();
-            if (phone.length < 9) {
+            const localPhone = sanitizeLocalPhone(waPhoneInput.value);
+            waPhoneInput.value = localPhone;
+
+            if (localPhone.length < 7) {
                 showMessage('Masukkan nomor WhatsApp yang valid.', 'error');
                 waPhoneInput.focus();
                 return;
             }
+
+            const fullInternationalPhone = `${countryCodeSelect.value}${localPhone}`;
 
             sendOtpBtn.disabled = true;
             sendOtpText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim OTP...';
@@ -375,18 +634,18 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         uid: currentUser.uid,
-                        phone: phone
+                        phone: fullInternationalPhone
                     })
                 });
                 const data = await res.json();
 
                 if (data.status) {
-                    verifiedPhone = phone;
+                    verifiedFullPhone = fullInternationalPhone;
                     otpSession.token = data.token;
                     otpSession.expiredAt = data.expiredAt;
                     otpCodeSection.style.display = 'block';
-                    otpInput.value = '';
-                    otpInput.focus();
+                    clearOtpBoxes();
+                    otpDigitInputs[0].focus();
                     showMessage(data.message, 'success');
                     startResendCooldown(60);
                 } else {
@@ -402,10 +661,11 @@
         });
 
         verifyOtpBtn.addEventListener('click', async () => {
-            const code = otpInput.value.trim();
+            const code = getOtpCode();
             if (code.length !== 6) {
-                showMessage('Masukkan 6 digit kode OTP.', 'error');
-                otpInput.focus();
+                showMessage('Lengkapi keenam kotak kode OTP.', 'error');
+                const firstEmpty = otpDigitInputs.find(el => !el.value);
+                if (firstEmpty) firstEmpty.focus();
                 return;
             }
 
@@ -426,9 +686,8 @@
                 const data = await res.json();
 
                 if (data.status) {
-                    // Simpan status terverifikasi dan nomor WA ke Firestore
                     await updateDoc(doc(db, 'users', currentUser.uid), {
-                        noWa: verifiedPhone,
+                        noWa: verifiedFullPhone,
                         waVerified: true
                     });
 
