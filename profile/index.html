@@ -23,6 +23,8 @@
             --primary-dark: #1d4ed8;
             --primary-light: #eff6ff;
             --accent: #10b981;
+            --wa-green: #10b981;
+            --wa-green-dark: #059669;
             --bg-body: #f8fafc;
             --bg-card: #ffffff;
             --bg-alt: #f1f5f9;
@@ -195,11 +197,21 @@
             white-space: nowrap; border: 1px solid transparent; text-align: center;
         }
         .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
         .btn-secondary { background: #fff; border: 1px solid var(--border-medium); color: var(--text-main); box-shadow: var(--shadow-sm); }
-        .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-secondary:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
         .btn-danger { background: #fee2e2; color: #ef4444; border: 1px solid #fecaca; }
         .btn-danger:hover { background: #ef4444; color: #fff; }
+        .btn-wa {
+            background: linear-gradient(135deg, var(--wa-green) 0%, var(--wa-green-dark) 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+        }
+        .btn-wa:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.38);
+        }
+        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
         
         .btn-icon-only {
             width: 38px; height: 38px; padding: 0; border-radius: 50%;
@@ -262,9 +274,41 @@
         .profile-email { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem; word-break: break-all; }
         
         .profile-badges-wrapper {
-            display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-bottom: 1rem; width: 100%;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem; margin-bottom: 1rem; width: 100%;
         }
-        .profile-business-tag { font-size: 0.75rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.25rem 0.8rem; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(37,99,235,0.15); }
+        .profile-business-tag { font-size: 0.75rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.28rem 0.85rem; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(37,99,235,0.15); }
+
+        /* Tombol Verifikasi Telepon / WA di Profil */
+        .wa-verify-cta-btn {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--wa-green) 0%, var(--wa-green-dark) 100%);
+            padding: 0.32rem 0.9rem;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+            transition: var(--transition);
+        }
+        .wa-verify-cta-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 14px rgba(16, 185, 129, 0.35);
+        }
+        .wa-verified-pill {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #047857;
+            background: #ecfdf5;
+            padding: 0.28rem 0.85rem;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border: 1px solid #a7f3d0;
+        }
 
         .profile-stats {
             display: flex; gap: 2rem; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);
@@ -402,7 +446,7 @@
             animation: likePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
         }
 
-        /* KOMENTAR SECTION - DENGAN ANIMASI BUKA/TUTUP */
+        /* KOMENTAR SECTION */
         .comments-section {
             background: #fafafa; border-top: 1px solid var(--border-subtle);
             padding: 0.85rem; display: none;
@@ -574,7 +618,7 @@
         .logo-upload-container { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem; }
         .business-logo-preview { width: 44px; height: 44px; border-radius: var(--radius-md); object-fit: cover; border: 1px solid var(--border-medium); background: #fff; box-shadow: var(--shadow-sm); }
 
-        /* MODAL BUAT POSTINGAN */
+        /* MODAL */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(3px);
@@ -589,9 +633,85 @@
         }
         .modal-overlay.active .modal-content { transform: translateY(0); }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-subtle); }
-        .modal-header h3 { font-size: 0.95rem; font-weight: 800; color: var(--text-main); }
+        .modal-header h3 { font-size: 0.95rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 0.45rem; }
         .close-modal { background: var(--bg-body); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); border: none; }
         .close-modal:hover { background: #fef2f2; color: #ef4444; }
+
+        /* MODAL VERIFIKASI WHATSAPP / TELEPON */
+        .wa-phone-row {
+            display: flex;
+            gap: 0.45rem;
+            align-items: stretch;
+        }
+        .wa-code-select {
+            width: 92px;
+            flex-shrink: 0;
+            padding: 0.6rem 0.55rem;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: var(--bg-body);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .wa-otp-panel {
+            margin-top: 0.85rem;
+            padding: 0.95rem;
+            background: #f8fafc;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+        }
+        .wa-otp-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .otp-boxes-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 0.75rem;
+        }
+        .otp-box-input {
+            width: 100%;
+            height: 42px;
+            text-align: center;
+            font-size: 1.05rem;
+            font-weight: 800;
+            background: #ffffff;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+        }
+        .otp-box-input:focus {
+            border-color: var(--wa-green);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+        }
+        .wa-modal-status {
+            margin-top: 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: none;
+            padding: 0.5rem 0.7rem;
+            border-radius: var(--radius-sm);
+        }
+        .wa-modal-status.error {
+            display: block;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+        .wa-modal-status.success {
+            display: block;
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
 
         /* ONBOARDING MODAL ("SIAPKAN PROFIL ANDA") */
         .onboarding-steps-bar {
@@ -728,7 +848,18 @@
                 <input type="text" id="inputNamaBelakang" class="form-control">
             </div>
 
-            <div class="form-group" style="margin-top: 1.25rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
+            <!-- STATUS & TOMBOL VERIFIKASI TELEPON / WHATSAPP DI SIDEBAR -->
+            <div class="form-group" style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
+                <label class="form-label">Nomor Telepon / WhatsApp</label>
+                <div id="sidebarWaStatusArea" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: var(--bg-body); padding: 0.55rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                    <span id="sidebarWaNumberText" style="font-size: 0.8rem; font-weight: 700; color: var(--text-main);">Belum diisi</span>
+                    <button type="button" id="sidebarVerifyWaBtn" class="btn btn-wa" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;" onclick="openWaVerifyModal()">
+                        <i class="fab fa-whatsapp"></i> Verifikasi
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
                 <label class="form-label">Logo Bisnis / Toko</label>
                 <div class="logo-upload-container">
                     <img id="businessLogoPreview" src="https://ui-avatars.com/api/?name=Logo&background=e2e8f0&color=475569" alt="Logo Bisnis" class="business-logo-preview">
@@ -805,6 +936,13 @@
             
             <div class="profile-badges-wrapper">
                 <span id="profileHeaderBusiness" class="profile-business-tag"><i class="fas fa-store"></i> UMKM / Bisnis Mitra</span>
+                <!-- TOMBOL VERIFIKASI TELEPON / WHATSAPP OTOMATIS MUNCUL JIKA BELUM TERVERIFIKASI -->
+                <button type="button" id="profileVerifyWaBtn" class="wa-verify-cta-btn" onclick="openWaVerifyModal()" hidden>
+                    <i class="fab fa-whatsapp"></i> Verifikasi WhatsApp
+                </button>
+                <span id="profileWaVerifiedBadge" class="wa-verified-pill" hidden>
+                    <i class="fab fa-whatsapp"></i> WA Terverifikasi
+                </span>
             </div>
 
             <div class="profile-stats">
@@ -832,6 +970,70 @@
         </div>
 
     </main>
+
+    <!-- MODAL VERIFIKASI TELEPON / WHATSAPP -->
+    <div class="modal-overlay" id="waVerifyModal">
+        <div class="modal-content" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3><i class="fab fa-whatsapp" style="color: var(--wa-green);"></i> Verifikasi Nomor WhatsApp</h3>
+                <button type="button" class="close-modal" onclick="closeWaVerifyModal()"><i class="fas fa-times"></i></button>
+            </div>
+
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.45;">
+                Pastikan nomor WhatsApp Anda aktif. Kami akan mengirimkan 6 digit kode OTP ke nomor tersebut.
+            </p>
+
+            <div class="form-group">
+                <label class="form-label" for="waModalPhoneInput">Nomor WhatsApp</label>
+                <div class="wa-phone-row">
+                    <select id="waModalCodeSelect" class="wa-code-select" aria-label="Kode negara">
+                        <option value="+62" selected>+62</option>
+                        <option value="+60">+60</option>
+                        <option value="+65">+65</option>
+                        <option value="+673">+673</option>
+                        <option value="+66">+66</option>
+                        <option value="+63">+63</option>
+                        <option value="+84">+84</option>
+                        <option value="+81">+81</option>
+                        <option value="+82">+82</option>
+                        <option value="+86">+86</option>
+                        <option value="+91">+91</option>
+                        <option value="+966">+966</option>
+                        <option value="+971">+971</option>
+                        <option value="+61">+61</option>
+                        <option value="+1">+1</option>
+                        <option value="+44">+44</option>
+                    </select>
+                    <input type="tel" id="waModalPhoneInput" class="form-control" inputmode="numeric" placeholder="85177137899">
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-wa" id="waModalSendOtpBtn" style="width: 100%;">
+                <i class="fab fa-whatsapp"></i> <span id="waModalSendOtpText">Kirim Kode OTP</span>
+            </button>
+
+            <!-- PANEL INPUT 6 DIGIT OTP -->
+            <div class="wa-otp-panel" id="waModalOtpPanel" style="display: none;">
+                <div class="wa-otp-panel-header">
+                    <span>Masukkan 6 Digit Kode OTP</span>
+                    <span id="waModalCountdown" style="color: var(--text-muted); font-weight: 500;"></span>
+                </div>
+                <div class="otp-boxes-row" id="profileOtpBoxes">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 1">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 2">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 3">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 4">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 5">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 6">
+                </div>
+                <button type="button" class="btn btn-primary" id="waModalConfirmOtpBtn" style="width: 100%;">
+                    <span id="waModalConfirmOtpText">Konfirmasi & Simpan</span>
+                </button>
+            </div>
+
+            <div class="wa-modal-status" id="waModalStatus"></div>
+        </div>
+    </div>
 
     <!-- MODAL BUAT POSTINGAN -->
     <div class="modal-overlay" id="postModal">
@@ -965,6 +1167,8 @@
             attachOngoingCallBanner
         } from 'https://sitenexs.com/assets/js/sitenexs-call-presence.js';
 
+        const WORKER_URL = 'https://sitenexs-otp.sitenexs.workers.dev';
+
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
             authDomain: 'sitenexs-62919.firebaseapp.com',
@@ -998,6 +1202,12 @@
         let cleanupIncomingRedirect = null;
         let cleanupOngoingBanner = null;
 
+        // State Verifikasi WA
+        let currentWaVerified = false;
+        let currentSavedPhone = '';
+        let waOtpSession = { uid: '', token: '', expiredAt: 0 };
+        let waOtpCooldownTimer = null;
+
         const avatarImg = document.getElementById('profileAvatarImg');
         const sidebarAvatarPreview = document.getElementById('sidebarAvatarPreview');
         const onboardingAvatarPreview = document.getElementById('onboardingAvatarPreview');
@@ -1021,6 +1231,276 @@
         const form = document.getElementById('createPostForm');
         const submitBtn = document.getElementById('submitPostBtn');
         const forumCollection = collection(db, "forum_posts");
+
+        // Elemen UI Verifikasi WA
+        const profileVerifyWaBtn = document.getElementById('profileVerifyWaBtn');
+        const profileWaVerifiedBadge = document.getElementById('profileWaVerifiedBadge');
+        const sidebarWaNumberText = document.getElementById('sidebarWaNumberText');
+        const sidebarVerifyWaBtn = document.getElementById('sidebarVerifyWaBtn');
+        const waVerifyModal = document.getElementById('waVerifyModal');
+        const waModalCodeSelect = document.getElementById('waModalCodeSelect');
+        const waModalPhoneInput = document.getElementById('waModalPhoneInput');
+        const waModalSendOtpBtn = document.getElementById('waModalSendOtpBtn');
+        const waModalSendOtpText = document.getElementById('waModalSendOtpText');
+        const waModalOtpPanel = document.getElementById('waModalOtpPanel');
+        const waModalCountdown = document.getElementById('waModalCountdown');
+        const profileOtpBoxes = Array.from(document.querySelectorAll('#profileOtpBoxes .otp-box-input'));
+        const waModalConfirmOtpBtn = document.getElementById('waModalConfirmOtpBtn');
+        const waModalConfirmOtpText = document.getElementById('waModalConfirmOtpText');
+        const waModalStatus = document.getElementById('waModalStatus');
+
+        function sanitizeLocalPhone(raw, codeStr) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            const cleanCode = String(codeStr || '').replace(/\D/g, '');
+            if (cleanCode && digits.startsWith(cleanCode) && digits.length > cleanCode.length + 7) {
+                digits = digits.slice(cleanCode.length);
+            }
+            return digits.replace(/^0+/, '');
+        }
+
+        function parseSavedPhoneToFields(rawPhone) {
+            const digits = String(rawPhone || '').replace(/\D/g, '');
+            if (!digits) {
+                waModalCodeSelect.value = '+62';
+                waModalPhoneInput.value = '';
+                return;
+            }
+            const codes = Array.from(waModalCodeSelect.options)
+                .map(opt => opt.value)
+                .sort((a, b) => b.length - a.length);
+
+            for (const c of codes) {
+                const cDigits = c.replace(/\D/g, '');
+                if (digits.startsWith(cDigits) && digits.length > cDigits.length) {
+                    waModalCodeSelect.value = c;
+                    waModalPhoneInput.value = digits.slice(cDigits.length).replace(/^0+/, '');
+                    return;
+                }
+            }
+            waModalCodeSelect.value = '+62';
+            waModalPhoneInput.value = digits.replace(/^0+/, '');
+        }
+
+        function updateWaVerificationUI(isVerified, phoneDisplay) {
+            currentWaVerified = Boolean(isVerified);
+            currentSavedPhone = phoneDisplay || '';
+
+            if (currentWaVerified) {
+                profileVerifyWaBtn.hidden = true;
+                profileWaVerifiedBadge.hidden = false;
+                sidebarWaNumberText.innerHTML = `<span style="color: #047857;"><i class="fas fa-check-circle"></i> ${currentSavedPhone || 'Terverifikasi'}</span>`;
+                sidebarVerifyWaBtn.className = 'btn btn-secondary';
+                sidebarVerifyWaBtn.innerHTML = '<i class="fas fa-pen"></i> Ubah';
+            } else {
+                profileVerifyWaBtn.hidden = false;
+                profileWaVerifiedBadge.hidden = true;
+                sidebarWaNumberText.textContent = currentSavedPhone ? `${currentSavedPhone} (Belum verifikasi)` : 'Belum terverifikasi';
+                sidebarVerifyWaBtn.className = 'btn btn-wa';
+                sidebarVerifyWaBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Verifikasi';
+            }
+        }
+
+        function setWaModalStatus(msg, type = 'error') {
+            if (!msg) {
+                waModalStatus.style.display = 'none';
+                waModalStatus.textContent = '';
+                waModalStatus.className = 'wa-modal-status';
+                return;
+            }
+            waModalStatus.textContent = msg;
+            waModalStatus.className = `wa-modal-status ${type}`;
+            waModalStatus.style.display = 'block';
+        }
+
+        window.openWaVerifyModal = function() {
+            closeSidebar();
+            parseSavedPhoneToFields(currentSavedPhone);
+            setWaModalStatus('');
+            waModalOtpPanel.style.display = 'none';
+            profileOtpBoxes.forEach(el => el.value = '');
+            waVerifyModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => waModalPhoneInput.focus(), 100);
+        };
+
+        window.closeWaVerifyModal = function() {
+            waVerifyModal.classList.remove('active');
+            document.body.style.overflow = '';
+            clearInterval(waOtpCooldownTimer);
+            waModalSendOtpBtn.disabled = false;
+            waModalSendOtpText.textContent = 'Kirim Kode OTP';
+        };
+
+        waModalPhoneInput.addEventListener('input', () => {
+            const cleaned = sanitizeLocalPhone(waModalPhoneInput.value, waModalCodeSelect.value);
+            if (waModalPhoneInput.value !== cleaned) {
+                waModalPhoneInput.value = cleaned;
+            }
+        });
+
+        function getProfileOtpCode() {
+            return profileOtpBoxes.map(el => el.value.trim()).join('');
+        }
+
+        profileOtpBoxes.forEach((input, idx) => {
+            input.addEventListener('input', (e) => {
+                const val = e.target.value.replace(/\D/g, '');
+                e.target.value = val ? val.slice(-1) : '';
+                if (e.target.value && idx < profileOtpBoxes.length - 1) {
+                    profileOtpBoxes[idx + 1].focus();
+                } else if (getProfileOtpCode().length === 6) {
+                    waModalConfirmOtpBtn.focus();
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !input.value && idx > 0) {
+                    profileOtpBoxes[idx - 1].value = '';
+                    profileOtpBoxes[idx - 1].focus();
+                } else if (e.key === 'ArrowLeft' && idx > 0) {
+                    profileOtpBoxes[idx - 1].focus();
+                } else if (e.key === 'ArrowRight' && idx < profileOtpBoxes.length - 1) {
+                    profileOtpBoxes[idx + 1].focus();
+                }
+            });
+
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+                pasted.split('').forEach((ch, i) => {
+                    if (profileOtpBoxes[i]) profileOtpBoxes[i].value = ch;
+                });
+                const targetIdx = Math.min(pasted.length, profileOtpBoxes.length - 1);
+                profileOtpBoxes[targetIdx].focus();
+            });
+        });
+
+        function startWaModalCooldown(seconds = 60) {
+            clearInterval(waOtpCooldownTimer);
+            waModalSendOtpBtn.disabled = true;
+            let sisa = seconds;
+            waModalSendOtpText.textContent = `Kirim Ulang (${sisa}d)`;
+            waModalCountdown.textContent = `${sisa} detik`;
+            waOtpCooldownTimer = setInterval(() => {
+                sisa--;
+                if (sisa <= 0) {
+                    clearInterval(waOtpCooldownTimer);
+                    waModalSendOtpBtn.disabled = false;
+                    waModalSendOtpText.textContent = 'Kirim Ulang Kode OTP';
+                    waModalCountdown.textContent = '';
+                } else {
+                    waModalSendOtpText.textContent = `Kirim Ulang (${sisa}d)`;
+                    waModalCountdown.textContent = `${sisa} detik`;
+                }
+            }, 1000);
+        }
+
+        waModalSendOtpBtn.addEventListener('click', async () => {
+            if (!currentUid) return;
+
+            const code = waModalCodeSelect.value;
+            const localNum = sanitizeLocalPhone(waModalPhoneInput.value, code);
+            waModalPhoneInput.value = localNum;
+
+            if (localNum.length < 7) {
+                setWaModalStatus('Masukkan nomor WhatsApp yang valid terlebih dahulu.', 'error');
+                waModalPhoneInput.focus();
+                return;
+            }
+
+            const fullDigits = code.replace(/\D/g, '') + localNum;
+
+            waModalSendOtpBtn.disabled = true;
+            waModalSendOtpText.textContent = 'Mengirim OTP...';
+            setWaModalStatus('');
+
+            try {
+                const res = await fetch(`${WORKER_URL}/send`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uid: currentUid,
+                        phone: fullDigits
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    waOtpSession = {
+                        uid: currentUid,
+                        token: data.token,
+                        expiredAt: data.expiredAt
+                    };
+                    waModalOtpPanel.style.display = 'block';
+                    profileOtpBoxes.forEach(el => el.value = '');
+                    profileOtpBoxes[0].focus();
+                    setWaModalStatus(data.message || 'Kode OTP terkirim ke WhatsApp Anda.', 'success');
+                    startWaModalCooldown(60);
+                } else {
+                    setWaModalStatus(data.message || 'Gagal mengirim kode OTP.', 'error');
+                    waModalSendOtpBtn.disabled = false;
+                    waModalSendOtpText.textContent = 'Kirim Kode OTP';
+                }
+            } catch (err) {
+                setWaModalStatus('Gagal terhubung ke server OTP.', 'error');
+                waModalSendOtpBtn.disabled = false;
+                waModalSendOtpText.textContent = 'Kirim Kode OTP';
+            }
+        });
+
+        waModalConfirmOtpBtn.addEventListener('click', async () => {
+            if (!currentUid) return;
+
+            const otpCode = getProfileOtpCode();
+            if (otpCode.length !== 6) {
+                setWaModalStatus('Masukkan 6 digit kode OTP dari WhatsApp Anda.', 'error');
+                return;
+            }
+
+            waModalConfirmOtpBtn.disabled = true;
+            waModalConfirmOtpText.textContent = 'Memverifikasi...';
+
+            try {
+                const res = await fetch(`${WORKER_URL}/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uid: waOtpSession.uid || currentUid,
+                        code: otpCode,
+                        token: waOtpSession.token,
+                        expiredAt: waOtpSession.expiredAt
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status) {
+                    clearInterval(waOtpCooldownTimer);
+                    const code = waModalCodeSelect.value;
+                    const localNum = sanitizeLocalPhone(waModalPhoneInput.value, code);
+                    const formattedWithPlus = `${code}${localNum}`;
+                    const digitsOnly = formattedWithPlus.replace(/\D/g, '');
+
+                    // Simpan status terverifikasi ke Firestore secara otomatis
+                    await setDoc(doc(db, 'users', currentUid), {
+                        noTelepon: formattedWithPlus,
+                        noWa: digitsOnly,
+                        waVerified: true,
+                        waVerifiedAt: new Date().toISOString()
+                    }, { merge: true });
+
+                    updateWaVerificationUI(true, formattedWithPlus);
+                    showToast('Nomor WhatsApp berhasil diverifikasi!');
+                    closeWaVerifyModal();
+                } else {
+                    setWaModalStatus(data.message || 'Kode OTP tidak sesuai.', 'error');
+                }
+            } catch (err) {
+                setWaModalStatus('Terjadi kesalahan saat memverifikasi OTP.', 'error');
+            } finally {
+                waModalConfirmOtpBtn.disabled = false;
+                waModalConfirmOtpText.textContent = 'Konfirmasi & Simpan';
+            }
+        });
 
         window.openSidebar = function() {
             document.getElementById('sidebarOverlay').classList.add('active');
@@ -1444,7 +1924,9 @@
                     email: user.email || '',
                     isVerified: false,
                     isPro: false,
-                    onboardingCompleted: false
+                    onboardingCompleted: false,
+                    waVerified: false,
+                    noTelepon: ''
                 };
 
                 if (userDocSnap.exists()) {
@@ -1467,8 +1949,11 @@
                     d.isVerified = Boolean(data.isVerified);
                     d.isPro = Boolean(data.isPro) || Boolean(data.lencanaKuning) || Boolean(data.isLencanaKuning);
                     d.onboardingCompleted = Boolean(data.onboardingCompleted);
+                    d.waVerified = Boolean(data.waVerified);
+                    d.noTelepon = data.noTelepon || (data.noWa ? `+${data.noWa}` : '');
                 }
 
+                updateWaVerificationUI(d.waVerified, d.noTelepon);
                 applyUserPackageTheme(d.paketLangganan);
 
                 inputNamaDepan.value = d.namaDepan;
