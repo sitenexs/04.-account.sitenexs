@@ -385,7 +385,7 @@
         .btn-outline:hover { background: #f1f5f9; border-color: #cbd5e1; }
         .btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
 
-        #auth-message {
+        .alert-box {
             margin-top: 0.85rem;
             padding: 0.65rem;
             border-radius: var(--radius-sm);
@@ -394,7 +394,7 @@
             text-align: center;
             font-weight: 500;
         }
-        #auth-message.error {
+        .alert-box.error {
             display: block;
             background: #fef2f2;
             color: #b91c1c;
@@ -488,6 +488,7 @@
                 <div class="btn-group">
                     <button type="button" class="btn btn-primary" onclick="nextStep(0)">Lanjutkan <i class="fas fa-arrow-right"></i></button>
                 </div>
+                <div class="alert-box" id="msg-step-0"></div>
                 <div class="alt-in-card">
                     Sudah punya akun? <a href="https://account.sitenexs.com/sign-in/">Masuk di sini</a>
                 </div>
@@ -523,6 +524,7 @@
                     <button type="button" class="btn btn-outline" onclick="prevStep(1)"><i class="fas fa-arrow-left"></i> Kembali</button>
                     <button type="button" class="btn btn-primary" onclick="nextStep(1)">Selanjutnya <i class="fas fa-arrow-right"></i></button>
                 </div>
+                <div class="alert-box" id="msg-step-1"></div>
                 <div class="alt-in-card">
                     Sudah punya akun? <a href="https://account.sitenexs.com/sign-in/">Masuk di sini</a>
                 </div>
@@ -546,7 +548,6 @@
                     </div>
                 </div>
                 
-                <!-- NOMOR TELEPON DENGAN +62 OTOMATIS HAPUS ANGKA 0 DI DEPAN -->
                 <div class="form-group">
                     <label for="no_telepon">Nomor Telepon</label>
                     <div class="input-wrap">
@@ -566,6 +567,7 @@
                     <button type="button" class="btn btn-outline" onclick="prevStep(2)"><i class="fas fa-arrow-left"></i> Kembali</button>
                     <button type="button" class="btn btn-primary" onclick="nextStep(2)">Selanjutnya <i class="fas fa-arrow-right"></i></button>
                 </div>
+                <div class="alert-box" id="msg-step-2"></div>
                 <div class="alt-in-card">
                     Sudah punya akun? <a href="https://account.sitenexs.com/sign-in/">Masuk di sini</a>
                 </div>
@@ -585,7 +587,7 @@
                     <label for="nama_bisnis">Nama Bisnis / Usaha</label>
                     <div class="input-wrap">
                         <i class="fas fa-store icon-left"></i>
-                        <input id="nama_bisnis" type="text" placeholder="Nama usaha Anda">
+                        <input id="nama_bisnis" type="text" placeholder="Nama usaha Anda" required>
                     </div>
                 </div>
                 
@@ -605,7 +607,7 @@
                         <label for="bidang_bisnis">Bidang Usaha</label>
                         <div class="input-wrap">
                             <i class="fas fa-tags icon-left"></i>
-                            <select id="bidang_bisnis">
+                            <select id="bidang_bisnis" required>
                                 <option value="" disabled selected>Pilih bidang</option>
                                 <option value="cafe_resto">Cafe / Resto</option>
                                 <option value="sekolah">Sekolah / Instansi</option>
@@ -637,6 +639,7 @@
                     <button type="button" class="btn btn-outline" onclick="prevStep('business')"><i class="fas fa-arrow-left"></i> Kembali</button>
                     <button type="button" class="btn btn-primary" onclick="nextStep('business')">Selanjutnya <i class="fas fa-arrow-right"></i></button>
                 </div>
+                <div class="alert-box" id="msg-step-business"></div>
                 <div class="alt-in-card">
                     Sudah punya akun? <a href="https://account.sitenexs.com/sign-in/">Masuk di sini</a>
                 </div>
@@ -678,7 +681,7 @@
                     </button>
                 </div>
                 
-                <div id="auth-message" role="status" aria-live="polite"></div>
+                <div class="alert-box" id="auth-message" role="status" aria-live="polite"></div>
                 
                 <div class="alt-in-card">
                     Sudah punya akun? <a href="https://account.sitenexs.com/sign-in/">Masuk di sini</a>
@@ -734,13 +737,33 @@
             let isValid = true;
             
             inputs.forEach(input => {
-                if (!input.checkValidity()) {
-                    input.reportValidity(); 
+                if (input.hasAttribute('required') && !input.value.trim()) {
+                    isValid = false;
+                } else if (!input.checkValidity()) {
                     isValid = false;
                 }
             });
 
-            if (!isValid) return;
+            const alertBoxId = from === 0 ? 'msg-step-0' : (from === 1 ? 'msg-step-1' : (from === 2 ? 'msg-step-2' : (from === 'business' ? 'msg-step-business' : 'auth-message')));
+            const alertBox = document.getElementById(alertBoxId);
+
+            if (!isValid) {
+                if (alertBox) {
+                    alertBox.className = 'alert-box error';
+                    alertBox.textContent = 'Lengkapi terlebih dahulu data yang belum diisi!';
+                }
+                inputs.forEach(input => {
+                    if (input.hasAttribute('required') && !input.value.trim()) {
+                        input.reportValidity();
+                    }
+                });
+                return;
+            }
+
+            if (alertBox) {
+                alertBox.className = 'alert-box';
+                alertBox.textContent = '';
+            }
 
             if (from === 0) currentStepId = 'step-1';
             else if (from === 1) currentStepId = 'step-2';
@@ -778,8 +801,6 @@
                 target.style.display = 'block';
                 target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
-            const message = document.getElementById('auth-message');
-            if(message) { message.className = ''; message.textContent = ''; }
         }
 
         // Auto format nomor telepon +62 & otomatis hapus angka 0 di depan
@@ -878,8 +899,15 @@
 
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
-            message.className = '';
+            message.className = 'alert-box';
             message.textContent = '';
+
+            const termsCheckbox = document.getElementById('terms');
+            if (!termsCheckbox.checked) {
+                message.className = 'alert-box error';
+                message.textContent = 'Harap setujui Syarat Layanan dan Kebijakan Privasi.';
+                return;
+            }
 
             submitButton.disabled = true;
             
@@ -904,14 +932,14 @@
 
                 const allowedLogoTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
                 if (logoFile && !allowedLogoTypes.has(logoFile.type)) {
-                    message.className = 'error';
+                    message.className = 'alert-box error';
                     message.textContent = 'Logo harus berformat JPG, PNG, atau WEBP.';
                     submitButton.disabled = false;
                     btnText.textContent = 'Daftar Sekarang';
                     return;
                 }
                 if (logoFile && logoFile.size > 5 * 1024 * 1024) {
-                    message.className = 'error';
+                    message.className = 'alert-box error';
                     message.textContent = 'Ukuran logo maksimal 5 MB.';
                     submitButton.disabled = false;
                     btnText.textContent = 'Daftar Sekarang';
@@ -986,7 +1014,7 @@
                 window.location.assign(`https://sitenexs.com/?welcome=true&uid=${user.uid}`);
                 
             } catch (error) {
-                message.className = 'error';
+                message.className = 'alert-box error';
                 const messages = {
                     'auth/email-already-in-use': 'Email sudah terdaftar.',
                     'auth/invalid-email': 'Format email tidak valid.',
