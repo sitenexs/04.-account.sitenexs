@@ -321,7 +321,7 @@
             color: var(--primary);
         }
 
-        /* Phone Input dengan Border Asli & Rapi (Tanpa tanda |) */
+        /* Phone Input dengan Border Asli & Rapi */
         .phone-input-wrap {
             display: flex;
             align-items: center;
@@ -610,7 +610,7 @@
                     </div>
                 </div>
                 
-                <!-- NOMOR TELEPON DENGAN BORDER ASLI & RAPI -->
+                <!-- NOMOR TELEPON -->
                 <div class="form-group">
                     <label for="no_telepon">Nomor Telepon</label>
                     <div class="phone-input-wrap">
@@ -782,6 +782,53 @@
         let selectedAccountType = 'personal';
         let currentStepId = 'step-0';
 
+        // --- SISTEM AUTO-SAVE & RESTORE (LOCALSTORAGE) ---
+        const formFields = ['nama_depan', 'nama_belakang', 'email', 'no_telepon', 'alamat', 'nama_bisnis', 'bidang_bisnis', 'telp_bisnis', 'email_bisnis', 'password'];
+
+        function saveFormData() {
+            const data = {
+                accountType: selectedAccountType,
+                currentStep: currentStepId
+            };
+            formFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) data[id] = el.value;
+            });
+            const termsEl = document.getElementById('terms');
+            if (termsEl) data['terms'] = termsEl.checked;
+
+            localStorage.setItem('sitenexs_reg_draft', JSON.stringify(data));
+        }
+
+        function restoreFormData() {
+            const saved = localStorage.getItem('sitenexs_reg_draft');
+            if (!saved) return;
+
+            try {
+                const data = JSON.parse(saved);
+                if (data.accountType) {
+                    selectAccountType(data.accountType);
+                }
+                formFields.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && data[id] !== undefined) {
+                        el.value = data[id];
+                    }
+                });
+                const termsEl = document.getElementById('terms');
+                if (termsEl && data['terms'] !== undefined) {
+                    termsEl.checked = data['terms'];
+                }
+                if (data.currentStep) {
+                    currentStepId = data.currentStep;
+                    showStep(currentStepId);
+                }
+            } catch (e) {
+                console.error("Gagal memuat data tersimpan:", e);
+            }
+        }
+        // ------------------------------------------------
+
         window.selectAccountType = function(type) {
             selectedAccountType = type;
             const cardPersonal = document.getElementById('typePersonal');
@@ -794,6 +841,7 @@
                 cardBusiness.classList.add('selected');
                 cardPersonal.classList.remove('selected');
             }
+            saveFormData();
         };
 
         window.nextStep = function(from) {
@@ -838,6 +886,7 @@
             else if (from === 'business') currentStepId = 'step-security';
 
             showStep(currentStepId);
+            saveFormData();
         };
 
         window.prevStep = function(from) {
@@ -848,6 +897,7 @@
                 currentStepId = (selectedAccountType === 'business') ? 'step-business' : 'step-2';
             }
             showStep(currentStepId);
+            saveFormData();
         };
 
         function getStepId(identifier) {
@@ -868,7 +918,7 @@
             }
         }
 
-        // Auto format nomor telepon dengan format 831 - 7373 - 7373 & hapus angka 0 di depan
+        // Auto format nomor telepon
         function setupPhoneAutoFormat(inputId) {
             const input = document.getElementById(inputId);
             if (!input) return;
@@ -891,20 +941,37 @@
                     formatted += ' - ' + val.substring(7, 12);
                 }
                 input.value = formatted;
+                saveFormData();
             });
         }
 
         setupPhoneAutoFormat('no_telepon');
         setupPhoneAutoFormat('telp_bisnis');
 
+        // Event listener untuk menyimpan data otomatis saat diketik
+        formFields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', saveFormData);
+                el.addEventListener('change', saveFormData);
+            }
+        });
+        const termsEl = document.getElementById('terms');
+        if (termsEl) {
+            termsEl.addEventListener('change', saveFormData);
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const emailParam = urlParams.get('email');
-            if (emailParam) {
+            
+            // Pulihkan data terlebih dahulu jika ada draft tersimpan
+            restoreFormData();
+
+            if (emailParam && !document.getElementById('email').value) {
                 const emailInput = document.getElementById('email');
                 if (emailInput) emailInput.value = emailParam;
             }
-            selectAccountType('personal'); 
         });
 
         onAuthStateChanged(auth, (user) => {
@@ -1060,6 +1127,9 @@
                     createdAt: new Date().toISOString()
                 });
                 
+                // Hapus data draft dari localStorage setelah berhasil daftar
+                localStorage.removeItem('sitenexs_reg_draft');
+
                 localStorage.setItem('sitenexs_logged_in', 'true');
                 localStorage.setItem('sitenexs_uid', user.uid);
                 localStorage.setItem('sitenexs_show_welcome', 'true');
