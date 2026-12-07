@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Daftar - Sitenexs</title>
     <meta name="description" content="Halaman pendaftaran akun Sitenexs." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,13 @@
             --radius-btn: 8px;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
         
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -159,7 +165,7 @@
         .header-text { text-align: center; margin-bottom: 1.25rem; }
 
         h1 {
-            font-size: 1.4rem; 
+            font-size: 1.35rem; 
             font-weight: 800; 
             margin-bottom: 0.25rem;
             color: var(--text-main);
@@ -168,7 +174,7 @@
 
         .subtext {
             color: var(--text-muted);
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             line-height: 1.4;
         }
         
@@ -185,7 +191,7 @@
             margin-bottom: 0.5rem;
         }
 
-        /* Pilihan Jenis Akun - Border Tipis & Clean Tanpa Elemen Bawaan */
+        /* Pilihan Jenis Akun */
         .account-type-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -219,14 +225,14 @@
         }
 
         .account-type-card h3 {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 700;
             color: var(--text-main);
             margin-bottom: 0.15rem;
         }
 
         .account-type-card p {
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: var(--text-muted);
             line-height: 1.3;
         }
@@ -247,13 +253,13 @@
             color: var(--primary);
         }
 
-        /* Jarak antar input diperrapat */
+        /* Form Group */
         .form-group { margin-bottom: 0.95rem; text-align: left; }
 
         label {
             display: block;
             margin-bottom: 0.35rem;
-            font-size: 0.84rem; 
+            font-size: 0.82rem; 
             font-weight: 600; 
             color: #334155;
         }
@@ -266,8 +272,9 @@
             top: 50%;
             transform: translateY(-50%);
             color: #94a3b8;
-            font-size: 0.9rem; 
+            font-size: 0.88rem; 
             transition: color 0.2s ease;
+            z-index: 2;
         }
         .input-wrap.textarea-wrap i.icon-left {
             top: 0.9rem;
@@ -279,14 +286,14 @@
             background: #f8fafc;
             border: 1px solid var(--border-light);
             border-radius: var(--radius-sm);
-            padding: 0.65rem 0.9rem 0.65rem 2.6rem; 
-            font-size: 0.9rem; 
+            padding: 0.62rem 0.9rem 0.62rem 2.6rem; 
+            font-size: 0.88rem; 
             color: var(--text-main);
             transition: all 0.2s ease;
         }
         
-        textarea { resize: vertical; min-height: 70px; padding-top: 0.65rem; }
-        input[type="file"] { padding: 0.5rem 0.9rem 0.5rem 2.6rem; background: #f8fafc; cursor: pointer; font-size: 0.84rem; }
+        textarea { resize: vertical; min-height: 70px; padding-top: 0.62rem; }
+        input[type="file"] { padding: 0.48rem 0.9rem 0.48rem 2.6rem; background: #f8fafc; cursor: pointer; font-size: 0.82rem; }
         
         input[type="file"]::file-selector-button {
             border: none;
@@ -296,7 +303,7 @@
             margin-right: 0.6rem;
             font-weight: 600;
             color: #475569;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             cursor: pointer;
         }
 
@@ -314,6 +321,62 @@
             color: var(--primary);
         }
 
+        /* Phone Input dengan Border Asli & Rapi (Tanpa tanda |) */
+        .phone-input-wrap {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .phone-input-wrap:focus-within {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--border-focus);
+        }
+
+        .phone-input-wrap i.icon-left {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 0.88rem;
+            z-index: 2;
+            transition: color 0.2s ease;
+        }
+
+        .phone-input-wrap:focus-within i.icon-left {
+            color: var(--primary);
+        }
+
+        .phone-prefix {
+            padding: 0.62rem 0.6rem 0.62rem 2.6rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: transparent;
+            border-right: 1px solid var(--border-light);
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .phone-input-wrap input {
+            background: transparent;
+            border: none;
+            box-shadow: none !important;
+            padding: 0.62rem 0.9rem;
+            flex: 1;
+        }
+
+        .phone-input-wrap input:focus {
+            background: transparent;
+            box-shadow: none !important;
+        }
+
         .toggle-password {
             position: absolute;
             right: 0.9rem;
@@ -322,7 +385,7 @@
             background: none;
             color: #94a3b8;
             cursor: pointer;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             padding: 0.2rem;
         }
         .toggle-password:hover { color: var(--text-main); }
@@ -332,14 +395,14 @@
             align-items: flex-start;
             gap: 0.65rem;
             margin-bottom: 1.15rem;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
             line-height: 1.4;
             text-align: left;
         }
         .terms-wrap input[type="checkbox"] {
-            width: 1.05rem;
-            height: 1.05rem;
+            width: 1rem;
+            height: 1rem;
             margin-top: 0.1rem; 
             accent-color: var(--primary);
             cursor: pointer;
@@ -352,17 +415,16 @@
             margin-top: 1.15rem;
         }
 
-        /* Border radius 8px khusus tombol sesuai preferensi Anda */
         .btn {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.45rem;
             width: 100%;
-            padding: 0.75rem 1.1rem; 
+            padding: 0.72rem 1.1rem; 
             border-radius: var(--radius-btn);
             font-weight: 700;
-            font-size: 0.9rem; 
+            font-size: 0.88rem; 
             cursor: pointer;
             transition: all 0.2s ease;
         }
@@ -387,9 +449,9 @@
 
         .alert-box {
             margin-top: 0.85rem;
-            padding: 0.65rem;
+            padding: 0.62rem;
             border-radius: var(--radius-sm);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             display: none;
             text-align: center;
             font-weight: 500;
@@ -405,7 +467,7 @@
             margin-top: 1.25rem;
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             border-top: 1px solid var(--border-light);
             padding-top: 1rem;
         }
@@ -434,8 +496,8 @@
             .topbar { padding: 0 1rem; height: 55px; }
             .card { padding: 1.5rem 1.15rem; max-width: 100%; }
             .row-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-            h1 { font-size: 1.25rem; }
-            .subtext { font-size: 0.82rem; }
+            h1 { font-size: 1.2rem; }
+            .subtext { font-size: 0.8rem; }
             .account-type-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
             .account-type-card { padding: 0.95rem 0.5rem; }
         }
@@ -548,11 +610,13 @@
                     </div>
                 </div>
                 
+                <!-- NOMOR TELEPON DENGAN BORDER ASLI & RAPI -->
                 <div class="form-group">
                     <label for="no_telepon">Nomor Telepon</label>
-                    <div class="input-wrap">
+                    <div class="phone-input-wrap">
                         <i class="fas fa-phone icon-left"></i>
-                        <input id="no_telepon" type="tel" placeholder="+62 812-345-6789" required>
+                        <div class="phone-prefix">+62</div>
+                        <input id="no_telepon" type="tel" placeholder="831 - 7373 - 7373" required>
                     </div>
                 </div>
 
@@ -620,9 +684,10 @@
                     </div>
                     <div class="form-group">
                         <label for="telp_bisnis">Telp Bisnis (Opsional)</label>
-                        <div class="input-wrap">
+                        <div class="phone-input-wrap">
                             <i class="fas fa-phone-alt icon-left"></i>
-                            <input id="telp_bisnis" type="tel" placeholder="+62 812-345">
+                            <div class="phone-prefix">+62</div>
+                            <input id="telp_bisnis" type="tel" placeholder="831 - 7373">
                         </div>
                     </div>
                 </div>
@@ -803,40 +868,27 @@
             }
         }
 
-        // Auto format nomor telepon +62 & otomatis hapus angka 0 di depan
+        // Auto format nomor telepon dengan format 831 - 7373 - 7373 & hapus angka 0 di depan
         function setupPhoneAutoFormat(inputId) {
             const input = document.getElementById(inputId);
             if (!input) return;
 
-            input.addEventListener('focus', () => {
-                if (!input.value.startsWith('+62')) {
-                    input.value = '+62 ';
-                }
-            });
-
             input.addEventListener('input', (e) => {
-                let val = input.value.replace(/[^\d+]/g, '');
-                if (val.startsWith('+620')) {
-                    val = '+62' + val.substring(4);
-                } else if (!val.startsWith('+62')) {
-                    val = '+62' + val.replace('+', '');
+                let val = input.value.replace(/[^\d]/g, '');
+                if (val.startsWith('0')) {
+                    val = val.substring(1);
                 }
+                if (val.length > 12) val = val.substring(0, 12);
                 
-                let digits = val.substring(3);
-                if (digits.startsWith('0')) {
-                    digits = digits.substring(1);
+                let formatted = '';
+                if (val.length > 0) {
+                    formatted += val.substring(0, 3);
                 }
-                if (digits.length > 10) digits = digits.substring(0, 11);
-                
-                let formatted = '+62';
-                if (digits.length > 0) {
-                    formatted += ' ' + digits.substring(0, 3);
+                if (val.length > 3) {
+                    formatted += ' - ' + val.substring(3, 7);
                 }
-                if (digits.length > 3) {
-                    formatted += '-' + digits.substring(3, 6);
-                }
-                if (digits.length > 6) {
-                    formatted += '-' + digits.substring(6, 11);
+                if (val.length > 7) {
+                    formatted += ' - ' + val.substring(7, 12);
                 }
                 input.value = formatted;
             });
@@ -917,7 +969,8 @@
             const namaBelakang = document.getElementById('nama_belakang').value.trim();
             const fullName = namaBelakang ? `${namaDepan} ${namaBelakang}` : namaDepan;
             
-            const noTeleponFinal = document.getElementById('no_telepon').value.trim();
+            const rawPhone = document.getElementById('no_telepon').value.trim();
+            const noTeleponFinal = rawPhone ? '+62 ' + rawPhone : '';
             const alamat = document.getElementById('alamat').value.trim();
             
             let bisnisData = null;
@@ -926,7 +979,8 @@
             if (selectedAccountType === 'business') {
                 const namaBisnis = document.getElementById('nama_bisnis').value.trim();
                 const bidangBisnis = document.getElementById('bidang_bisnis').value;
-                const telpBisnisFinal = document.getElementById('telp_bisnis').value.trim();
+                const rawTelpBisnis = document.getElementById('telp_bisnis').value.trim();
+                const telpBisnisFinal = rawTelpBisnis ? '+62 ' + rawTelpBisnis : '';
                 const emailBisnis = document.getElementById('email_bisnis').value.trim();
                 logoFile = logoInput.files[0];
 
