@@ -320,7 +320,7 @@
             <img src="https://sitenexs.com/assets/logo/logo.png" alt="Logo" class="brand-mark" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Sitenexs&background=2563eb&color=fff&size=28&rounded=true';">
             <span class="brand-text">Sitenexs</span>
         </a>
-        <a href="https://sitenexs.com/" class="back-link">
+        <a href="https://sitenexs.com/" id="backLink" class="back-link">
             <i class="fas fa-arrow-left"></i> Kembali
         </a>
     </header>
@@ -382,7 +382,7 @@
             <div id="auth-message" role="status" aria-live="polite"></div>
 
             <div class="alt">
-                Belum punya akun? <a href="https://account.sitenexs.com/register/">Daftar di sini</a>
+                Belum punya akun? <a href="https://account.sitenexs.com/register/" id="registerLink">Daftar di sini</a>
             </div>
         </section>
     </main>
@@ -438,7 +438,71 @@
         const googleBtnText = document.getElementById('googleBtnText');
         const googleProvider = new GoogleAuthProvider();
 
+        const defaultHomeUrl = 'https://sitenexs.com/';
         const mainSiteOrigin = 'https://sitenexs.com';
+
+        function isSafeSitenexsUrl(rawUrl) {
+            if (!rawUrl) return false;
+            const candidate = String(rawUrl).trim();
+            if (!candidate) return false;
+
+            if (candidate.startsWith('/') && !candidate.startsWith('//')) {
+                return true;
+            }
+
+            try {
+                const parsed = new URL(candidate, window.location.origin);
+                if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+                    return false;
+                }
+                const host = parsed.hostname.toLowerCase();
+                return host === 'sitenexs.com' || host.endsWith('.sitenexs.com');
+            } catch {
+                return false;
+            }
+        }
+
+        function getTargetRedirectUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const paramKeys = ['redirect', 'redirect_to', 'next', 'returnUrl', 'return_url', 'callback'];
+
+            for (const key of paramKeys) {
+                const val = params.get(key);
+                if (val && isSafeSitenexsUrl(val)) {
+                    return new URL(val, window.location.origin).toString();
+                }
+            }
+
+            if (document.referrer && isSafeSitenexsUrl(document.referrer)) {
+                try {
+                    const refUrl = new URL(document.referrer);
+                    const path = refUrl.pathname.toLowerCase();
+                    if (!path.includes('/sign-in') && !path.includes('/register')) {
+                        return refUrl.toString();
+                    }
+                } catch {}
+            }
+
+            return defaultHomeUrl;
+        }
+
+        function appendAuthParams(targetUrl, uid) {
+            const urlObj = new URL(targetUrl, window.location.origin);
+            urlObj.searchParams.set('welcome', 'true');
+            urlObj.searchParams.set('uid', uid);
+            return urlObj.toString();
+        }
+
+        const initialTarget = getTargetRedirectUrl();
+        const backLinkEl = document.getElementById('backLink');
+        if (backLinkEl && initialTarget !== defaultHomeUrl) {
+            backLinkEl.href = initialTarget;
+        }
+
+        const registerLinkEl = document.getElementById('registerLink');
+        if (registerLinkEl && initialTarget !== defaultHomeUrl) {
+            registerLinkEl.href = `https://account.sitenexs.com/register/?redirect=${encodeURIComponent(initialTarget)}`;
+        }
 
         const togglePassword = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('password');
@@ -467,12 +531,10 @@
             }
         }
 
-        // Mencari email akun berdasarkan input Email, Username WA, atau Nomor WA
         async function resolveEmailFromIdentifier(rawInput) {
             const trimmed = rawInput.trim();
             if (!trimmed) return null;
 
-            // Jika format email langsung kembalikan
             if (trimmed.includes('@') && !trimmed.startsWith('@')) {
                 return trimmed;
             }
@@ -481,7 +543,6 @@
             const cleanUsername = trimmed.replace(/^@/, '').toLowerCase();
             const digitsOnly = trimmed.replace(/\D/g, '');
 
-            // Cek jika input merupakan nomor WhatsApp / Telepon
             if (digitsOnly.length >= 7 && /^[\d+\s()-]+$/.test(trimmed)) {
                 const normalized62 = digitsOnly.startsWith('0')
                     ? '62' + digitsOnly.slice(1)
@@ -507,7 +568,6 @@
                 }
             }
 
-            // Cek berdasarkan username WA / username akun
             const usernameCandidates = [...new Set([
                 trimmed,
                 trimmed.toLowerCase(),
@@ -544,7 +604,8 @@
             localStorage.setItem('sitenexs_logged_in', 'true');
             localStorage.setItem('sitenexs_uid', user.uid);
             localStorage.setItem('sitenexs_show_welcome', 'true');
-            window.location.assign(`https://sitenexs.com/?welcome=true&uid=${user.uid}`);
+            const destination = appendAuthParams(getTargetRedirectUrl(), user.uid);
+            window.location.assign(destination);
         }
 
         form.addEventListener('submit', async (event) => {
@@ -582,7 +643,10 @@
                     await signOut(auth);
                     showMessage('Anda belum mempunyai akun, silahkan mendaftar dulu', 'error');
                     setTimeout(() => {
-                        window.location.assign(`https://account.sitenexs.com/register/?email=${encodeURIComponent(user.email)}`);
+                        const targetAfterReg = getTargetRedirectUrl();
+                        window.location.assign(
+                            `https://account.sitenexs.com/register/?email=${encodeURIComponent(user.email)}&redirect=${encodeURIComponent(targetAfterReg)}`
+                        );
                     }, 1200);
                     return;
                 }
@@ -623,7 +687,10 @@
 
                     showMessage('Anda belum mempunyai akun, silahkan mendaftar dulu', 'error');
                     setTimeout(() => {
-                        window.location.assign(`https://account.sitenexs.com/register/?email=${encodeURIComponent(user.email)}`);
+                        const targetAfterReg = getTargetRedirectUrl();
+                        window.location.assign(
+                            `https://account.sitenexs.com/register/?email=${encodeURIComponent(user.email)}&redirect=${encodeURIComponent(targetAfterReg)}`
+                        );
                     }, 1200);
                     return;
                 }
