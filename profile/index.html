@@ -5,16 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Akun Mitra — Sitenexs</title>
     
-    <!-- Meta SEO -->
-    <meta name="description" content="Kelola informasi akun, profil, foto, logo bisnis, paket langganan, dan riwayat aktivitas Anda di ekosistem Sitenexs.">
+    <meta name="description" content="Kelola informasi akun, profil, foto, logo bisnis, paket langganan, artikel, dan riwayat aktivitas Anda di ekosistem Sitenexs.">
     <link rel="icon" type="image/png" href="https://sitenexs.com/assets/logo/logo.png">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -45,7 +41,6 @@
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* SISTEM TEMA PAKET LANGGANAN */
         body[data-package="pro"] {
             --primary: #0284c7;
             --primary-dark: #0369a1;
@@ -54,11 +49,9 @@
             --border-accent: #38bdf8;
             --shadow-card: 0 20px 40px -12px rgba(2, 132, 199, 0.22);
         }
-
         body[data-package="pro"] .profile-header-card::before {
             background: linear-gradient(90deg, #0284c7 0%, #f59e0b 100%);
         }
-
         body[data-package="pro"] .btn-primary {
             background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
             box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
@@ -74,14 +67,12 @@
             --border-accent: #c084fc;
             --shadow-card: 0 25px 50px -12px rgba(124, 58, 237, 0.28);
         }
-
         body[data-package="vip"] #navbar,
         body[data-package="ultimate"] #navbar,
         body[data-package="premium"] #navbar {
             border-bottom: 2px solid transparent;
             border-image: linear-gradient(90deg, #7c3aed, #fbbf24, #7c3aed) 1;
         }
-
         body[data-package="vip"] .profile-header-card,
         body[data-package="ultimate"] .profile-header-card,
         body[data-package="premium"] .profile-header-card {
@@ -89,14 +80,12 @@
             border: 1px solid rgba(124, 58, 237, 0.3);
             box-shadow: 0 20px 45px -10px rgba(124, 58, 237, 0.25);
         }
-
         body[data-package="vip"] .profile-header-card::before,
         body[data-package="ultimate"] .profile-header-card::before,
         body[data-package="premium"] .profile-header-card::before {
             height: 6px;
             background: linear-gradient(90deg, #7c3aed 0%, #fbbf24 50%, #d97706 100%);
         }
-
         body[data-package="vip"] .btn-primary,
         body[data-package="ultimate"] .btn-primary,
         body[data-package="premium"] .btn-primary {
@@ -129,67 +118,30 @@
         .text-primary { color: var(--primary); }
         .text-muted { color: var(--text-muted); }
 
-        /* BANNER DALAM PANGGILAN (DI BAWAH NAVBAR) */
         .active-call-banner {
-            display: none;
-            width: 100%;
-            max-width: 680px;
-            margin: 0.5rem auto 0;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.55rem 1rem;
-            background: linear-gradient(90deg, #059669 0%, #10b981 100%);
-            color: #ffffff;
-            border-radius: var(--radius-md);
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-            transition: var(--transition);
+            display: none; width: 100%; max-width: 680px; margin: 0.5rem auto 0;
+            align-items: center; justify-content: space-between; gap: 0.75rem;
+            padding: 0.55rem 1rem; background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+            color: #ffffff; border-radius: var(--radius-md); font-size: 0.8rem; font-weight: 700;
+            cursor: pointer; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); transition: var(--transition);
         }
-        .active-call-banner:hover {
-            filter: brightness(1.04);
-        }
-        .active-call-banner.active {
-            display: flex;
-        }
-        .active-call-banner-left {
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            min-width: 0;
-        }
+        .active-call-banner.active { display: flex; }
+        .active-call-banner-left { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
         .active-call-pulse {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #ffffff;
-            flex-shrink: 0;
+            width: 8px; height: 8px; border-radius: 50%; background: #ffffff; flex-shrink: 0;
             animation: callBannerPulse 1.3s infinite ease-in-out;
         }
         @keyframes callBannerPulse {
             0%, 100% { transform: scale(1); opacity: 1; }
             50% { transform: scale(1.45); opacity: 0.55; }
         }
-        .active-call-banner-text {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+        .active-call-banner-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .active-call-banner-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            background: rgba(255, 255, 255, 0.22);
-            padding: 0.24rem 0.65rem;
-            border-radius: var(--radius-full);
-            font-size: 0.72rem;
-            font-weight: 800;
-            flex-shrink: 0;
+            display: inline-flex; align-items: center; gap: 0.3rem;
+            background: rgba(255, 255, 255, 0.22); padding: 0.24rem 0.65rem;
+            border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 800; flex-shrink: 0;
         }
 
-        /* BUTTONS */
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
             padding: 0.6rem 1.2rem; font-size: 0.85rem; font-weight: 700;
@@ -204,25 +156,17 @@
         .btn-danger:hover { background: #ef4444; color: #fff; }
         .btn-wa {
             background: linear-gradient(135deg, var(--wa-green) 0%, var(--wa-green-dark) 100%);
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
-        }
-        .btn-wa:hover:not(:disabled) {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.38);
+            color: #ffffff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
         }
         .btn:disabled { opacity: 0.65; cursor: not-allowed; }
-        
         .btn-icon-only {
             width: 38px; height: 38px; padding: 0; border-radius: 50%;
             display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem;
         }
 
-        /* NAVBAR */
         #navbar {
             position: sticky; top: 0; z-index: 1000; background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); box-shadow: var(--shadow-sm);
-            transition: border-color 0.3s ease;
         }
         .nav-container { display: flex; align-items: center; justify-content: space-between; height: 65px; width: 100%; max-width: 680px; margin: 0 auto; padding: 0 1rem; }
         .logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.1rem; color: var(--text-main); }
@@ -230,32 +174,22 @@
         .logo-text { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #10b981 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; font-weight: 800; letter-spacing: -0.02em; }
         .nav-actions { display: flex; gap: 0.4rem; align-items: center; }
 
-        /* PROFILE LAYOUT */
         .profile-wrapper { padding: 1.5rem 0 4rem 0; width: 100%; }
-        
         .profile-header-card {
             background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl);
             padding: 1.75rem 1.25rem; box-shadow: var(--shadow-md); display: flex; flex-direction: column; align-items: center;
-            text-align: center; margin-bottom: 1.25rem; position: relative; overflow: hidden;
-            transition: var(--transition);
+            text-align: center; margin-bottom: 1.25rem; position: relative; overflow: hidden; transition: var(--transition);
         }
-
         .profile-header-card::before {
             content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
             background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
-            transition: var(--transition);
         }
-
-        .profile-avatar-container {
-            position: relative; width: 110px; height: 110px; margin-bottom: 0.85rem;
-        }
+        .profile-avatar-container { position: relative; width: 110px; height: 110px; margin-bottom: 0.85rem; }
         .profile-avatar-wrapper {
             width: 110px; height: 110px; border-radius: 50%; overflow: hidden; border: 3px solid var(--primary-light);
-            box-shadow: var(--shadow-md); background: #e2e8f0; display: grid; place-items: center; position: relative;
+            box-shadow: var(--shadow-md); background: #e2e8f0; display: grid; place-items: center;
         }
-        .profile-avatar {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-        }
+        .profile-avatar { width: 100%; height: 100%; object-fit: cover; display: block; }
         .avatar-initials {
             font-size: 2.6rem; font-weight: 800; color: #94a3b8; background: #e2e8f0;
             width: 100%; height: 100%; display: grid; place-items: center;
@@ -264,55 +198,27 @@
             position: absolute; bottom: 4px; right: 4px; background: var(--primary); color: #fff;
             width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
             font-size: 0.7rem; cursor: pointer; border: 2px solid #fff; transition: var(--transition);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
-        .create-post-trigger-btn:hover { background: var(--primary-dark); transform: scale(1.1); }
-
         .profile-name-row { display: flex; align-items: center; justify-content: center; gap: 0.35rem; margin-bottom: 0.15rem; flex-wrap: wrap; }
         .profile-name { font-size: 1.2rem; font-weight: 800; color: var(--text-main); line-height: 1.3; }
         .verified-badge { width: 16px; height: 16px; object-fit: contain; }
         .profile-email { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem; word-break: break-all; }
-        
-        .profile-badges-wrapper {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem; margin-bottom: 1rem; width: 100%;
-        }
+        .profile-badges-wrapper { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem; margin-bottom: 1rem; width: 100%; }
         .profile-business-tag { font-size: 0.75rem; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 0.28rem 0.85rem; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid rgba(37,99,235,0.15); }
-
-        /* Tombol Verifikasi Telepon / WA di Profil */
         .wa-verify-cta-btn {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #ffffff;
+            font-size: 0.75rem; font-weight: 700; color: #ffffff;
             background: linear-gradient(135deg, var(--wa-green) 0%, var(--wa-green-dark) 100%);
-            padding: 0.32rem 0.9rem;
-            border-radius: var(--radius-full);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.38rem;
-            cursor: pointer;
-            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
-            transition: var(--transition);
-        }
-        .wa-verify-cta-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 5px 14px rgba(16, 185, 129, 0.35);
+            padding: 0.32rem 0.9rem; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 0.38rem; cursor: pointer;
         }
         .wa-verified-pill {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #047857;
-            background: #ecfdf5;
-            padding: 0.28rem 0.85rem;
-            border-radius: var(--radius-full);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            border: 1px solid #a7f3d0;
+            font-size: 0.75rem; font-weight: 700; color: #047857; background: #ecfdf5;
+            padding: 0.28rem 0.85rem; border-radius: var(--radius-full); display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid #a7f3d0;
         }
 
         .profile-stats {
-            display: flex; gap: 2rem; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);
-            padding: 0.75rem 1rem; width: 100%; justify-content: center; margin-bottom: 0.25rem;
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+            border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);
+            padding: 0.75rem 0.5rem; width: 100%; text-align: center;
         }
         .stat-item { text-align: center; }
         .stat-value { font-weight: 800; font-size: 1.05rem; color: var(--text-main); }
@@ -321,304 +227,131 @@
         .profile-card {
             background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl);
             padding: 1.25rem; box-shadow: var(--shadow-sm); margin-bottom: 1.25rem;
+        }
+        .card-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; color: var(--text-main); }
+        .my-posts-list { display: flex; flex-direction: column; gap: 0.85rem; width: 100%; }
+
+        /* KARTU ARTIKEL DI PROFIL */
+        .article-item-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
+            padding: 0.9rem; box-shadow: var(--shadow-sm); transition: var(--transition);
+        }
+        .article-item-card:hover { border-color: var(--border-accent); }
+        .article-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.4rem; }
+        .article-item-cat {
+            font-size: 0.66rem; font-weight: 700; color: var(--primary); background: var(--primary-light);
+            padding: 0.16rem 0.55rem; border-radius: var(--radius-full); display: inline-block; margin-bottom: 0.35rem;
+        }
+        .article-item-title { font-size: 0.92rem; font-weight: 800; color: var(--text-main); line-height: 1.35; }
+        .article-item-excerpt { font-size: 0.78rem; color: var(--text-muted); margin: 0.35rem 0 0.65rem; line-height: 1.45; }
+        .article-item-meta {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+            padding-top: 0.6rem; border-top: 1px solid var(--border-subtle); font-size: 0.73rem; color: var(--text-muted);
+        }
+        .article-item-actions { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+        .mini-action-btn {
+            display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.3rem 0.62rem;
+            border-radius: var(--radius-sm); font-size: 0.72rem; font-weight: 700; cursor: pointer;
+            border: 1px solid var(--border-subtle); background: var(--bg-body); color: var(--text-main);
             transition: var(--transition);
         }
-        .card-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; color: var(--text-main); }
-        
-        .my-posts-list { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 0.85rem; 
-            width: 100%;
-        }
+        .mini-action-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .mini-action-btn.danger:hover { border-color: #fca5a5; color: #dc2626; background: #fef2f2; }
 
-        /* =========================================================
-           DESAIN KARTU POSTINGAN
-           ========================================================= */
+        /* KARTU POSTINGAN KOMUNITAS */
         .post-card {
             background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);
-            padding: 0; box-shadow: var(--shadow-sm); transition: var(--transition); animation: fadeIn 0.3s ease; width: 100%; overflow: hidden;
-            user-select: none; -webkit-touch-callout: none; text-align: left; position: relative;
+            padding: 0; box-shadow: var(--shadow-sm); transition: var(--transition); width: 100%; overflow: hidden;
+            user-select: none; text-align: left; position: relative;
         }
         .post-card-inner { padding: 0.85rem; }
-        
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-        
         .post-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.65rem; gap: 0.4rem; }
         .post-author { display: flex; align-items: center; gap: 0.5rem; min-width: 0; flex: 1; }
-        
         .post-author-img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; }
-        
         .author-info { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-        
         .author-name-row { display: flex; align-items: center; gap: 0.25rem; min-width: 0; }
         .author-name-link { text-decoration: none; color: inherit; display: inline-flex; align-items: center; min-width: 0; }
         .author-name-link:hover .author-name { text-decoration: underline; color: var(--primary); }
-        .author-name { 
-            font-weight: 800; 
-            font-size: 0.85rem; 
-            color: var(--text-main); 
-            white-space: nowrap; 
-            overflow: hidden; 
-            text-overflow: ellipsis; 
-            line-height: 1.3; 
-            transition: color 0.2s; 
-            padding-bottom: 1px;
-        }
-        .member-verification-icon { width: 13px; height: 13px; object-fit: contain; flex-shrink: 0; transform: translateY(0.5px); }
-        
+        .author-name { font-weight: 800; font-size: 0.85rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+        .member-verification-icon { width: 13px; height: 13px; object-fit: contain; flex-shrink: 0; }
         .author-time-wrapper { display: flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; color: var(--text-muted); font-weight: 500; margin-top: 0.05rem; }
-        
-        /* TOMBOL MENU TITIK TIGA (...) DI POJOK KANAN ATAS POSTINGAN */
+
         .post-options-container { position: relative; }
         .post-options-btn {
-            background: transparent; border: none; width: 28px; height: 28px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; color: var(--text-muted);
-            cursor: pointer; transition: var(--transition); font-size: 0.9rem;
+            background: transparent; width: 28px; height: 28px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: var(--text-muted); cursor: pointer;
         }
         .post-options-btn:hover { background: var(--bg-body); color: var(--text-main); }
-
         .post-options-dropdown {
             position: absolute; top: 100%; right: 0; background: #fff; border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md); box-shadow: var(--shadow-md); width: 230px; z-index: 100;
-            display: none; padding: 0.4rem; animation: fadeIn 0.2s ease;
+            display: none; padding: 0.4rem;
         }
         .post-options-dropdown.active { display: block; }
         .option-item {
             display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem;
             font-size: 0.75rem; font-weight: 600; color: var(--text-main); border-radius: var(--radius-sm);
-            cursor: pointer; transition: var(--transition); background: transparent; width: 100%; text-align: left;
+            cursor: pointer; background: transparent; width: 100%; text-align: left;
         }
         .option-item:hover { background: var(--primary-light); color: var(--primary); }
-        .option-item i { width: 16px; text-align: center; }
 
-        .post-badge {
-            font-size: 0.6rem; font-weight: 700; padding: 0.15rem 0.4rem; border-radius: var(--radius-full);
-            background: var(--bg-body); color: var(--text-muted); flex-shrink: 0; border: 1px solid var(--border-subtle);
-        }
-        .badge-pengumuman { background: #fef2f2; color: #ef4444; border-color: #fca5a5; }
-        .badge-tips { background: #fffbeb; color: #d97706; border-color: #fcd34d; }
-        .badge-bug { background: #faf5ff; color: #7e22ce; border-color: #d8b4fe; }
-
-        .post-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.3rem; line-height: 1.3; color: var(--text-main); word-break: break-word; }
-        .post-content { font-size: 0.8rem; color: var(--text-main); margin-bottom: 0.65rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+        .post-title { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.3rem; line-height: 1.3; color: var(--text-main); }
+        .post-content { font-size: 0.8rem; color: var(--text-main); margin-bottom: 0.65rem; line-height: 1.45; white-space: pre-wrap; }
         .post-image { width: 100%; max-height: 350px; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: 0.65rem; border: 1px solid var(--border-subtle); }
 
-        /* TOMBOL AKSI GAYA SOSMED & SEJAJAR RAPI */
         .post-actions {
-            display: flex; 
-            align-items: center; 
-            justify-content: space-between; 
-            border-top: 1px solid var(--border-subtle); 
-            padding: 0.3rem 0.5rem; 
-            gap: 0.25rem;
+            display: flex; align-items: center; justify-content: space-between;
+            border-top: 1px solid var(--border-subtle); padding: 0.3rem 0.5rem; gap: 0.25rem;
         }
-        .action-btn { 
-            flex: 1 1 0px; 
-            display: inline-flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 0.35rem; 
-            color: var(--text-muted); 
-            font-size: 0.75rem; 
-            font-weight: 600; 
-            cursor: pointer; 
-            transition: all 0.2s; 
-            background: transparent; 
-            padding: 0.45rem 0.2rem; 
-            border-radius: var(--radius-sm);
-            border: none;
-            white-space: nowrap;
+        .action-btn {
+            flex: 1 1 0px; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+            color: var(--text-muted); font-size: 0.75rem; font-weight: 600; cursor: pointer;
+            background: transparent; padding: 0.45rem 0.2rem; border-radius: var(--radius-sm); white-space: nowrap;
         }
         .action-btn:hover { background: var(--bg-body); color: var(--text-main); }
         .action-btn.liked { color: #ef4444; }
-
         .action-btn.delete-btn { color: #ef4444; }
         .action-btn.delete-btn:hover { background: #fef2f2; color: #dc2626; }
 
-        @keyframes likePop {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.35); }
-            100% { transform: scale(1); }
-        }
-        .action-btn.liked i { 
-            font-weight: 900; 
-            animation: likePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-        }
-
-        /* KOMENTAR SECTION */
-        .comments-section {
-            background: #fafafa; border-top: 1px solid var(--border-subtle);
-            padding: 0.85rem; display: none;
-            opacity: 0;
-            transform: translateY(-8px);
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-        .comments-section.active { 
-            display: block; 
-            opacity: 1;
-            transform: translateY(0);
-            animation: commentSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes commentSlideIn {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .comment-list { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.85rem; max-height: 250px; overflow-y: auto; padding-right: 0.4rem; }
-        
-        .comment-item { 
-            display: flex; gap: 0.5rem; align-items: flex-start; 
-            transition: all 0.3s ease; border-radius: var(--radius-md); padding: 0.15rem;
-        }
+        .comments-section { background: #fafafa; border-top: 1px solid var(--border-subtle); padding: 0.85rem; display: none; }
+        .comments-section.active { display: block; }
+        .comment-list { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.85rem; max-height: 250px; overflow-y: auto; }
+        .comment-item { display: flex; gap: 0.5rem; align-items: flex-start; }
         .comment-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle); flex-shrink: 0; }
-        
         .comment-content-wrapper { flex: 1; min-width: 0; }
-        .comment-bubble {
-            background: var(--bg-body); padding: 0.4rem 0.6rem; 
-            border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
-            display: inline-block; width: 100%; border: 1px solid var(--border-subtle);
-        }
-        
+        .comment-bubble { background: var(--bg-body); padding: 0.4rem 0.6rem; border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md); border: 1px solid var(--border-subtle); }
         .comment-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.15rem; }
         .comment-author-left { display: flex; align-items: center; gap: 0.25rem; min-width: 0; }
-        .comment-author-link { text-decoration: none; color: inherit; display: inline-flex; align-items: center; min-width: 0; }
-        .comment-author-link:hover .comment-author { text-decoration: underline; color: var(--primary); }
-        .comment-author { 
-            font-weight: 800; 
-            font-size: 0.75rem; 
-            color: var(--text-main); 
-            line-height: 1.3; 
-            transition: color 0.2s; 
-            padding-bottom: 1px;
-        }
-        
+        .comment-author-link { text-decoration: none; color: inherit; display: inline-flex; align-items: center; }
+        .comment-author { font-weight: 800; font-size: 0.75rem; color: var(--text-main); }
         .comment-text { font-size: 0.75rem; color: var(--text-main); word-break: break-word; line-height: 1.35; }
-        .comment-text .mention-link { color: var(--primary); font-weight: 700; text-decoration: none; }
-        .comment-text .mention-link:hover { text-decoration: underline; }
-
         .comment-footer-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.2rem; margin-left: 0.3rem; }
-        .comment-time { font-size: 0.6rem; color: var(--text-muted); font-weight: 500; }
-        .reply-trigger-btn { background: none; border: none; color: var(--primary); font-size: 0.65rem; font-weight: 700; cursor: pointer; padding: 0; transition: var(--transition); }
-        .reply-trigger-btn:hover { text-decoration: underline; }
-        .delete-comment-btn { background: none; border: none; color: #ef4444; font-size: 0.65rem; font-weight: 700; cursor: pointer; padding: 0; transition: var(--transition); }
-        .delete-comment-btn:hover { text-decoration: underline; }
-
-        /* FOKUS KOMENTAR & BLUR */
-        .comments-section.comment-focus-mode .comment-item:not(.focused-comment) {
-            filter: blur(4px);
-            opacity: 0.35;
-            pointer-events: none;
-            user-select: none;
-            transition: all 0.3s ease;
-        }
-        .comment-item.focused-comment {
-            position: relative;
-            z-index: 50;
-            transform: scale(1.02);
-            background: #fff;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
-            border: none;
-            padding: 0.3rem;
-            transition: all 0.3s ease;
-        }
-
-        /* MENTION AUTOCOMPLETE DROPDOWN */
-        .mention-dropdown {
-            position: absolute; bottom: 100%; left: 0; background: #fff;
-            border: 1px solid var(--border-medium); border-radius: var(--radius-md);
-            box-shadow: var(--shadow-md); width: 220px; max-height: 150px; overflow-y: auto;
-            z-index: 100; display: none; margin-bottom: 4px;
-        }
-        .mention-dropdown.active { display: block; }
-        .mention-item {
-            display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.6rem;
-            font-size: 0.75rem; cursor: pointer; border-bottom: 1px solid var(--border-subtle);
-            transition: var(--transition); color: var(--text-main);
-        }
-        .mention-item:hover, .mention-item.selected { background: var(--primary-light); color: var(--primary); }
-        .mention-item img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
-
+        .comment-time { font-size: 0.6rem; color: var(--text-muted); }
+        .reply-trigger-btn { background: none; color: var(--primary); font-size: 0.65rem; font-weight: 700; cursor: pointer; }
+        .delete-comment-btn { background: none; color: #ef4444; font-size: 0.65rem; font-weight: 700; cursor: pointer; }
         .comment-form { display: flex; gap: 0.5rem; align-items: center; position: relative; }
         .comment-form-avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-subtle); flex-shrink: 0; }
-        .comment-input-wrapper { flex: 1; display: flex; align-items: center; background: #fff; border: 1px solid var(--border-medium); border-radius: var(--radius-full); padding: 0.15rem 0.15rem 0.15rem 0.65rem; transition: var(--transition); position: relative; }
-        .comment-input-wrapper:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); }
+        .comment-input-wrapper { flex: 1; display: flex; align-items: center; background: #fff; border: 1px solid var(--border-medium); border-radius: var(--radius-full); padding: 0.15rem 0.15rem 0.15rem 0.65rem; position: relative; }
         .comment-input { flex: 1; background: transparent; font-size: 0.75rem; color: var(--text-main); height: 28px; }
-        .comment-submit-btn { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); flex-shrink: 0; border: none; }
-        .comment-submit-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+        .comment-submit-btn { width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
-        /* MODE FOKUS & BLUR POST CARD */
-        body.forum-focus-mode header,
-        body.forum-focus-mode .active-call-banner,
-        body.forum-focus-mode .profile-header-card,
-        body.forum-focus-mode .card-title,
-        body.forum-focus-mode .post-card:not(.focused-card) {
-            filter: blur(5px);
-            opacity: 0.35;
-            pointer-events: none;
-            user-select: none;
-            transition: all 0.3s ease;
-        }
-        .post-card.focused-card {
-            position: relative;
-            z-index: 9999;
-            transform: scale(1.02);
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.25);
-            border-color: var(--primary);
-            transition: all 0.3s ease;
-        }
-        .focus-backdrop {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.4);
-            backdrop-filter: blur(2px);
-            z-index: 9998;
-            display: none;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        body.forum-focus-mode .focus-backdrop {
-            display: block;
-            opacity: 1;
-        }
-
-        /* SIDEBAR BURGER (OFF-CANVAS DRAWER) */
-        .sidebar-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px);
-            z-index: 9999; opacity: 0; visibility: hidden; transition: var(--transition);
-        }
+        /* SIDEBAR & MODAL */
+        .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); z-index: 9999; opacity: 0; visibility: hidden; transition: var(--transition); }
         .sidebar-overlay.active { opacity: 1; visibility: visible; }
-        
-        .sidebar-drawer {
-            position: fixed; top: 0; right: -360px; width: min(340px, 85vw); height: 100%;
-            background: #fff; z-index: 10000; box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15);
-            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex; flex-direction: column; overflow-y: auto; padding: 1.25rem;
-        }
+        .sidebar-drawer { position: fixed; top: 0; right: -360px; width: min(340px, 85vw); height: 100%; background: #fff; z-index: 10000; box-shadow: -10px 0 30px rgba(15, 23, 42, 0.15); transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; overflow-y: auto; padding: 1.25rem; }
         .sidebar-drawer.active { right: 0; }
-        
-        .sidebar-header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-bottom: 0.85rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle);
-        }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.85rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border-subtle); }
         .sidebar-title { font-size: 1rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem; }
-        .close-sidebar-btn { background: var(--bg-body); border: none; width: 30px; height: 30px; border-radius: 50%; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; transition: var(--transition); }
-        .close-sidebar-btn:hover { background: #fee2e2; color: #ef4444; }
+        .close-sidebar-btn { background: var(--bg-body); width: 30px; height: 30px; border-radius: 50%; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
-        .form-group { margin-bottom: 1rem; }
+        .form-group { margin-bottom: 0.9rem; }
         .form-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem; }
-        .form-control {
-            width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border-medium);
-            border-radius: var(--radius-md); font-size: 0.85rem; background: var(--bg-body); color: var(--text-main);
-            transition: var(--transition);
-        }
+        .form-control { width: 100%; padding: 0.62rem 0.82rem; border: 1px solid var(--border-medium); border-radius: var(--radius-md); font-size: 0.85rem; background: var(--bg-body); color: var(--text-main); }
         .form-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-        
-        .logo-upload-container { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem; }
-        .business-logo-preview { width: 44px; height: 44px; border-radius: var(--radius-md); object-fit: cover; border: 1px solid var(--border-medium); background: #fff; box-shadow: var(--shadow-sm); }
 
-        /* MODAL */
+        .logo-upload-container { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem; }
+        .business-logo-preview { width: 44px; height: 44px; border-radius: var(--radius-md); object-fit: cover; border: 1px solid var(--border-medium); background: #fff; }
+
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(3px);
@@ -627,197 +360,46 @@
         }
         .modal-overlay.active { opacity: 1; visibility: visible; }
         .modal-content {
-            background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
-            padding: 1.25rem; transform: translateY(15px); transition: all 0.2s ease; box-shadow: var(--shadow-lg);
-            max-height: 90vh; overflow-y: auto;
+            background: #fff; width: 100%; max-width: 520px; border-radius: var(--radius-lg);
+            padding: 1.25rem; box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
         }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border-subtle); }
         .modal-header h3 { font-size: 0.95rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 0.45rem; }
-        .close-modal { background: var(--bg-body); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); border: none; }
-        .close-modal:hover { background: #fef2f2; color: #ef4444; }
+        .close-modal { background: var(--bg-body); width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; }
 
-        /* MODAL VERIFIKASI WHATSAPP / TELEPON */
-        .wa-phone-row {
-            display: flex;
-            gap: 0.45rem;
-            align-items: stretch;
-        }
-        .wa-code-select {
-            width: 92px;
-            flex-shrink: 0;
-            padding: 0.6rem 0.55rem;
-            border: 1px solid var(--border-medium);
-            border-radius: var(--radius-md);
-            font-size: 0.85rem;
-            font-weight: 700;
-            background: var(--bg-body);
-            color: var(--text-main);
-            cursor: pointer;
-        }
-        .wa-otp-panel {
-            margin-top: 0.85rem;
-            padding: 0.95rem;
-            background: #f8fafc;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-        }
-        .wa-otp-panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.65rem;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-        .otp-boxes-row {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 0.4rem;
-            margin-bottom: 0.75rem;
-        }
-        .otp-box-input {
-            width: 100%;
-            height: 42px;
-            text-align: center;
-            font-size: 1.05rem;
-            font-weight: 800;
-            background: #ffffff;
-            border: 1px solid var(--border-medium);
-            border-radius: var(--radius-sm);
-            color: var(--text-main);
-        }
-        .otp-box-input:focus {
-            border-color: var(--wa-green);
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
-        }
-        .wa-modal-status {
-            margin-top: 0.65rem;
-            font-size: 0.78rem;
-            font-weight: 600;
-            display: none;
-            padding: 0.5rem 0.7rem;
-            border-radius: var(--radius-sm);
-        }
-        .wa-modal-status.error {
-            display: block;
-            background: #fef2f2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-        }
-        .wa-modal-status.success {
-            display: block;
-            background: #ecfdf5;
-            color: #047857;
-            border: 1px solid #a7f3d0;
-        }
+        .wa-phone-row { display: flex; gap: 0.45rem; align-items: stretch; }
+        .wa-code-select { width: 92px; flex-shrink: 0; padding: 0.6rem 0.55rem; border: 1px solid var(--border-medium); border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 700; background: var(--bg-body); }
+        .wa-otp-panel { margin-top: 0.85rem; padding: 0.95rem; background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+        .wa-otp-panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; font-size: 0.78rem; font-weight: 700; }
+        .otp-boxes-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; margin-bottom: 0.75rem; }
+        .otp-box-input { width: 100%; height: 42px; text-align: center; font-size: 1.05rem; font-weight: 800; background: #ffffff; border: 1px solid var(--border-medium); border-radius: var(--radius-sm); }
+        .wa-modal-status { margin-top: 0.65rem; font-size: 0.78rem; font-weight: 600; display: none; padding: 0.5rem 0.7rem; border-radius: var(--radius-sm); }
+        .wa-modal-status.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+        .wa-modal-status.success { display: block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
 
-        /* ONBOARDING MODAL ("SIAPKAN PROFIL ANDA") */
-        .onboarding-steps-bar {
-            display: flex; align-items: center; gap: 0.4rem; margin-bottom: 1rem;
-        }
-        .onboarding-step-dot {
-            flex: 1; height: 5px; border-radius: var(--radius-full); background: var(--border-subtle);
-            transition: var(--transition);
-        }
-        .onboarding-step-dot.active { background: var(--primary); }
-        .onboarding-step-dot.done { background: var(--accent); }
-        .onboarding-step-panel { display: none; animation: fadeIn 0.25s ease; }
-        .onboarding-step-panel.active { display: block; }
-        .onboarding-hero-icon {
-            width: 68px; height: 68px; border-radius: 50%; background: var(--primary-light); color: var(--primary);
-            display: flex; align-items: center; justify-content: center; font-size: 1.75rem;
-            margin: 0.25rem auto 0.85rem auto; border: 2px solid rgba(37, 99, 235, 0.15);
-        }
-        .onboarding-avatar-preview {
-            width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-            border: 3px solid var(--primary-light); box-shadow: var(--shadow-md);
-            background: #e2e8f0; margin: 0.25rem auto 0.85rem auto; display: block;
-        }
-        .onboarding-title {
-            font-size: 1.05rem; font-weight: 800; color: var(--text-main); text-align: center; margin-bottom: 0.35rem;
-        }
-        .onboarding-desc {
-            font-size: 0.82rem; color: var(--text-muted); text-align: center; margin-bottom: 1.15rem; line-height: 1.5;
-        }
-        .onboarding-actions {
-            display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-            margin-top: 1.15rem; padding-top: 0.85rem; border-top: 1px solid var(--border-subtle);
-        }
-
-        /* UPLOAD FOTO POSTINGAN */
         .image-upload-wrapper { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
-        .image-upload-label { 
-            display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; 
-            border: 1px dashed var(--border-medium); border-radius: var(--radius-sm); 
-            color: var(--text-muted); cursor: pointer; font-size: 0.75rem; font-weight: 600; 
-            transition: var(--transition); width: fit-content;
-        }
-        .image-upload-label:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .image-upload-label { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; border: 1px dashed var(--border-medium); border-radius: var(--radius-sm); color: var(--text-muted); cursor: pointer; font-size: 0.75rem; font-weight: 600; width: fit-content; }
         .image-preview-container { position: relative; display: none; width: 100%; margin-top: 0.5rem; }
         .image-preview-container img { width: 100%; max-height: 250px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
-        .remove-image-btn { 
-            position: absolute; top: 0.5rem; right: 0.5rem; background: rgba(15, 23, 42, 0.7); 
-            color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; 
-            align-items: center; justify-content: center; cursor: pointer; border: none; font-size: 0.7rem; 
-        }
+        .remove-image-btn { position: absolute; top: 0.5rem; right: 0.5rem; background: rgba(15, 23, 42, 0.7); color: #fff; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.7rem; }
 
-        /* DIALOG CROP FOTO PROFIL */
-        .crop-dialog {
-            width: min(380px, calc(100% - 2rem));
-            padding: 1.25rem;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            background: #fff;
-            box-shadow: var(--shadow-lg);
-            margin: auto;
-        }
+        .crop-dialog { width: min(380px, calc(100% - 2rem)); padding: 1.25rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-lg); margin: auto; }
         .crop-dialog::backdrop { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); }
-
-        .crop-canvas {
-            display: block; width: 220px; height: 220px; margin: 1rem auto;
-            border-radius: 50%; background: #e2e8f0; cursor: grab; touch-action: none;
-        }
-        .crop-canvas:active { cursor: grabbing; }
+        .crop-canvas { display: block; width: 220px; height: 220px; margin: 1rem auto; border-radius: 50%; background: #e2e8f0; cursor: grab; touch-action: none; }
         .crop-zoom input { width: 100%; margin-top: 0.5rem; accent-color: var(--primary); }
         .crop-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
 
-        /* TOAST NOTIFICATION MODERN */
-        #toastContainer {
-            position: fixed; bottom: 20px; right: 20px; z-index: 10000;
-            display: flex; flex-direction: column; gap: 0.5rem; max-width: 320px; width: 100%;
-            pointer-events: none;
-        }
-        .toast {
-            background: #0f172a; color: #fff; padding: 0.75rem 1rem; border-radius: var(--radius-md);
-            font-size: 0.8rem; font-weight: 600; box-shadow: var(--shadow-lg);
-            display: flex; align-items: center; gap: 0.6rem; pointer-events: auto;
-            animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+        #toastContainer { position: fixed; bottom: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 0.5rem; max-width: 320px; width: 100%; pointer-events: none; }
+        .toast { background: #0f172a; color: #fff; padding: 0.75rem 1rem; border-radius: var(--radius-md); font-size: 0.8rem; font-weight: 600; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 0.6rem; pointer-events: auto; }
         .toast.success { background: #065f46; border-left: 4px solid #10b981; }
         .toast.error { background: #991b1b; border-left: 4px solid #ef4444; }
-        .toast.fadeOut { animation: toastOut 0.3s ease forwards; }
-
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateY(20px) scale(0.95); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes toastOut {
-            from { opacity: 1; transform: translateY(0) scale(1); }
-            to { opacity: 0; transform: translateY(10px) scale(0.95); }
-        }
     </style>
 </head>
 <body data-package="basic">
 
-    <!-- CONTAINER NOTIFIKASI TOAST -->
     <div id="toastContainer"></div>
 
-    <!-- BACKDROP MODE FOKUS -->
-    <div class="focus-backdrop" id="focusBackdrop" onclick="exitFocusMode()"></div>
-
-    <!-- SIDEBAR BURGER (DRAWER UNTUK EDIT PROFIL, FOTO & LOGO) -->
+    <!-- SIDEBAR BURGER -->
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
     <aside class="sidebar-drawer" id="sidebarDrawer">
         <div class="sidebar-header">
@@ -829,7 +411,7 @@
             <label class="form-label" style="text-align: left;">Foto Profil Utama</label>
             <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;">
                 <div style="width: 55px; height: 55px; border-radius: 50%; overflow: hidden; background: #e2e8f0; flex-shrink: 0; border: 2px solid var(--border-medium);">
-                    <img id="sidebarAvatarPreview" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20fill%3D%22%23e2e8f0%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2222%22%20fill%3D%22%2394a3b8%22%2F%3E%3Cpath%20d%3D%22M24%20114c0-22.1%2017.9-40%2040-40s40%2017.9%2040%2040%22%20fill%3D%22%2394a3b8%22%2F%3E%3C%2Fsvg%3E" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img id="sidebarAvatarPreview" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 <label for="avatarFileInput" class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.45rem 0.85rem; cursor: pointer; width: 100%;">
                     <i class="fas fa-camera"></i> Ganti Foto Profil
@@ -848,7 +430,6 @@
                 <input type="text" id="inputNamaBelakang" class="form-control">
             </div>
 
-            <!-- STATUS & TOMBOL VERIFIKASI TELEPON / WHATSAPP DI SIDEBAR -->
             <div class="form-group" style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
                 <label class="form-label">Nomor Telepon / WhatsApp</label>
                 <div id="sidebarWaStatusArea" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: var(--bg-body); padding: 0.55rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
@@ -862,7 +443,7 @@
             <div class="form-group" style="margin-top: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
                 <label class="form-label">Logo Bisnis / Toko</label>
                 <div class="logo-upload-container">
-                    <img id="businessLogoPreview" src="https://ui-avatars.com/api/?name=Logo&background=e2e8f0&color=475569" alt="Logo Bisnis" class="business-logo-preview">
+                    <img id="businessLogoPreview" src="" alt="Logo Bisnis" class="business-logo-preview">
                     <label for="logoFileInput" class="btn btn-secondary" style="font-size: 0.75rem; padding: 0.4rem 0.75rem; cursor: pointer;">
                         <i class="fas fa-upload"></i> Pilih Logo
                     </label>
@@ -892,31 +473,24 @@
                 <span class="logo-text" id="navLogoText">SITENEXS</span>
             </a>
             <div class="nav-actions">
-                <!-- Tombol Akses Pesan / Inbox -->
-                <a href="https://sitenexs.com/community/messages" class="btn btn-secondary btn-icon-only" title="Pesan Masuk"><i class="fas fa-envelope"></i></a>
+                <a href="https://blog.sitenexs.com/tulis" class="btn btn-primary" style="padding: 0.45rem 0.85rem; font-size: 0.76rem;"><i class="fas fa-pen"></i> Tulis Artikel</a>
                 <a href="https://sitenexs.com/community/" class="btn btn-secondary btn-icon-only" title="Komunitas"><i class="fas fa-comments"></i></a>
                 <button type="button" onclick="openSidebar()" class="btn btn-secondary btn-icon-only" title="Edit Profil & Pengaturan"><i class="fas fa-bars"></i></button>
             </div>
         </div>
     </header>
 
-    <!-- BANNER DI BAWAH NAVBAR SAAT SEDANG BERADA DI DALAM PANGGILAN -->
     <div id="activeCallBanner" class="active-call-banner" role="button" tabindex="0">
         <div class="active-call-banner-left">
             <span class="active-call-pulse"></span>
             <i id="activeCallBannerIcon" class="fas fa-phone-alt"></i>
             <span id="activeCallBannerText" class="active-call-banner-text">Dalam panggilan...</span>
         </div>
-        <span class="active-call-banner-cta">
-            <span>Masuk</span>
-            <i class="fas fa-chevron-right"></i>
-        </span>
+        <span class="active-call-banner-cta"><span>Masuk</span> <i class="fas fa-chevron-right"></i></span>
     </div>
 
-    <!-- KONTEN UTAMA PROFIL -->
     <main class="container profile-wrapper">
-
-        <!-- HEADER KARTU PROFIL -->
+        <!-- HEADER PROFIL -->
         <div class="profile-header-card">
             <div class="profile-avatar-container">
                 <div class="profile-avatar-wrapper" aria-hidden="true">
@@ -936,7 +510,6 @@
             
             <div class="profile-badges-wrapper">
                 <span id="profileHeaderBusiness" class="profile-business-tag"><i class="fas fa-store"></i> UMKM / Bisnis Mitra</span>
-                <!-- TOMBOL VERIFIKASI TELEPON / WHATSAPP OTOMATIS MUNCUL JIKA BELUM TERVERIFIKASI -->
                 <button type="button" id="profileVerifyWaBtn" class="wa-verify-cta-btn" onclick="openWaVerifyModal()" hidden>
                     <i class="fab fa-whatsapp"></i> Verifikasi WhatsApp
                 </button>
@@ -951,86 +524,113 @@
                     <div class="stat-label">Postingan</div>
                 </div>
                 <div class="stat-item">
-                    <div id="statLikeCount" class="stat-value text-primary">0</div>
+                    <div id="statArticleCount" class="stat-value text-primary">0</div>
+                    <div class="stat-label">Artikel</div>
+                </div>
+                <div class="stat-item">
+                    <div id="statLikeCount" class="stat-value" style="color: #ef4444;">0</div>
                     <div class="stat-label">Total Suka</div>
                 </div>
             </div>
         </div>
 
-        <!-- RIWAYAT POSTINGAN KOMUNITAS SAYA -->
+        <!-- ARTIKEL SAYA (REALTIME + EDIT & HAPUS) -->
+        <div class="profile-card">
+            <div class="card-title">
+                <span><i class="fas fa-newspaper text-primary"></i> Artikel Saya</span>
+                <a href="https://blog.sitenexs.com/tulis" class="mini-action-btn"><i class="fas fa-plus"></i> Buat Artikel</a>
+            </div>
+            <div class="my-posts-list" id="myArticlesContainer">
+                <div style="text-align:center; padding: 0.75rem; font-size:0.8rem; color:var(--text-muted);">Memuat artikel...</div>
+            </div>
+        </div>
+
+        <!-- POSTINGAN KOMUNITAS SAYA -->
         <div class="profile-card">
             <div class="card-title">
                 <span><i class="fas fa-comments text-primary"></i> Postingan Komunitas Saya</span>
             </div>
             <div class="my-posts-list" id="myPostsContainer">
-                <div class="loader-container">
-                    <p>Memuat...</p>
-                </div>
+                <div style="text-align:center; padding: 0.75rem; font-size:0.8rem; color:var(--text-muted);">Memuat...</div>
             </div>
         </div>
-
     </main>
 
-    <!-- MODAL VERIFIKASI TELEPON / WHATSAPP -->
+    <!-- MODAL EDIT ARTIKEL -->
+    <div class="modal-overlay" id="editArticleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-pen-to-square text-primary"></i> Edit Artikel</h3>
+                <button type="button" class="close-modal" onclick="closeEditArticleModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="editArticleForm" onsubmit="saveEditedArticle(event)">
+                <input type="hidden" id="editArticleId">
+                <div class="form-group">
+                    <label class="form-label">Judul Artikel</label>
+                    <input type="text" id="editArticleTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Kategori</label>
+                    <input type="text" id="editArticleCategory" class="form-control" placeholder="#Berita atau #Informasi">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Ringkasan</label>
+                    <textarea id="editArticleExcerpt" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Isi Artikel</label>
+                    <textarea id="editArticleContent" class="form-control" rows="6" required></textarea>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditArticleModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="saveEditArticleBtn"><i class="fas fa-save"></i> Simpan Artikel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL VERIFIKASI WA -->
     <div class="modal-overlay" id="waVerifyModal">
         <div class="modal-content" style="max-width: 420px;">
             <div class="modal-header">
                 <h3><i class="fab fa-whatsapp" style="color: var(--wa-green);"></i> Verifikasi Nomor WhatsApp</h3>
                 <button type="button" class="close-modal" onclick="closeWaVerifyModal()"><i class="fas fa-times"></i></button>
             </div>
-
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.45;">
                 Pastikan nomor WhatsApp Anda aktif. Kami akan mengirimkan 6 digit kode OTP ke nomor tersebut.
             </p>
-
             <div class="form-group">
                 <label class="form-label" for="waModalPhoneInput">Nomor WhatsApp</label>
                 <div class="wa-phone-row">
-                    <select id="waModalCodeSelect" class="wa-code-select" aria-label="Kode negara">
+                    <select id="waModalCodeSelect" class="wa-code-select">
                         <option value="+62" selected>+62</option>
                         <option value="+60">+60</option>
                         <option value="+65">+65</option>
-                        <option value="+673">+673</option>
-                        <option value="+66">+66</option>
-                        <option value="+63">+63</option>
-                        <option value="+84">+84</option>
-                        <option value="+81">+81</option>
-                        <option value="+82">+82</option>
-                        <option value="+86">+86</option>
-                        <option value="+91">+91</option>
-                        <option value="+966">+966</option>
-                        <option value="+971">+971</option>
-                        <option value="+61">+61</option>
                         <option value="+1">+1</option>
-                        <option value="+44">+44</option>
                     </select>
                     <input type="tel" id="waModalPhoneInput" class="form-control" inputmode="numeric" placeholder="85177137899">
                 </div>
             </div>
-
             <button type="button" class="btn btn-wa" id="waModalSendOtpBtn" style="width: 100%;">
                 <i class="fab fa-whatsapp"></i> <span id="waModalSendOtpText">Kirim Kode OTP</span>
             </button>
-
-            <!-- PANEL INPUT 6 DIGIT OTP -->
             <div class="wa-otp-panel" id="waModalOtpPanel" style="display: none;">
                 <div class="wa-otp-panel-header">
                     <span>Masukkan 6 Digit Kode OTP</span>
                     <span id="waModalCountdown" style="color: var(--text-muted); font-weight: 500;"></span>
                 </div>
                 <div class="otp-boxes-row" id="profileOtpBoxes">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 1">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 2">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 3">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 4">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 5">
-                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input" aria-label="Digit 6">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input">
+                    <input type="text" inputmode="numeric" maxlength="1" class="otp-box-input">
                 </div>
                 <button type="button" class="btn btn-primary" id="waModalConfirmOtpBtn" style="width: 100%;">
                     <span id="waModalConfirmOtpText">Konfirmasi & Simpan</span>
                 </button>
             </div>
-
             <div class="wa-modal-status" id="waModalStatus"></div>
         </div>
     </div>
@@ -1049,8 +649,6 @@
                 <div class="form-group">
                     <textarea id="postContent" class="form-control" rows="4" placeholder="Jelaskan pertanyaan atau bagikan pemikiran Anda secara detail..." required></textarea>
                 </div>
-                
-                <!-- FITUR UPLOAD FOTO POSTINGAN -->
                 <div class="form-group image-upload-wrapper">
                     <input type="file" id="postImage" accept="image/*" style="display: none;" onchange="previewImage(event)">
                     <label for="postImage" class="image-upload-label"><i class="fas fa-image"></i> Tambah Foto (Opsional)</label>
@@ -1059,7 +657,6 @@
                         <button type="button" class="remove-image-btn" onclick="removeImage()"><i class="fas fa-times"></i></button>
                     </div>
                 </div>
-
                 <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
                     <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
                     <button type="submit" class="btn btn-primary" id="submitPostBtn"><i class="fas fa-paper-plane"></i> Posting</button>
@@ -1068,106 +665,31 @@
         </div>
     </div>
 
-    <!-- MODAL ONBOARDING ("SIAPKAN PROFIL ANDA") -->
-    <div class="modal-overlay" id="onboardingModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-sparkles text-primary"></i> Siapkan Profil Anda</h3>
-                <span id="onboardingStepLabel" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">Langkah 1 dari 3</span>
-            </div>
-
-            <div class="onboarding-steps-bar">
-                <div class="onboarding-step-dot active" id="onboardingDot1"></div>
-                <div class="onboarding-step-dot" id="onboardingDot2"></div>
-                <div class="onboarding-step-dot" id="onboardingDot3"></div>
-            </div>
-
-            <!-- STEP 1: FOTO PROFIL -->
-            <div class="onboarding-step-panel active" id="onboardingStep1">
-                <img id="onboardingAvatarPreview" class="onboarding-avatar-preview" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20fill%3D%22%23e2e8f0%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2222%22%20fill%3D%22%2394a3b8%22%2F%3E%3Cpath%20d%3D%22M24%20114c0-22.1%2017.9-40%2040-40s40%2017.9%2040%2040%22%20fill%3D%22%2394a3b8%22%2F%3E%3C%2Fsvg%3E" alt="Foto Profil">
-                <h4 class="onboarding-title">Tambahkan Foto Profil</h4>
-                <p class="onboarding-desc">Pasang foto profil agar mitra lain di komunitas Sitenexs lebih mudah mengenali Anda.</p>
-                <div style="text-align: center;">
-                    <label for="avatarFileInput" class="btn btn-primary" style="cursor: pointer;">
-                        <i class="fas fa-camera"></i> Pilih Foto Profil
-                    </label>
-                </div>
-                <div class="onboarding-actions">
-                    <button type="button" class="btn btn-secondary" onclick="nextOnboardingStep(2)">Lewati</button>
-                    <button type="button" class="btn btn-primary" onclick="nextOnboardingStep(2)">Lanjut <i class="fas fa-arrow-right"></i></button>
-                </div>
-            </div>
-
-            <!-- STEP 2: POSTINGAN PERTAMA -->
-            <div class="onboarding-step-panel" id="onboardingStep2">
-                <div class="onboarding-hero-icon"><i class="fas fa-pen-nib"></i></div>
-                <h4 class="onboarding-title">Buat Postingan Pertama Anda</h4>
-                <p class="onboarding-desc">Perkenalkan diri atau usaha Anda di komunitas Sitenexs agar mulai terhubung dengan mitra lain.</p>
-                <form id="onboardingPostForm" onsubmit="submitOnboardingPost(event)">
-                    <div class="form-group">
-                        <input type="text" id="onboardingPostTitle" class="form-control" placeholder="Judul Singkat (Opsional)" style="font-weight: 700;">
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0.5rem;">
-                        <textarea id="onboardingPostContent" class="form-control" rows="3" placeholder="Halo semuanya! Saya baru bergabung di Sitenexs..." required></textarea>
-                    </div>
-                    <div class="onboarding-actions">
-                        <button type="button" class="btn btn-secondary" onclick="nextOnboardingStep(3)">Lewati</button>
-                        <button type="submit" class="btn btn-primary" id="onboardingPostBtn">
-                            <i class="fas fa-paper-plane"></i> Posting & Lanjut
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- STEP 3: IZINKAN NOTIFIKASI -->
-            <div class="onboarding-step-panel" id="onboardingStep3">
-                <div class="onboarding-hero-icon"><i class="fas fa-bell"></i></div>
-                <h4 class="onboarding-title">Izinkan Notifikasi</h4>
-                <p class="onboarding-desc">Aktifkan notifikasi agar Anda tidak ketinggalan pesan masuk, balasan komentar, maupun panggilan dari mitra.</p>
-                <div style="text-align: center;">
-                    <button type="button" class="btn btn-primary" id="onboardingNotifBtn" onclick="requestOnboardingNotification()">
-                        <i class="fas fa-bell"></i> Izinkan Notifikasi
-                    </button>
-                </div>
-                <div class="onboarding-actions">
-                    <button type="button" class="btn btn-secondary" onclick="finishOnboarding()">Lewati</button>
-                    <button type="button" class="btn btn-primary" onclick="finishOnboarding()">Selesai <i class="fas fa-check"></i></button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- DIALOG CROP FOTO PROFIL -->
-    <dialog id="avatarCropDialog" class="crop-dialog" aria-labelledby="crop-title">
-        <h2 id="crop-title" style="margin-top:0; font-size: 1.1rem; font-weight: 800;">Sesuaikan Foto Profil</h2>
+    <dialog id="avatarCropDialog" class="crop-dialog">
+        <h2 style="margin-top:0; font-size: 1.1rem; font-weight: 800;">Sesuaikan Foto Profil</h2>
         <p style="color:var(--text-muted); font-size:0.8rem;">Geser foto untuk memilih area, gunakan penggeser untuk zoom.</p>
-        
         <canvas id="cropCanvas" class="crop-canvas" width="220" height="220"></canvas>
-        
         <label class="crop-zoom" for="cropZoom" style="display:block; margin-bottom:0.75rem;">
             <span style="font-size:0.8rem; font-weight:600;">Perbesar</span>
             <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1">
         </label>
-        
         <div class="crop-actions">
             <button id="cancelCrop" class="btn btn-secondary" type="button" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">Batal</button>
             <button id="applyCrop" class="btn btn-primary" type="button" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">Gunakan</button>
         </div>
     </dialog>
 
-    <!-- SCRIPT FIREBASE & SUPABASE INTEGRATION -->
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
         import { getAuth, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence, updateProfile } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
         import { getFirestore, doc, getDoc, setDoc, updateDoc, arrayUnion, arrayRemove, deleteDoc, collection, query, where, getDocs, onSnapshot, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
         import { getDatabase } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-database.js';
-        import {
-            DEFAULT_CALL_PAGE_URL,
-            attachForcedIncomingCallRedirect,
-            attachOngoingCallBanner
-        } from 'https://sitenexs.com/assets/js/sitenexs-call-presence.js';
+        import { DEFAULT_CALL_PAGE_URL, attachForcedIncomingCallRedirect, attachOngoingCallBanner } from 'https://sitenexs.com/assets/js/sitenexs-call-presence.js';
 
         const WORKER_URL = 'https://sitenexs-otp.sitenexs.workers.dev';
+        const BLOG_API_BASE = 'https://blog-sitenexs.sitenexs.workers.dev/api';
+        const BLOG_ORIGIN = 'https://blog.sitenexs.com';
 
         const firebaseConfig = {
             apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
@@ -1184,15 +706,13 @@
         const avatarBucket = 'profile-photos';
         const logoBucket = 'business-logos';
         const forumBucket = 'forum-photos';
-
         const defaultPersonAvatar = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20128%20128%22%3E%3Crect%20width%3D%22128%22%20height%3D%22128%22%20fill%3D%22%23e2e8f0%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2246%22%20r%3D%2222%22%20fill%3D%22%2394a3b8%22%2F%3E%3Cpath%20d%3D%22M24%20114c0-22.1%2017.9-40%2040-40s40%2017.9%2040%2040%22%20fill%3D%22%2394a3b8%22%2F%3E%3C%2Fsvg%3E";
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         const rtdb = getDatabase(app);
         const auth = getAuth(app);
-        
-        setPersistence(auth, browserLocalPersistence).catch(err => console.log(err));
+        setPersistence(auth, browserLocalPersistence).catch(() => {});
 
         let currentUid = null;
         let currentUser = null;
@@ -1202,7 +722,13 @@
         let cleanupIncomingRedirect = null;
         let cleanupOngoingBanner = null;
 
-        // State Verifikasi WA
+        let postLikesTotal = 0;
+        let articleLikesTotal = 0;
+        let myArticlesCache = [];
+        let unsubUserDoc = null;
+        let unsubPostsDoc = null;
+        let articlePollTimer = null;
+
         let currentWaVerified = false;
         let currentSavedPhone = '';
         let waOtpSession = { uid: '', token: '', expiredAt: 0 };
@@ -1210,29 +736,209 @@
 
         const avatarImg = document.getElementById('profileAvatarImg');
         const sidebarAvatarPreview = document.getElementById('sidebarAvatarPreview');
-        const onboardingAvatarPreview = document.getElementById('onboardingAvatarPreview');
         const avatarInitials = document.getElementById('avatarInitials');
         const avatarFileInput = document.getElementById('avatarFileInput');
-
         const logoPreviewImg = document.getElementById('businessLogoPreview');
         const headerName = document.getElementById('profileHeaderName');
         const headerEmail = document.getElementById('profileHeaderEmail');
         const headerBusiness = document.getElementById('profileHeaderBusiness');
         const profileBadgesContainer = document.getElementById('profileBadgesContainer');
         const statPostCount = document.getElementById('statPostCount');
+        const statArticleCount = document.getElementById('statArticleCount');
         const statLikeCount = document.getElementById('statLikeCount');
-        
         const inputNamaDepan = document.getElementById('inputNamaDepan');
         const inputNamaBelakang = document.getElementById('inputNamaBelakang');
         const myPostsContainer = document.getElementById('myPostsContainer');
-
+        const myArticlesContainer = document.getElementById('myArticlesContainer');
         const modal = document.getElementById('postModal');
-        const onboardingModal = document.getElementById('onboardingModal');
         const form = document.getElementById('createPostForm');
         const submitBtn = document.getElementById('submitPostBtn');
         const forumCollection = collection(db, "forum_posts");
 
-        // Elemen UI Verifikasi WA
+        function escapeHtml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function slugify(text) {
+            return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'artikel';
+        }
+
+        function getArticleUrl(art) {
+            return `${BLOG_ORIGIN}/article/${encodeURIComponent(art.slug || slugify(art.title))}/${encodeURIComponent(String(art.id))}`;
+        }
+
+        function updateTotalLikesUI() {
+            statLikeCount.innerText = String(postLikesTotal + articleLikesTotal);
+        }
+
+        function buildBadgesHtml(isVerified, isPro, cls = 'verified-badge') {
+            let html = '';
+            if (isVerified) {
+                html += `<img src="https://sitenexs.com/assets/logo/verified.png" class="${cls}" alt="Verified" title="Verified">`;
+            }
+            if (isPro) {
+                html += `<img src="https://sitenexs.com/assets/logo/lencana.png" class="${cls}" alt="Pro Badge" title="Lencana Pro" style="margin-left: 2px;">`;
+            }
+            return html;
+        }
+
+        window.showToast = function(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const iconClass = type === 'error' ? 'fa-exclamation-circle' : (type === 'info' ? 'fa-info-circle' : 'fa-check-circle');
+            toast.innerHTML = `<i class="fas ${iconClass}"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 3000);
+        };
+
+        // Sinkronisasi badge & identitas user ke server blog agar artikel ikut terupdate jika badge dicabut
+        async function syncProfileToBlogServer(profileObj) {
+            try {
+                await fetch(`${BLOG_API_BASE}/users/sync-badge`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        uid: profileObj.uid,
+                        name: profileObj.nama,
+                        isVerified: Boolean(profileObj.isVerified),
+                        isPro: Boolean(profileObj.isPro)
+                    })
+                });
+            } catch (e) {}
+        }
+
+        // Memuat & menyinkronkan artikel milik user + like artikel secara realtime
+        async function loadAndSyncUserArticles() {
+            if (!currentUid) return;
+            try {
+                const res = await fetch(`${BLOG_API_BASE}/posts`, { headers: { 'Accept': 'application/json' } });
+                if (!res.ok) return;
+                const data = await res.json();
+                const allPosts = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
+
+                const myName = (currentUserData?.nama || headerName.innerText || '').trim().toLowerCase();
+                const mine = allPosts.filter(p => {
+                    const pUid = p.authorUid || p.author_uid || '';
+                    if (pUid && pUid === currentUid) return true;
+                    return myName && String(p.author || '').trim().toLowerCase() === myName;
+                }).sort((a, b) => Number(b.id) - Number(a.id));
+
+                myArticlesCache = mine;
+                statArticleCount.innerText = String(mine.length);
+                articleLikesTotal = mine.reduce((sum, item) => sum + (Number(item.likes) || 0), 0);
+                updateTotalLikesUI();
+
+                if (!mine.length) {
+                    myArticlesContainer.innerHTML = '<div style="text-align:center; padding: 0.75rem; font-size:0.8rem; color:var(--text-muted);">Belum ada artikel yang dipublikasikan.</div>';
+                    return;
+                }
+
+                const badgeHtml = buildBadgesHtml(currentUserData?.isVerified, currentUserData?.isPro, 'member-verification-icon');
+                myArticlesContainer.innerHTML = mine.map(art => {
+                    const cat = String(art.category || '#Berita').startsWith('#') ? art.category : `#${art.category || 'Berita'}`;
+                    const likesNum = Number(art.likes) || 0;
+                    const commentsNum = Array.isArray(art.comments) ? art.comments.length : 0;
+                    return `
+                        <article class="article-item-card" data-article-id="${escapeHtml(String(art.id))}">
+                            <div class="article-item-top">
+                                <div>
+                                    <span class="article-item-cat">${escapeHtml(cat)}</span>
+                                    <h3 class="article-item-title">
+                                        <a href="${getArticleUrl(art)}" target="_blank" rel="noopener noreferrer">${escapeHtml(art.title || 'Tanpa Judul')}</a>
+                                        ${badgeHtml}
+                                    </h3>
+                                </div>
+                            </div>
+                            <p class="article-item-excerpt">${escapeHtml(art.excerpt || String(art.content || '').slice(0, 130))}</p>
+                            <div class="article-item-meta">
+                                <span><i class="far fa-heart" style="color:#ef4444;"></i> ${likesNum} Suka &middot; <i class="far fa-comment"></i> ${commentsNum} Komentar</span>
+                                <div class="article-item-actions">
+                                    <button type="button" class="mini-action-btn" onclick="openEditArticleModal('${escapeHtml(String(art.id))}')">
+                                        <i class="fas fa-pen"></i> Edit
+                                    </button>
+                                    <button type="button" class="mini-action-btn danger" onclick="deleteUserArticle('${escapeHtml(String(art.id))}')">
+                                        <i class="fas fa-trash"></i> Hapus
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error('Gagal memuat artikel user:', err);
+            }
+        }
+
+        window.openEditArticleModal = function(articleId) {
+            const art = myArticlesCache.find(item => String(item.id) === String(articleId));
+            if (!art) return;
+            document.getElementById('editArticleId').value = String(art.id);
+            document.getElementById('editArticleTitle').value = art.title || '';
+            document.getElementById('editArticleCategory').value = art.category || '#Berita';
+            document.getElementById('editArticleExcerpt').value = art.excerpt || '';
+            document.getElementById('editArticleContent').value = art.content || '';
+            document.getElementById('editArticleModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeEditArticleModal = function() {
+            document.getElementById('editArticleModal').classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        window.saveEditedArticle = async function(e) {
+            e.preventDefault();
+            const articleId = document.getElementById('editArticleId').value;
+            const btn = document.getElementById('saveEditArticleBtn');
+            btn.disabled = true;
+            btn.innerHTML = 'Menyimpan...';
+
+            const payload = {
+                title: document.getElementById('editArticleTitle').value.trim(),
+                category: document.getElementById('editArticleCategory').value.trim() || '#Berita',
+                excerpt: document.getElementById('editArticleExcerpt').value.trim(),
+                content: document.getElementById('editArticleContent').value.trim(),
+                authorUid: currentUid,
+                authorVerified: Boolean(currentUserData?.isVerified),
+                authorPro: Boolean(currentUserData?.isPro)
+            };
+
+            try {
+                const res = await fetch(`${BLOG_API_BASE}/posts/${encodeURIComponent(articleId)}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('Gagal update artikel');
+                window.closeEditArticleModal();
+                window.showToast('Artikel berhasil diperbarui & sitemap disinkronkan!');
+                await loadAndSyncUserArticles();
+            } catch (err) {
+                window.showToast('Gagal menyimpan perubahan artikel.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> Simpan Artikel';
+            }
+        };
+
+        window.deleteUserArticle = async function(articleId) {
+            if (!confirm('Hapus artikel ini secara permanen? Sitemap artikel juga akan otomatis diperbarui.')) return;
+            try {
+                const res = await fetch(`${BLOG_API_BASE}/posts/${encodeURIComponent(articleId)}`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ uid: currentUid })
+                });
+                if (!res.ok) throw new Error('Gagal hapus artikel');
+                window.showToast('Artikel dihapus & sitemap artikel diperbarui!');
+                await loadAndSyncUserArticles();
+            } catch (err) {
+                window.showToast('Gagal menghapus artikel.', 'error');
+            }
+        };
+
+        // WA Verification UI & Logic
         const profileVerifyWaBtn = document.getElementById('profileVerifyWaBtn');
         const profileWaVerifiedBadge = document.getElementById('profileWaVerifiedBadge');
         const sidebarWaNumberText = document.getElementById('sidebarWaNumberText');
@@ -1252,39 +958,13 @@
         function sanitizeLocalPhone(raw, codeStr) {
             let digits = String(raw || '').replace(/\D/g, '');
             const cleanCode = String(codeStr || '').replace(/\D/g, '');
-            if (cleanCode && digits.startsWith(cleanCode) && digits.length > cleanCode.length + 7) {
-                digits = digits.slice(cleanCode.length);
-            }
+            if (cleanCode && digits.startsWith(cleanCode) && digits.length > cleanCode.length + 7) digits = digits.slice(cleanCode.length);
             return digits.replace(/^0+/, '');
-        }
-
-        function parseSavedPhoneToFields(rawPhone) {
-            const digits = String(rawPhone || '').replace(/\D/g, '');
-            if (!digits) {
-                waModalCodeSelect.value = '+62';
-                waModalPhoneInput.value = '';
-                return;
-            }
-            const codes = Array.from(waModalCodeSelect.options)
-                .map(opt => opt.value)
-                .sort((a, b) => b.length - a.length);
-
-            for (const c of codes) {
-                const cDigits = c.replace(/\D/g, '');
-                if (digits.startsWith(cDigits) && digits.length > cDigits.length) {
-                    waModalCodeSelect.value = c;
-                    waModalPhoneInput.value = digits.slice(cDigits.length).replace(/^0+/, '');
-                    return;
-                }
-            }
-            waModalCodeSelect.value = '+62';
-            waModalPhoneInput.value = digits.replace(/^0+/, '');
         }
 
         function updateWaVerificationUI(isVerified, phoneDisplay) {
             currentWaVerified = Boolean(isVerified);
             currentSavedPhone = phoneDisplay || '';
-
             if (currentWaVerified) {
                 profileVerifyWaBtn.hidden = true;
                 profileWaVerifiedBadge.hidden = false;
@@ -1301,12 +981,7 @@
         }
 
         function setWaModalStatus(msg, type = 'error') {
-            if (!msg) {
-                waModalStatus.style.display = 'none';
-                waModalStatus.textContent = '';
-                waModalStatus.className = 'wa-modal-status';
-                return;
-            }
+            if (!msg) { waModalStatus.style.display = 'none'; return; }
             waModalStatus.textContent = msg;
             waModalStatus.className = `wa-modal-status ${type}`;
             waModalStatus.style.display = 'block';
@@ -1314,13 +989,11 @@
 
         window.openWaVerifyModal = function() {
             closeSidebar();
-            parseSavedPhoneToFields(currentSavedPhone);
             setWaModalStatus('');
             waModalOtpPanel.style.display = 'none';
             profileOtpBoxes.forEach(el => el.value = '');
             waVerifyModal.classList.add('active');
             document.body.style.overflow = 'hidden';
-            setTimeout(() => waModalPhoneInput.focus(), 100);
         };
 
         window.closeWaVerifyModal = function() {
@@ -1331,117 +1004,29 @@
             waModalSendOtpText.textContent = 'Kirim Kode OTP';
         };
 
-        waModalPhoneInput.addEventListener('input', () => {
-            const cleaned = sanitizeLocalPhone(waModalPhoneInput.value, waModalCodeSelect.value);
-            if (waModalPhoneInput.value !== cleaned) {
-                waModalPhoneInput.value = cleaned;
-            }
-        });
-
-        function getProfileOtpCode() {
-            return profileOtpBoxes.map(el => el.value.trim()).join('');
-        }
-
-        profileOtpBoxes.forEach((input, idx) => {
-            input.addEventListener('input', (e) => {
-                const val = e.target.value.replace(/\D/g, '');
-                e.target.value = val ? val.slice(-1) : '';
-                if (e.target.value && idx < profileOtpBoxes.length - 1) {
-                    profileOtpBoxes[idx + 1].focus();
-                } else if (getProfileOtpCode().length === 6) {
-                    waModalConfirmOtpBtn.focus();
-                }
-            });
-
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !input.value && idx > 0) {
-                    profileOtpBoxes[idx - 1].value = '';
-                    profileOtpBoxes[idx - 1].focus();
-                } else if (e.key === 'ArrowLeft' && idx > 0) {
-                    profileOtpBoxes[idx - 1].focus();
-                } else if (e.key === 'ArrowRight' && idx < profileOtpBoxes.length - 1) {
-                    profileOtpBoxes[idx + 1].focus();
-                }
-            });
-
-            input.addEventListener('paste', (e) => {
-                e.preventDefault();
-                const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
-                pasted.split('').forEach((ch, i) => {
-                    if (profileOtpBoxes[i]) profileOtpBoxes[i].value = ch;
-                });
-                const targetIdx = Math.min(pasted.length, profileOtpBoxes.length - 1);
-                profileOtpBoxes[targetIdx].focus();
-            });
-        });
-
-        function startWaModalCooldown(seconds = 60) {
-            clearInterval(waOtpCooldownTimer);
-            waModalSendOtpBtn.disabled = true;
-            let sisa = seconds;
-            waModalSendOtpText.textContent = `Kirim Ulang (${sisa}d)`;
-            waModalCountdown.textContent = `${sisa} detik`;
-            waOtpCooldownTimer = setInterval(() => {
-                sisa--;
-                if (sisa <= 0) {
-                    clearInterval(waOtpCooldownTimer);
-                    waModalSendOtpBtn.disabled = false;
-                    waModalSendOtpText.textContent = 'Kirim Ulang Kode OTP';
-                    waModalCountdown.textContent = '';
-                } else {
-                    waModalSendOtpText.textContent = `Kirim Ulang (${sisa}d)`;
-                    waModalCountdown.textContent = `${sisa} detik`;
-                }
-            }, 1000);
-        }
-
         waModalSendOtpBtn.addEventListener('click', async () => {
             if (!currentUid) return;
-
-            const code = waModalCodeSelect.value;
-            const localNum = sanitizeLocalPhone(waModalPhoneInput.value, code);
-            waModalPhoneInput.value = localNum;
-
-            if (localNum.length < 7) {
-                setWaModalStatus('Masukkan nomor WhatsApp yang valid terlebih dahulu.', 'error');
-                waModalPhoneInput.focus();
-                return;
-            }
-
-            const fullDigits = code.replace(/\D/g, '') + localNum;
-
+            const localNum = sanitizeLocalPhone(waModalPhoneInput.value, waModalCodeSelect.value);
+            if (localNum.length < 7) { setWaModalStatus('Masukkan nomor WhatsApp yang valid.', 'error'); return; }
+            const fullDigits = waModalCodeSelect.value.replace(/\D/g, '') + localNum;
             waModalSendOtpBtn.disabled = true;
             waModalSendOtpText.textContent = 'Mengirim OTP...';
-            setWaModalStatus('');
-
             try {
                 const res = await fetch(`${WORKER_URL}/send`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        uid: currentUid,
-                        phone: fullDigits
-                    })
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ uid: currentUid, phone: fullDigits })
                 });
                 const data = await res.json();
-
                 if (data.status) {
-                    waOtpSession = {
-                        uid: currentUid,
-                        token: data.token,
-                        expiredAt: data.expiredAt
-                    };
+                    waOtpSession = { uid: currentUid, token: data.token, expiredAt: data.expiredAt };
                     waModalOtpPanel.style.display = 'block';
-                    profileOtpBoxes.forEach(el => el.value = '');
-                    profileOtpBoxes[0].focus();
-                    setWaModalStatus(data.message || 'Kode OTP terkirim ke WhatsApp Anda.', 'success');
-                    startWaModalCooldown(60);
+                    setWaModalStatus(data.message || 'Kode OTP terkirim ke WhatsApp.', 'success');
                 } else {
-                    setWaModalStatus(data.message || 'Gagal mengirim kode OTP.', 'error');
+                    setWaModalStatus(data.message || 'Gagal mengirim OTP.', 'error');
                     waModalSendOtpBtn.disabled = false;
                     waModalSendOtpText.textContent = 'Kirim Kode OTP';
                 }
-            } catch (err) {
+            } catch (e) {
                 setWaModalStatus('Gagal terhubung ke server OTP.', 'error');
                 waModalSendOtpBtn.disabled = false;
                 waModalSendOtpText.textContent = 'Kirim Kode OTP';
@@ -1449,926 +1034,287 @@
         });
 
         waModalConfirmOtpBtn.addEventListener('click', async () => {
-            if (!currentUid) return;
-
-            const otpCode = getProfileOtpCode();
-            if (otpCode.length !== 6) {
-                setWaModalStatus('Masukkan 6 digit kode OTP dari WhatsApp Anda.', 'error');
-                return;
-            }
-
+            const otpCode = profileOtpBoxes.map(el => el.value.trim()).join('');
+            if (otpCode.length !== 6) { setWaModalStatus('Masukkan 6 digit kode OTP.', 'error'); return; }
             waModalConfirmOtpBtn.disabled = true;
-            waModalConfirmOtpText.textContent = 'Memverifikasi...';
-
             try {
                 const res = await fetch(`${WORKER_URL}/verify`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        uid: waOtpSession.uid || currentUid,
-                        code: otpCode,
-                        token: waOtpSession.token,
-                        expiredAt: waOtpSession.expiredAt
-                    })
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ uid: currentUid, code: otpCode, token: waOtpSession.token, expiredAt: waOtpSession.expiredAt })
                 });
                 const data = await res.json();
-
                 if (data.status) {
-                    clearInterval(waOtpCooldownTimer);
-                    const code = waModalCodeSelect.value;
-                    const localNum = sanitizeLocalPhone(waModalPhoneInput.value, code);
-                    const formattedWithPlus = `${code}${localNum}`;
-                    const digitsOnly = formattedWithPlus.replace(/\D/g, '');
-
-                    // Simpan status terverifikasi ke Firestore secara otomatis
+                    const localNum = sanitizeLocalPhone(waModalPhoneInput.value, waModalCodeSelect.value);
+                    const formattedWithPlus = `${waModalCodeSelect.value}${localNum}`;
                     await setDoc(doc(db, 'users', currentUid), {
-                        noTelepon: formattedWithPlus,
-                        noWa: digitsOnly,
-                        waVerified: true,
-                        waVerifiedAt: new Date().toISOString()
+                        noTelepon: formattedWithPlus, noWa: formattedWithPlus.replace(/\D/g, ''), waVerified: true
                     }, { merge: true });
-
                     updateWaVerificationUI(true, formattedWithPlus);
-                    showToast('Nomor WhatsApp berhasil diverifikasi!');
+                    window.showToast('Nomor WhatsApp berhasil diverifikasi!');
                     closeWaVerifyModal();
                 } else {
                     setWaModalStatus(data.message || 'Kode OTP tidak sesuai.', 'error');
                 }
-            } catch (err) {
-                setWaModalStatus('Terjadi kesalahan saat memverifikasi OTP.', 'error');
             } finally {
                 waModalConfirmOtpBtn.disabled = false;
-                waModalConfirmOtpText.textContent = 'Konfirmasi & Simpan';
             }
         });
 
-        window.openSidebar = function() {
-            document.getElementById('sidebarOverlay').classList.add('active');
-            document.getElementById('sidebarDrawer').classList.add('active');
+        window.openSidebar = function() { document.getElementById('sidebarOverlay').classList.add('active'); document.getElementById('sidebarDrawer').classList.add('active'); };
+        window.closeSidebar = function() { document.getElementById('sidebarOverlay').classList.remove('active'); document.getElementById('sidebarDrawer').classList.remove('active'); };
+        window.checkAuthAndOpenModal = function() { modal.classList.add('active'); document.body.style.overflow = 'hidden'; };
+        window.closeModal = function() { modal.classList.remove('active'); document.body.style.overflow = ''; removeImage(); };
+        window.previewImage = function(ev) {
+            const f = ev.target.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = e => { document.getElementById('imagePreview').src = e.target.result; document.getElementById('imagePreviewContainer').style.display = 'block'; };
+            r.readAsDataURL(f);
         };
-        window.closeSidebar = function() {
-            document.getElementById('sidebarOverlay').classList.remove('active');
-            document.getElementById('sidebarDrawer').classList.remove('active');
-        };
+        window.removeImage = function() { document.getElementById('postImage').value = ''; document.getElementById('imagePreviewContainer').style.display = 'none'; };
 
-        window.checkAuthAndOpenModal = function() {
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        window.closeModal = function() {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-            removeImage();
-        }
-
-        // ONBOARDING FUNCTIONS ("SIAPKAN PROFIL ANDA")
-        window.openOnboardingModal = function() {
-            if (!onboardingModal) return;
-            window.nextOnboardingStep(1);
-            onboardingModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        };
-
-        window.nextOnboardingStep = function(step) {
-            const label = document.getElementById('onboardingStepLabel');
-            if (label) label.innerText = `Langkah ${step} dari 3`;
-
-            for (let i = 1; i <= 3; i++) {
-                const panel = document.getElementById(`onboardingStep${i}`);
-                const dot = document.getElementById(`onboardingDot${i}`);
-                if (panel) panel.classList.toggle('active', i === step);
-                if (dot) {
-                    dot.classList.remove('active', 'done');
-                    if (i < step) dot.classList.add('done');
-                    else if (i === step) dot.classList.add('active');
-                }
-            }
-        };
-
-        window.submitOnboardingPost = async function(e) {
-            e.preventDefault();
-            if (!currentUid) return;
-
-            const title = document.getElementById('onboardingPostTitle').value.trim();
-            const content = document.getElementById('onboardingPostContent').value.trim();
-            if (!content) return;
-
-            const btn = document.getElementById('onboardingPostBtn');
-            btn.disabled = true;
-            btn.innerHTML = 'Memposting...';
-
-            try {
-                const nameVal = headerName.innerText || currentUser?.displayName || "Mitra Sitenexs";
-                const verifiedVal = currentUserData ? Boolean(currentUserData.isVerified) : false;
-
-                await addDoc(forumCollection, {
-                    authorUid: currentUid,
-                    penulis: nameVal,
-                    isVerified: verifiedVal,
-                    judul: title,
-                    isi: content,
-                    imageUrl: null,
-                    likes: [],
-                    comments: [],
-                    isPrivate: false,
-                    commentsDisabled: false,
-                    hideStats: false,
-                    createdAt: serverTimestamp()
-                });
-
-                document.getElementById('onboardingPostForm').reset();
-                showToast("Postingan pertama berhasil dibuat!");
-                window.nextOnboardingStep(3);
-            } catch (err) {
-                console.error("Gagal membuat postingan onboarding:", err);
-                showToast("Gagal membuat postingan.", "error");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Posting & Lanjut';
-            }
-        };
-
-        window.requestOnboardingNotification = async function() {
-            if (!('Notification' in window)) {
-                showToast("Browser Anda tidak mendukung notifikasi.", "info");
-                window.finishOnboarding();
-                return;
-            }
-            try {
-                const permission = await Notification.requestPermission();
-                if (permission === 'granted') {
-                    showToast("Notifikasi berhasil diaktifkan!");
-                } else {
-                    showToast("Izin notifikasi tidak diberikan.", "info");
-                }
-            } catch (err) {
-                console.error("Gagal meminta izin notifikasi:", err);
-            }
-            window.finishOnboarding();
-        };
-
-        window.finishOnboarding = async function() {
-            if (onboardingModal) {
-                onboardingModal.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-            if (currentUid) {
-                localStorage.setItem(`sitenexs_onboarding_done_${currentUid}`, 'true');
-                try {
-                    await setDoc(doc(db, "users", currentUid), { onboardingCompleted: true }, { merge: true });
-                } catch (err) {
-                    console.error("Gagal menyimpan status onboarding:", err);
-                }
-            }
-        };
-
-        window.previewImage = function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('imagePreview').src = e.target.result;
-                    document.getElementById('imagePreviewContainer').style.display = 'block';
-                }
-                reader.readAsDataURL(file);
-            }
-        }
-        
-        window.removeImage = function() {
-            document.getElementById('postImage').value = '';
-            document.getElementById('imagePreviewContainer').style.display = 'none';
-            document.getElementById('imagePreview').src = '';
-        }
-
+        // Crop Foto Profil
         const cropDialog = document.getElementById('avatarCropDialog');
         const cropCanvas = document.getElementById('cropCanvas');
         const cropContext = cropCanvas.getContext('2d', { alpha: false });
         const cropZoomInput = document.getElementById('cropZoom');
-        const applyCropButton = document.getElementById('applyCrop');
-        const cancelCropButton = document.getElementById('cancelCrop');
-        
-        let cropImage = null;
-        let cropBaseScale = 1, cropZoom = 1;
-        let cropX = 0, cropY = 0;
-        let dragPosition = null;
+        let cropImage = null, cropBaseScale = 1, cropZoom = 1, cropX = 0, cropY = 0, dragPos = null;
         const cropSize = cropCanvas.width;
 
-        window.showToast = function(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
-            
-            let iconClass = 'fa-check-circle';
-            if (type === 'error') iconClass = 'fa-exclamation-circle';
-            else if (type === 'info') iconClass = 'fa-info-circle';
-
-            toast.innerHTML = `<i class="fas ${iconClass}" style="font-size: 1rem;"></i> <span>${message}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.classList.add('fadeOut');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        };
-
-        function playLikeSound(isLiked) {
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-
-                osc.type = 'sine';
-                if (isLiked) {
-                    osc.frequency.setValueAtTime(450, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.12);
-                } else {
-                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-                    osc.frequency.exponentialRampToValueAtTime(350, audioCtx.currentTime + 0.12);
-                }
-
-                gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-
-                osc.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.15);
-            } catch (e) {
-                console.log("Audio Web API tidak didukung:", e);
-            }
+        function clampCrop() {
+            const w = cropImage.width * cropBaseScale * cropZoom, h = cropImage.height * cropBaseScale * cropZoom;
+            cropX = Math.min(0, Math.max(cropSize - w, cropX));
+            cropY = Math.min(0, Math.max(cropSize - h, cropY));
         }
-
-        async function fetchAllUsersForMention() {
-            try {
-                const usersSnap = await getDocs(collection(db, "users"));
-                allRegisteredUsers = [];
-                usersSnap.forEach(dSnap => {
-                    const d = dSnap.data();
-                    const name = d.namaLengkap || (d.namaDepan + (d.namaBelakang ? ' ' + d.namaBelakang : '')) || "Mitra";
-                    allRegisteredUsers.push({
-                        uid: dSnap.id,
-                        nama: name,
-                        avatar: `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(dSnap.id)}/profile-photo`
-                    });
-                });
-            } catch (err) {
-                console.error("Gagal mengambil daftar pengguna untuk mention:", err);
-            }
-        }
-        fetchAllUsersForMention();
-
-        window.replyComment = function(postId, authorName) {
-            const inputEl = document.getElementById(`comment-input-${postId}`);
-            if (inputEl) {
-                inputEl.value = `@${authorName} ` + inputEl.value;
-                inputEl.focus();
-                inputEl.setSelectionRange(inputEl.value.length, inputEl.value.length);
-            }
-        }
-
-        window.handleCommentInput = function(event, postId) {
-            const input = event.target;
-            const val = input.value;
-            const cursorPos = input.selectionStart;
-            const dropdown = document.getElementById(`mention-dropdown-${postId}`);
-
-            const textBeforeCursor = val.substring(0, cursorPos);
-            const match = textBeforeCursor.match(/@([a-zA-Z0-9_\s]*)$/);
-
-            if (match) {
-                const queryStr = match[1].toLowerCase();
-                const filtered = allRegisteredUsers.filter(u => u.nama.toLowerCase().includes(queryStr));
-
-                if (filtered.length > 0) {
-                    let html = '';
-                    filtered.forEach(u => {
-                        html += `
-                            <div class="mention-item" onclick="selectMention('${postId}', '${u.nama.replace(/'/g, "\\'")}')">
-                                <img src="${u.avatar}" onerror="this.onerror=null; this.src='${defaultPersonAvatar}'">
-                                <span>${u.nama}</span>
-                            </div>
-                        `;
-                    });
-                    dropdown.innerHTML = html;
-                    dropdown.classList.add('active');
-                } else {
-                    dropdown.classList.remove('active');
-                }
-            } else {
-                dropdown.classList.remove('active');
-            }
-        }
-
-        window.selectMention = function(postId, name) {
-            const input = document.getElementById(`comment-input-${postId}`);
-            const dropdown = document.getElementById(`mention-dropdown-${postId}`);
-            const cursorPos = input.selectionStart;
-            const val = input.value;
-
-            const textBefore = val.substring(0, cursorPos);
-            const textAfter = val.substring(cursorPos);
-            const newTextBefore = textBefore.replace(/@([a-zA-Z0-9_\s]*)$/, `@${name} `);
-
-            input.value = newTextBefore + textAfter;
-            dropdown.classList.remove('active');
-            input.focus();
-            input.setSelectionRange(newTextBefore.length, newTextBefore.length);
-        }
-
-        function formatCommentText(text) {
-            if (!text) return '';
-            const sortedUsers = [...allRegisteredUsers].sort((a, b) => b.nama.length - a.nama.length);
-            
-            let formatted = text;
-            sortedUsers.forEach(u => {
-                const escapedName = u.nama.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                const regex = new RegExp(`@(${escapedName})\\b`, 'gi');
-                formatted = formatted.replace(regex, (match, p1) => {
-                    return `<a href="https://sitenexs.com/community/profile?uid=${encodeURIComponent(u.uid)}" class="mention-link">@${p1}</a>`;
-                });
-            });
-            return formatted;
-        }
-
-        function timeAgo(date) {
-            if (!date) return 'Baru saja';
-            const seconds = Math.floor((new Date() - date) / 1000);
-            let interval = seconds / 31536000;
-            if (interval > 1) return Math.floor(interval) + "th lalu";
-            interval = seconds / 2592000;
-            if (interval > 1) return Math.floor(interval) + "bln lalu";
-            interval = seconds / 86400;
-            if (interval > 1) return Math.floor(interval) + "hr lalu";
-            interval = seconds / 3600;
-            if (interval > 1) return Math.floor(interval) + "j lalu";
-            interval = seconds / 60;
-            if (interval > 1) return Math.floor(interval) + "m lalu";
-            return "Baru saja";
-        }
-
-        window.togglePostOptions = function(postId, event) {
-            event.stopPropagation();
-            document.querySelectorAll('.post-options-dropdown').forEach(d => {
-                if (d.id !== `options-dropdown-${postId}`) d.classList.remove('active');
-            });
-            const dropdown = document.getElementById(`options-dropdown-${postId}`);
-            if (dropdown) {
-                dropdown.classList.toggle('active');
-            }
-        };
-
-        document.addEventListener('click', () => {
-            document.querySelectorAll('.post-options-dropdown').forEach(d => d.classList.remove('active'));
-        });
-
-        window.updatePostSetting = async function(postId, settingKey, value) {
-            const postRef = doc(db, "forum_posts", postId);
-            try {
-                await updateDoc(postRef, {
-                    [settingKey]: value
-                });
-                showToast("Pengaturan postingan berhasil diperbarui!");
-            } catch (err) {
-                console.error("Gagal memperbarui pengaturan:", err);
-                showToast("Gagal mengubah pengaturan postingan.", "error");
-            }
-        };
-
-        function applyUserPackageTheme(paketLangganan) {
-            const pkg = (paketLangganan || 'basic').toLowerCase();
-            let themeCategory = 'basic';
-
-            if (pkg.includes('pro') || pkg.includes('business')) {
-                themeCategory = 'pro';
-            } else if (pkg.includes('vip') || pkg.includes('ultimate') || pkg.includes('premium')) {
-                themeCategory = 'vip';
-            }
-
-            document.body.setAttribute('data-package', themeCategory);
-
-            const logoTextEl = document.getElementById('navLogoText');
-            if (logoTextEl) {
-                if (themeCategory === 'basic' || !paketLangganan || paketLangganan.toLowerCase() === 'basic') {
-                    logoTextEl.innerText = 'SITENEXS';
-                } else {
-                    logoTextEl.innerText = paketLangganan.toUpperCase();
-                }
-            }
-        }
-
-        function renderAvatar(user) {
-            const profilePhotoUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(user.uid)}/profile-photo?t=${Date.now()}`;
-
-            avatarImg.onload = () => {
-                avatarImg.hidden = false;
-                avatarInitials.hidden = true;
-            };
-            avatarImg.onerror = () => {
-                avatarImg.hidden = true;
-                avatarInitials.innerHTML = `<i class="fas fa-user" style="color: #94a3b8;"></i>`;
-                avatarInitials.hidden = false;
-            };
-            avatarImg.src = profilePhotoUrl;
-
-            sidebarAvatarPreview.onerror = () => {
-                sidebarAvatarPreview.onerror = null;
-                sidebarAvatarPreview.src = defaultPersonAvatar;
-            };
-            sidebarAvatarPreview.src = profilePhotoUrl;
-
-            if (onboardingAvatarPreview) {
-                onboardingAvatarPreview.onerror = () => {
-                    onboardingAvatarPreview.onerror = null;
-                    onboardingAvatarPreview.src = defaultPersonAvatar;
-                };
-                onboardingAvatarPreview.src = profilePhotoUrl;
-            }
-        }
-
-        async function loadUserData(user) {
-            currentUid = user.uid;
-            currentUser = user;
-            renderAvatar(user);
-
-            if (cleanupIncomingRedirect) cleanupIncomingRedirect();
-            cleanupIncomingRedirect = attachForcedIncomingCallRedirect({
-                rtdb,
-                currentUid: user.uid,
-                callPageUrl: DEFAULT_CALL_PAGE_URL,
-                fallbackPeerName: user.displayName || 'Mitra Sitenexs'
-            });
-
-            if (cleanupOngoingBanner) cleanupOngoingBanner();
-            cleanupOngoingBanner = attachOngoingCallBanner({
-                rtdb,
-                currentUid: user.uid,
-                bannerElement: document.getElementById('activeCallBanner'),
-                textElement: document.getElementById('activeCallBannerText'),
-                iconElement: document.getElementById('activeCallBannerIcon'),
-                fallbackPeerName: user.displayName || 'Mitra Sitenexs',
-                callPageUrl: DEFAULT_CALL_PAGE_URL
-            });
-
-            try {
-                const userDocRef = doc(db, "users", user.uid);
-                const userDocSnap = await getDoc(userDocRef);
-
-                let d = {
-                    namaDepan: user.displayName?.split(' ')[0] || '',
-                    namaBelakang: user.displayName?.split(' ').slice(1).join(' ') || '',
-                    namaLengkap: user.displayName || 'Mitra Sitenexs',
-                    bisnisNama: 'UMKM / Bisnis Mitra',
-                    paketLangganan: 'Basic',
-                    email: user.email || '',
-                    isVerified: false,
-                    isPro: false,
-                    onboardingCompleted: false,
-                    waVerified: false,
-                    noTelepon: ''
-                };
-
-                if (userDocSnap.exists()) {
-                    const data = userDocSnap.data();
-                    d.namaDepan = data.namaDepan || d.namaDepan;
-                    d.namaBelakang = data.namaBelakang || d.namaBelakang;
-                    d.namaLengkap = data.namaLengkap || (d.namaDepan + ' ' + d.namaBelakang).trim() || user.displayName || d.namaLengkap;
-                    
-                    if (data.bisnis && typeof data.bisnis === 'object') {
-                        d.bisnisNama = data.bisnis.nama || d.bisnisNama;
-                    } else {
-                        d.bisnisNama = data.bisnisNama || d.bisnisNama;
-                    }
-
-                    let rawPkg = data.paketLangganan || data.paket || 'Basic';
-                    rawPkg = rawPkg.replace(/^(paket\s*)+/i, '').trim();
-                    d.paketLangganan = rawPkg || 'Basic';
-
-                    d.email = data.email || user.email || '';
-                    d.isVerified = Boolean(data.isVerified);
-                    d.isPro = Boolean(data.isPro) || Boolean(data.lencanaKuning) || Boolean(data.isLencanaKuning);
-                    d.onboardingCompleted = Boolean(data.onboardingCompleted);
-                    d.waVerified = Boolean(data.waVerified);
-                    d.noTelepon = data.noTelepon || (data.noWa ? `+${data.noWa}` : '');
-                }
-
-                updateWaVerificationUI(d.waVerified, d.noTelepon);
-                applyUserPackageTheme(d.paketLangganan);
-
-                inputNamaDepan.value = d.namaDepan;
-                inputNamaBelakang.value = d.namaBelakang;
-
-                headerName.innerText = d.namaLengkap;
-                headerEmail.innerText = d.email;
-                headerBusiness.innerHTML = `<i class="fas fa-store"></i> ${d.bisnisNama || 'UMKM / Bisnis Mitra'}`;
-
-                let badgesHtml = '';
-                if (d.isVerified) {
-                    badgesHtml += `<img src="https://sitenexs.com/assets/logo/verified.png" class="verified-badge" alt="Verified" title="Verified">`;
-                }
-                if (d.isPro) {
-                    badgesHtml += `<img src="https://sitenexs.com/assets/logo/lencana.png" class="verified-badge" alt="Pro Badge" title="Lencana Pro" style="margin-left: 2px;">`;
-                }
-                profileBadgesContainer.innerHTML = badgesHtml;
-
-                currentUserData = {
-                    uid: user.uid,
-                    nama: d.namaLengkap,
-                    isVerified: d.isVerified,
-                    isPro: d.isPro,
-                    avatar: `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(user.uid)}/profile-photo?t=${Date.now()}`,
-                    fallbackAvatar: defaultPersonAvatar
-                };
-
-                const logoUrl = `${supabaseUrl}/storage/v1/object/public/${logoBucket}/${encodeURIComponent(user.uid)}/business-logo?t=${Date.now()}`;
-                const fallbackLogoUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(d.bisnisNama || 'Logo')}&background=e2e8f0&color=475569`;
-                logoPreviewImg.src = logoUrl;
-                logoPreviewImg.onerror = () => { logoPreviewImg.src = fallbackLogoUrl; };
-
-                subscribeUserPosts(user.uid);
-
-                const localOnboardingDone = localStorage.getItem(`sitenexs_onboarding_done_${user.uid}`) === 'true';
-                if (!localOnboardingDone && !d.onboardingCompleted) {
-                    openOnboardingModal();
-                }
-
-            } catch (err) {
-                console.error("Gagal memuat profil:", err);
-                showToast("Gagal memuat data profil.", "error");
-            }
-        }
-
-        const urlParams = new URLSearchParams(window.location.search);
-        const urlUid = urlParams.get('uid');
-
-        if (urlUid) {
-            localStorage.setItem('sitenexs_uid', urlUid);
-            localStorage.setItem('sitenexs_logged_in', 'true');
-        }
-
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                loadUserData(user);
-            } else {
-                const savedUid = localStorage.getItem('sitenexs_uid');
-                const isLogged = localStorage.getItem('sitenexs_logged_in') === 'true';
-
-                if (isLogged && savedUid) {
-                    loadUserData({ uid: savedUid, email: '', displayName: 'Mitra Sitenexs' });
-                } else {
-                    window.location.replace("https://account.sitenexs.com/sign-in/");
-                }
-            }
-        });
-
-        function clampCropPosition() {
-            const drawnWidth = cropImage.width * cropBaseScale * cropZoom;
-            const drawnHeight = cropImage.height * cropBaseScale * cropZoom;
-            cropX = Math.min(0, Math.max(cropSize - drawnWidth, cropX));
-            cropY = Math.min(0, Math.max(cropSize - drawnHeight, cropY));
-        }
-
-        function drawCropPreview() {
+        function drawCrop() {
             if (!cropImage) return;
-            const drawnWidth = cropImage.width * cropBaseScale * cropZoom;
-            const drawnHeight = cropImage.height * cropBaseScale * cropZoom;
             cropContext.clearRect(0, 0, cropSize, cropSize);
-            cropContext.drawImage(cropImage, cropX, cropY, drawnWidth, drawnHeight);
+            cropContext.drawImage(cropImage, cropX, cropY, cropImage.width * cropBaseScale * cropZoom, cropImage.height * cropBaseScale * cropZoom);
         }
-
-        function releaseCropImage() {
-            if (cropImage) cropImage.close();
-            cropImage = null;
-            dragPosition = null;
-            avatarFileInput.value = '';
-            document.body.classList.remove('dialog-open');
-        }
-
-        function setCropZoom(nextZoom) {
-            const oldScale = cropBaseScale * cropZoom;
-            const imageCenterX = (cropSize / 2 - cropX) / oldScale;
-            const imageCenterY = (cropSize / 2 - cropY) / oldScale;
-            cropZoom = Number(nextZoom);
-            const nextScale = cropBaseScale * cropZoom;
-            cropX = cropSize / 2 - imageCenterX * nextScale;
-            cropY = cropSize / 2 - imageCenterY * nextScale;
-            clampCropPosition();
-            requestAnimationFrame(drawCropPreview);
-        }
-
-        async function openCropEditor(file) {
-            try {
-                cropImage = await createImageBitmap(file);
-                cropBaseScale = cropSize / Math.min(cropImage.width, cropImage.height);
-                cropZoom = 1;
-                cropX = (cropSize - cropImage.width * cropBaseScale) / 2;
-                cropY = (cropSize - cropImage.height * cropBaseScale) / 2;
-                cropZoomInput.value = '1';
-                drawCropPreview();
-                document.body.classList.add('dialog-open');
-                cropDialog.showModal();
-            } catch (error) {
-                releaseCropImage();
-                showToast("Foto tidak dapat dibuka.", "error");
-            }
-        }
-
         avatarFileInput.addEventListener('change', async () => {
             const file = avatarFileInput.files[0];
-            if (file && ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) && file.size <= 5242880) {
-                await openCropEditor(file);
-            } else if (file) {
-                showToast("Format file tidak valid atau ukuran melebihi 5MB.", "error");
-            }
+            if (!file) return;
+            cropImage = await createImageBitmap(file);
+            cropBaseScale = cropSize / Math.min(cropImage.width, cropImage.height);
+            cropZoom = 1; cropZoomInput.value = '1';
+            cropX = (cropSize - cropImage.width * cropBaseScale) / 2;
+            cropY = (cropSize - cropImage.height * cropBaseScale) / 2;
+            drawCrop(); cropDialog.showModal();
         });
-
-        applyCropButton.addEventListener('click', async () => {
+        cropZoomInput.addEventListener('input', () => { cropZoom = Number(cropZoomInput.value); clampCrop(); drawCrop(); });
+        cropCanvas.addEventListener('pointerdown', e => { cropCanvas.setPointerCapture(e.pointerId); dragPos = { x: e.clientX, y: e.clientY }; });
+        cropCanvas.addEventListener('pointermove', e => { if (!dragPos) return; cropX += e.clientX - dragPos.x; cropY += e.clientY - dragPos.y; dragPos = { x: e.clientX, y: e.clientY }; clampCrop(); drawCrop(); });
+        cropCanvas.addEventListener('pointerup', () => dragPos = null);
+        document.getElementById('cancelCrop').addEventListener('click', () => cropDialog.close());
+        document.getElementById('applyCrop').addEventListener('click', async () => {
             if (!cropImage || !currentUid) return;
-            
-            applyCropButton.disabled = true;
-            showToast("Mengunggah foto profil...", "info");
-            
-            try {
-                const croppedPhoto = await new Promise(resolve => cropCanvas.toBlob(resolve, 'image/jpeg', 0.85));
-                const objectPath = `${encodeURIComponent(currentUid)}/profile-photo`;
-                
-                const response = await fetch(`${supabaseUrl}/storage/v1/object/${avatarBucket}/${objectPath}`, {
-                    method: 'POST',
-                    headers: {
-                        apikey: supabasePublishableKey,
-                        'Content-Type': 'image/jpeg',
-                        'x-upsert': 'true'
-                    },
-                    body: croppedPhoto
-                });
-                
-                if (!response.ok) throw new Error('Upload failed');
-
-                const newPhotoUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${objectPath}?t=${Date.now()}`;
-                avatarImg.src = newPhotoUrl;
-                avatarImg.hidden = false;
-                avatarInitials.hidden = true;
-                sidebarAvatarPreview.src = newPhotoUrl;
-                if (onboardingAvatarPreview) onboardingAvatarPreview.src = newPhotoUrl;
-
-                cropDialog.close();
-                showToast("Foto profil berhasil diperbarui!");
-                closeSidebar();
-            } catch (error) {
-                console.error(error);
-                showToast("Gagal mengunggah foto profil.", "error");
-            } finally {
-                applyCropButton.disabled = false;
-            }
+            const blob = await new Promise(res => cropCanvas.toBlob(res, 'image/jpeg', 0.85));
+            const path = `${encodeURIComponent(currentUid)}/profile-photo`;
+            await fetch(`${supabaseUrl}/storage/v1/object/${avatarBucket}/${path}`, {
+                method: 'POST', headers: { apikey: supabasePublishableKey, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: blob
+            });
+            const url = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${path}?t=${Date.now()}`;
+            avatarImg.src = url; avatarImg.hidden = false; avatarInitials.hidden = true; sidebarAvatarPreview.src = url;
+            cropDialog.close(); closeSidebar(); window.showToast('Foto profil diperbarui!');
         });
-
-        cancelCropButton.addEventListener('click', () => cropDialog.close());
-        cropDialog.addEventListener('close', releaseCropImage);
-
-        cropZoomInput.addEventListener('input', () => setCropZoom(cropZoomInput.value));
-        
-        cropCanvas.addEventListener('pointerdown', (e) => {
-            if (!cropImage) return;
-            cropCanvas.setPointerCapture(e.pointerId);
-            dragPosition = { x: e.clientX, y: e.clientY };
-        });
-
-        cropCanvas.addEventListener('pointermove', (e) => {
-            if (!dragPosition || !cropImage) return;
-            cropX += (e.clientX - dragPosition.x);
-            cropY += (e.clientY - dragPosition.y);
-            dragPosition = { x: e.clientX, y: e.clientY };
-            clampCropPosition();
-            requestAnimationFrame(drawCropPreview);
-        });
-
-        cropCanvas.addEventListener('pointerup', () => dragPosition = null);
 
         window.saveProfileChanges = async function(e) {
             e.preventDefault();
             if (!currentUid) return;
-
-            const saveBtn = document.getElementById('saveBtn');
-            saveBtn.innerHTML = 'Menyimpan...';
-            saveBtn.disabled = true;
-
-            try {
-                const depan = inputNamaDepan.value.trim();
-                const belakang = inputNamaBelakang.value.trim();
-                const fullName = `${depan} ${belakang}`.trim();
-
-                const userDocRef = doc(db, "users", currentUid);
-                const updatedData = {
-                    namaDepan: depan,
-                    namaBelakang: belakang,
-                    namaLengkap: fullName,
-                    updatedAt: new Date()
-                };
-
-                await setDoc(userDocRef, updatedData, { merge: true });
-                if (currentUser) {
-                    await updateProfile(currentUser, { displayName: fullName });
-                }
-
-                headerName.innerText = fullName;
-                closeSidebar();
-                showToast("Profil berhasil diperbarui!");
-            } catch (err) {
-                console.error("Gagal menyimpan profil:", err);
-                showToast("Terjadi kesalahan saat menyimpan.", "error");
-            } finally {
-                saveBtn.innerHTML = '<i class="fas fa-save"></i> Simpan Perubahan';
-                saveBtn.disabled = false;
-            }
-        }
+            const depan = inputNamaDepan.value.trim(), belakang = inputNamaBelakang.value.trim();
+            const fullName = `${depan} ${belakang}`.trim();
+            await setDoc(doc(db, 'users', currentUid), { namaDepan: depan, namaBelakang: belakang, namaLengkap: fullName, updatedAt: new Date() }, { merge: true });
+            if (currentUser) await updateProfile(currentUser, { displayName: fullName }).catch(() => {});
+            headerName.innerText = fullName;
+            closeSidebar();
+            window.showToast('Profil berhasil diperbarui!');
+        };
 
         window.uploadBusinessLogo = async function(event) {
             const file = event.target.files[0];
             if (!file || !currentUid) return;
-
-            showToast("Mengunggah logo bisnis...", "info");
-
-            try {
-                const filePath = `${currentUid}/business-logo`;
-                const response = await fetch(`${supabaseUrl}/storage/v1/object/${logoBucket}/${filePath}`, {
-                    method: 'POST',
-                    headers: {
-                        apikey: supabasePublishableKey,
-                        'Content-Type': file.type,
-                        'x-upsert': 'true'
-                    },
-                    body: file
-                });
-
-                if (!response.ok) throw new Error('Upload logo failed');
-
-                const newLogoUrl = `${supabaseUrl}/storage/v1/object/public/${logoBucket}/${filePath}?t=${Date.now()}`;
-                logoPreviewImg.src = newLogoUrl;
-                
-                await setDoc(doc(db, 'users', currentUid), {
-                    bisnis: { logoUrl: newLogoUrl }
-                }, { merge: true });
-
-                showToast("Logo bisnis berhasil diperbarui!");
-            } catch (err) {
-                console.error("Gagal upload logo:", err);
-                showToast("Gagal mengunggah logo bisnis.", "error");
-            }
-        }
+            const path = `${currentUid}/business-logo`;
+            await fetch(`${supabaseUrl}/storage/v1/object/${logoBucket}/${path}`, {
+                method: 'POST', headers: { apikey: supabasePublishableKey, 'Content-Type': file.type, 'x-upsert': 'true' }, body: file
+            });
+            const url = `${supabaseUrl}/storage/v1/object/public/${logoBucket}/${path}?t=${Date.now()}`;
+            logoPreviewImg.src = url;
+            await setDoc(doc(db, 'users', currentUid), { bisnis: { logoUrl: url } }, { merge: true });
+            window.showToast('Logo bisnis diperbarui!');
+        };
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!currentUid) {
-                showToast("Silakan login terlebih dahulu.", "error");
-                return;
-            }
-
+            if (!currentUid) return;
             const title = document.getElementById('postTitle').value.trim();
             const content = document.getElementById('postContent').value.trim();
-
             if (!content) return;
-
-            submitBtn.innerHTML = 'Memproses...';
             submitBtn.disabled = true;
-
             try {
                 let imageUrl = null;
-                const fileInput = document.getElementById('postImage');
-                const file = fileInput.files[0];
-
+                const file = document.getElementById('postImage').files[0];
                 if (file) {
-                    submitBtn.innerHTML = 'Mengunggah Foto...';
-                    const fileExt = file.name.split('.').pop();
-                    const fileName = `${Date.now()}_${Math.floor(Math.random()*1000)}.${fileExt}`;
-                    
-                    const uploadRes = await fetch(`${supabaseUrl}/storage/v1/object/${forumBucket}/${fileName}`, {
-                        method: 'POST',
-                        headers: {
-                            'Authorization': `Bearer ${supabasePublishableKey}`,
-                            'apikey': supabasePublishableKey,
-                            'Content-Type': file.type
-                        },
-                        body: file
+                    const fileName = `${Date.now()}_${Math.floor(Math.random()*1000)}.${file.name.split('.').pop()}`;
+                    const up = await fetch(`${supabaseUrl}/storage/v1/object/${forumBucket}/${fileName}`, {
+                        method: 'POST', headers: { Authorization: `Bearer ${supabasePublishableKey}`, apikey: supabasePublishableKey, 'Content-Type': file.type }, body: file
                     });
-                    
-                    if (uploadRes.ok) {
-                        imageUrl = `${supabaseUrl}/storage/v1/object/public/${forumBucket}/${fileName}`;
-                    }
+                    if (up.ok) imageUrl = `${supabaseUrl}/storage/v1/object/public/${forumBucket}/${fileName}`;
                 }
-
-                submitBtn.innerHTML = 'Menyimpan...';
-
-                const nameVal = headerName.innerText || currentUser?.displayName || "Mitra Sitenexs";
-                const verifiedVal = currentUserData ? Boolean(currentUserData.isVerified) : false;
-
                 await addDoc(forumCollection, {
                     authorUid: currentUid,
-                    penulis: nameVal,
-                    isVerified: verifiedVal,
-                    judul: title,
-                    isi: content,
-                    imageUrl: imageUrl,
-                    likes: [],
-                    comments: [],
-                    isPrivate: false,
-                    commentsDisabled: false,
-                    hideStats: false,
-                    createdAt: serverTimestamp()
+                    penulis: headerName.innerText || 'Mitra Sitenexs',
+                    isVerified: Boolean(currentUserData?.isVerified),
+                    judul: title, isi: content, imageUrl, likes: [], comments: [],
+                    isPrivate: false, commentsDisabled: false, hideStats: false, createdAt: serverTimestamp()
                 });
-
-                form.reset();
-                removeImage();
-                closeModal();
-                showToast("Diskusi baru berhasil diposting!");
-                fetchAllUsersForMention();
-            } catch (error) {
-                console.error("Gagal mengirim postingan:", error);
-                showToast("Terjadi kesalahan saat memposting.", "error");
+                form.reset(); removeImage(); closeModal();
+                window.showToast('Diskusi baru berhasil diposting!');
             } finally {
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Posting';
                 submitBtn.disabled = false;
             }
         });
 
+        function applyPackageTheme(pkgRaw) {
+            const pkg = (pkgRaw || 'basic').toLowerCase();
+            let theme = 'basic';
+            if (pkg.includes('pro') || pkg.includes('business')) theme = 'pro';
+            else if (pkg.includes('vip') || pkg.includes('ultimate') || pkg.includes('premium')) theme = 'vip';
+            document.body.setAttribute('data-package', theme);
+            const logoTextEl = document.getElementById('navLogoText');
+            if (logoTextEl) logoTextEl.innerText = (theme === 'basic' || !pkgRaw || pkgRaw.toLowerCase() === 'basic') ? 'SITENEXS' : pkgRaw.toUpperCase();
+        }
+
+        function timeAgo(date) {
+            if (!date) return 'Baru saja';
+            const s = Math.floor((new Date() - date) / 1000);
+            if (s > 31536000) return Math.floor(s / 31536000) + 'th lalu';
+            if (s > 2592000) return Math.floor(s / 2592000) + 'bln lalu';
+            if (s > 86400) return Math.floor(s / 86400) + 'hr lalu';
+            if (s > 3600) return Math.floor(s / 3600) + 'j lalu';
+            if (s > 60) return Math.floor(s / 60) + 'm lalu';
+            return 'Baru saja';
+        }
+
+        function refreshAllBadgesOnPage() {
+            const isVer = Boolean(currentUserData?.isVerified);
+            const isPro = Boolean(currentUserData?.isPro);
+            profileBadgesContainer.innerHTML = buildBadgesHtml(isVer, isPro, 'verified-badge');
+
+            // Update semua badge milik currentUid di postingan & komentar secara realtime (termasuk saat dicabut)
+            document.querySelectorAll(`.async-verif-badge[data-uid="${currentUid}"]`).forEach(el => {
+                el.innerHTML = buildBadgesHtml(isVer, isPro, 'member-verification-icon');
+            });
+
+            // Update badge pada daftar artikel milik sendiri
+            loadAndSyncUserArticles();
+        }
+
+        function subscribeUserProfileRealtime(uid, fallbackUser) {
+            currentUid = uid;
+            currentUser = fallbackUser;
+
+            const photoUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`;
+            avatarImg.onload = () => { avatarImg.hidden = false; avatarInitials.hidden = true; };
+            avatarImg.onerror = () => { avatarImg.hidden = true; avatarInitials.hidden = false; };
+            avatarImg.src = photoUrl;
+            sidebarAvatarPreview.onerror = () => { sidebarAvatarPreview.onerror = null; sidebarAvatarPreview.src = defaultPersonAvatar; };
+            sidebarAvatarPreview.src = photoUrl;
+
+            if (cleanupIncomingRedirect) cleanupIncomingRedirect();
+            cleanupIncomingRedirect = attachForcedIncomingCallRedirect({ rtdb, currentUid: uid, callPageUrl: DEFAULT_CALL_PAGE_URL, fallbackPeerName: fallbackUser?.displayName || 'Mitra Sitenexs' });
+
+            if (cleanupOngoingBanner) cleanupOngoingBanner();
+            cleanupOngoingBanner = attachOngoingCallBanner({ rtdb, currentUid: uid, bannerElement: document.getElementById('activeCallBanner'), textElement: document.getElementById('activeCallBannerText'), iconElement: document.getElementById('activeCallBannerIcon'), fallbackPeerName: fallbackUser?.displayName || 'Mitra Sitenexs', callPageUrl: DEFAULT_CALL_PAGE_URL });
+
+            if (unsubUserDoc) unsubUserDoc();
+            unsubUserDoc = onSnapshot(doc(db, 'users', uid), (snap) => {
+                const data = snap.exists() ? snap.data() : {};
+                const depan = data.namaDepan || fallbackUser?.displayName?.split(' ')[0] || '';
+                const belakang = data.namaBelakang || fallbackUser?.displayName?.split(' ').slice(1).join(' ') || '';
+                const namaLengkap = data.namaLengkap || `${depan} ${belakang}`.trim() || fallbackUser?.displayName || 'Mitra Sitenexs';
+                const bisnisNama = (data.bisnis && typeof data.bisnis === 'object') ? (data.bisnis.nama || 'UMKM / Bisnis Mitra') : (data.bisnisNama || 'UMKM / Bisnis Mitra');
+                const pkgRaw = String(data.paketLangganan || data.paket || 'Basic').replace(/^(paket\s*)+/i, '').trim() || 'Basic';
+                const isVerified = Boolean(data.isVerified);
+                const isPro = Boolean(data.isPro) || Boolean(data.lencanaKuning) || Boolean(data.isLencanaKuning);
+
+                inputNamaDepan.value = depan;
+                inputNamaBelakang.value = belakang;
+                headerName.innerText = namaLengkap;
+                headerEmail.innerText = data.email || fallbackUser?.email || '';
+                headerBusiness.innerHTML = `<i class="fas fa-store"></i> ${escapeHtml(bisnisNama)}`;
+                applyPackageTheme(pkgRaw);
+                updateWaVerificationUI(Boolean(data.waVerified), data.noTelepon || (data.noWa ? `+${data.noWa}` : ''));
+
+                const prevVerified = currentUserData?.isVerified;
+                const prevPro = currentUserData?.isPro;
+
+                currentUserData = {
+                    uid,
+                    nama: namaLengkap,
+                    isVerified,
+                    isPro,
+                    avatar: photoUrl,
+                    fallbackAvatar: defaultPersonAvatar
+                };
+
+                syncProfileToBlogServer(currentUserData);
+                refreshAllBadgesOnPage();
+
+                if (!isInitialLoad && (prevVerified !== isVerified || prevPro !== isPro)) {
+                    window.showToast('Status lencana profil diperbarui secara realtime.');
+                }
+
+                const logoUrl = `${supabaseUrl}/storage/v1/object/public/${logoBucket}/${encodeURIComponent(uid)}/business-logo?t=${Date.now()}`;
+                logoPreviewImg.src = logoUrl;
+                logoPreviewImg.onerror = () => { logoPreviewImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(bisnisNama)}&background=e2e8f0&color=475569`; };
+            });
+
+            subscribeUserPostsRealtime(uid);
+            loadAndSyncUserArticles();
+            clearInterval(articlePollTimer);
+            articlePollTimer = setInterval(loadAndSyncUserArticles, 8000);
+        }
+
         function renderPostCardHtml(postId, data, currentActiveUid) {
-            if (!data) return '';
             const penulis = data.penulis || 'Mitra Sitenexs';
-            const authorUid = data.authorUid || currentUid || '';
-            const judul = data.judul || '';
-            const isi = data.isi || '';
-
+            const authorUid = data.authorUid || currentActiveUid || '';
             const dateObj = data.createdAt ? data.createdAt.toDate() : new Date();
-            const waktuString = timeAgo(dateObj);
-
             const isPrivate = data.isPrivate === true;
             const commentsDisabled = data.commentsDisabled === true;
             const hideStats = data.hideStats === true;
-
             const likeCount = Array.isArray(data.likes) ? data.likes.length : 0;
             const comments = Array.isArray(data.comments) ? data.comments : [];
-            const commentCount = comments.length;
-
-            const likeDisplay = hideStats ? 'Suka' : `${likeCount > 0 ? likeCount : ''} Suka`;
-            const commentDisplay = hideStats ? 'Komentar' : `${commentCount > 0 ? commentCount : ''} Komentar`;
-
-            const authorPhoto = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(authorUid)}/profile-photo`;
-            const authorFallback = defaultPersonAvatar;
-            
-            const verifiedIcon = `<span class="async-verif-badge" data-uid="${authorUid}"></span>`;
-
-            const postTitleHtml = judul ? `<h2 class="post-title">${judul}</h2>` : '';
-            const postImageHtml = data.imageUrl ? `<img src="${data.imageUrl}" alt="Foto Diskusi" class="post-image">` : '';
             const isLiked = Array.isArray(data.likes) && data.likes.includes(currentActiveUid);
-
+            const authorPhoto = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(authorUid)}/profile-photo`;
             const activeAvatarUrl = currentUserData ? currentUserData.avatar : defaultPersonAvatar;
-            const activeFallback = defaultPersonAvatar;
 
             let commentsHtml = '';
             if (!commentsDisabled) {
                 comments.forEach(c => {
-                    const cDate = c.createdAt ? timeAgo(new Date(c.createdAt)) : 'Baru saja';
-                    const cAuthorUid = c.authorUid || 'unknown';
-                    const cAvatar = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(cAuthorUid)}/profile-photo`;
-                    const cFallback = defaultPersonAvatar;
-                    
-                    const cVerified = `<span class="async-verif-badge" data-uid="${cAuthorUid}"></span>`;
-
-                    const formattedText = formatCommentText(c.isi || '');
-                    const isMyComment = (cAuthorUid === currentActiveUid);
-                    const deleteBtnHtml = isMyComment ? `<button type="button" class="delete-comment-btn" onclick="deleteComment('${postId}', '${c.createdAt}', '${cAuthorUid}')">Hapus</button>` : '';
-
+                    const cUid = c.authorUid || 'unknown';
+                    const cAvatar = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(cUid)}/profile-photo`;
+                    const isMyComment = cUid === currentActiveUid;
                     commentsHtml += `
                         <div class="comment-item">
-                            <a href="https://sitenexs.com/community/profile?uid=${encodeURIComponent(cAuthorUid)}" style="flex-shrink: 0;">
-                                <img src="${cAvatar}" alt="${c.penulis || 'Mitra'}" class="comment-avatar" onerror="this.onerror=null; this.src='${cFallback}';">
-                            </a>
+                            <img src="${cAvatar}" class="comment-avatar" onerror="this.onerror=null; this.src='${defaultPersonAvatar}';">
                             <div class="comment-content-wrapper">
                                 <div class="comment-bubble">
                                     <div class="comment-header-row">
                                         <div class="comment-author-left">
-                                            <a href="https://sitenexs.com/community/profile?uid=${encodeURIComponent(cAuthorUid)}" class="comment-author-link">
-                                                <span class="comment-author">${c.penulis || 'Mitra'}</span>
-                                            </a>
-                                            ${cVerified}
+                                            <span class="comment-author">${escapeHtml(c.penulis || 'Mitra')}</span>
+                                            <span class="async-verif-badge" data-uid="${cUid}"></span>
                                         </div>
                                     </div>
-                                    <div class="comment-text">${formattedText}</div>
+                                    <div class="comment-text">${escapeHtml(c.isi || '')}</div>
                                 </div>
                                 <div class="comment-footer-row">
-                                    <div class="comment-time">${cDate}</div>
-                                    <button type="button" class="reply-trigger-btn" onclick="replyComment('${postId}', '${(c.penulis || 'Mitra').replace(/'/g, "\\'")}')">Balas</button>
-                                    ${deleteBtnHtml}
+                                    <span class="comment-time">${timeAgo(c.createdAt ? new Date(c.createdAt) : null)}</span>
+                                    ${isMyComment ? `<button type="button" class="delete-comment-btn" onclick="deleteComment('${postId}', '${c.createdAt}', '${cUid}')">Hapus</button>` : ''}
                                 </div>
                             </div>
-                        </div>
-                    `;
+                        </div>`;
                 });
-                if (comments.length === 0) {
-                    commentsHtml = '<div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 0.5rem 0;">Belum ada komentar. Jadilah yang pertama membalas!</div>';
-                }
-            } else {
-                commentsHtml = '<div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 0.5rem 0;">Komentar dinonaktifkan untuk postingan ini.</div>';
+                if (!comments.length) commentsHtml = '<div style="font-size:0.75rem; color:var(--text-muted); text-align:center;">Belum ada komentar.</div>';
             }
 
             return `
@@ -2376,495 +1322,158 @@
                     <div class="post-card-inner">
                         <div class="post-header">
                             <div class="post-author">
-                                <img src="${authorPhoto}" alt="${penulis}" class="post-author-img" onerror="this.onerror=null; this.src='${authorFallback}';">
+                                <img src="${authorPhoto}" alt="${escapeHtml(penulis)}" class="post-author-img" onerror="this.onerror=null; this.src='${defaultPersonAvatar}';">
                                 <div class="author-info">
                                     <div class="author-name-row">
-                                        <a href="https://sitenexs.com/community/profile?uid=${encodeURIComponent(authorUid)}" class="author-name-link">
-                                            <span class="author-name">${penulis}</span>
-                                        </a>
-                                        ${verifiedIcon}
+                                        <span class="author-name">${escapeHtml(penulis)}</span>
+                                        <span class="async-verif-badge" data-uid="${authorUid}"></span>
                                     </div>
                                     <div class="author-time-wrapper">
-                                        <span>${waktuString}</span>
-                                        ${isPrivate ? '<span style="color:#f59e0b; display:inline-flex; align-items:center; gap:0.2rem;"><i class="fas fa-lock"></i> Privat</span>' : ''}
+                                        <span>${timeAgo(dateObj)}</span>
+                                        ${isPrivate ? '<span style="color:#f59e0b;"><i class="fas fa-lock"></i> Privat</span>' : ''}
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="post-options-container">
-                                <button type="button" class="post-options-btn" onclick="togglePostOptions('${postId}', event)" title="Pengaturan Postingan">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                </button>
-                                <div class="post-options-dropdown" id="options-dropdown-${postId}">
-                                    <button type="button" class="option-item" onclick="updatePostSetting('${postId}', 'isPrivate', ${!isPrivate})">
-                                        <i class="fas ${isPrivate ? 'fa-globe text-primary' : 'fa-lock'}"></i> ${isPrivate ? 'Ubah ke Publik' : 'Ubah ke Privat'}
-                                    </button>
-                                    <button type="button" class="option-item" onclick="updatePostSetting('${postId}', 'commentsDisabled', ${!commentsDisabled})">
-                                        <i class="fas ${commentsDisabled ? 'fa-comments' : 'fa-comment-slash'}"></i> ${commentsDisabled ? 'Izinkan Komentar' : 'Nonaktifkan Komentar'}
-                                    </button>
-                                    <button type="button" class="option-item" onclick="updatePostSetting('${postId}', 'hideStats', ${!hideStats})">
-                                        <i class="fas ${hideStats ? 'fa-eye' : 'fa-eye-slash'}"></i> ${hideStats ? 'Tampilkan Suka & Komentar' : 'Sembunyikan Suka & Komentar'}
-                                    </button>
-                                </div>
-                            </div>
                         </div>
-                        
-                        ${postTitleHtml}
-                        <p class="post-content">${isi}</p>
-                        ${postImageHtml}
+                        ${data.judul ? `<h2 class="post-title">${escapeHtml(data.judul)}</h2>` : ''}
+                        <p class="post-content">${escapeHtml(data.isi || '')}</p>
+                        ${data.imageUrl ? `<img src="${escapeHtml(data.imageUrl)}" class="post-image">` : ''}
                     </div>
-                    
                     <div class="post-actions">
                         <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${postId}')">
-                            <i class="${isLiked ? 'fas' : 'far'} fa-thumbs-up"></i> 
-                            <span>${likeDisplay}</span>
+                            <i class="${isLiked ? 'fas' : 'far'} fa-thumbs-up"></i>
+                            <span>${hideStats ? 'Suka' : `${likeCount > 0 ? likeCount : ''} Suka`}</span>
                         </button>
-                        ${!commentsDisabled ? `
-                        <button class="action-btn" onclick="toggleComments('${postId}')">
-                            <i class="far fa-comment-alt"></i> 
-                            <span>${commentDisplay}</span>
-                        </button>` : ''}
-                        <button class="action-btn delete-btn" title="Hapus Diskusi" onclick="deletePost('${postId}')">
-                            <i class="fas fa-trash-alt"></i> 
-                            <span>Hapus</span>
-                        </button>
+                        ${!commentsDisabled ? `<button class="action-btn" onclick="toggleComments('${postId}')"><i class="far fa-comment-alt"></i> <span>${hideStats ? 'Komentar' : `${comments.length > 0 ? comments.length : ''} Komentar`}</span></button>` : ''}
+                        <button class="action-btn delete-btn" onclick="deletePost('${postId}')"><i class="fas fa-trash-alt"></i> <span>Hapus</span></button>
                     </div>
-
                     ${!commentsDisabled ? `
                     <div class="comments-section" id="comments-${postId}">
-                        <div class="comment-list">
-                            ${commentsHtml}
-                        </div>
+                        <div class="comment-list">${commentsHtml}</div>
                         <form class="comment-form" onsubmit="submitComment(event, '${postId}')">
-                            <img src="${activeAvatarUrl}" class="comment-form-avatar" onerror="this.onerror=null; this.src='${activeFallback}';">
+                            <img src="${activeAvatarUrl}" class="comment-form-avatar" onerror="this.onerror=null; this.src='${defaultPersonAvatar}';">
                             <div class="comment-input-wrapper">
-                                <input type="text" id="comment-input-${postId}" class="comment-input" placeholder="Tulis komentar atau ketik @..." oninput="handleCommentInput(event, '${postId}')" required>
-                                <div class="mention-dropdown" id="mention-dropdown-${postId}"></div>
-                                <button type="submit" class="comment-submit-btn"><i class="fas fa-paper-plane" style="font-size: 0.7rem;"></i></button>
+                                <input type="text" id="comment-input-${postId}" class="comment-input" placeholder="Tulis komentar..." required>
+                                <button type="submit" class="comment-submit-btn"><i class="fas fa-paper-plane" style="font-size:0.7rem;"></i></button>
                             </div>
                         </form>
                     </div>` : ''}
-                </article>
-            `;
+                </article>`;
         }
 
-        function runAsyncVerifBadges() {
-            setTimeout(() => {
+        function subscribeUserPostsRealtime(uid) {
+            if (unsubPostsDoc) unsubPostsDoc();
+            const qPosts = query(collection(db, 'forum_posts'), where('authorUid', '==', uid));
+            unsubPostsDoc = onSnapshot(qPosts, (snapshot) => {
+                statPostCount.innerText = String(snapshot.size);
+                let likesSum = 0;
+                const list = [];
+                snapshot.forEach(dSnap => {
+                    const d = dSnap.data();
+                    list.push({ id: dSnap.id, data: d });
+                    if (Array.isArray(d.likes)) likesSum += d.likes.length;
+                });
+                postLikesTotal = likesSum;
+                updateTotalLikesUI();
+
+                if (!list.length) {
+                    myPostsContainer.innerHTML = '<div style="text-align:center; padding:0.75rem; font-size:0.8rem; color:var(--text-muted);">Anda belum pernah membuat postingan di komunitas.</div>';
+                    isInitialLoad = false;
+                    return;
+                }
+                list.sort((a, b) => (b.data.createdAt?.toDate().getTime() || 0) - (a.data.createdAt?.toDate().getTime() || 0));
+                myPostsContainer.innerHTML = list.map(item => renderPostCardHtml(item.id, item.data, uid)).join('');
+                isInitialLoad = false;
+
+                // Isi badge user sendiri secara instan, lalu fetch user lain
+                const myBadges = buildBadgesHtml(currentUserData?.isVerified, currentUserData?.isPro, 'member-verification-icon');
                 document.querySelectorAll('.async-verif-badge').forEach(async (el) => {
-                    const uid = el.getAttribute('data-uid');
-                    if (!uid || uid === 'unknown') return;
-                    
+                    const targetUid = el.getAttribute('data-uid');
+                    if (targetUid === uid) { el.innerHTML = myBadges; return; }
+                    if (!targetUid || targetUid === 'unknown') return;
                     try {
-                        const snap = await getDoc(doc(db, "users", uid));
-                        if (snap.exists()) {
-                            const d = snap.data();
-                            const isVerified = Boolean(d.isVerified);
-                            const isPro = Boolean(d.isPro) || Boolean(d.lencanaKuning) || Boolean(d.isLencanaKuning);
-                            
-                            let badgesHtml = '';
-                            if (isVerified) {
-                                badgesHtml += `<img src="https://sitenexs.com/assets/logo/verified.png" class="member-verification-icon" alt="Verified" title="Verified">`;
-                            }
-                            if (isPro) {
-                                badgesHtml += `<img src="https://sitenexs.com/assets/logo/lencana.png" class="member-verification-icon" alt="Pro Badge" title="Lencana Pro" style="margin-left: 2px;">`;
-                            }
-                            el.innerHTML = badgesHtml;
-                        } else {
-                            el.innerHTML = '';
+                        const s = await getDoc(doc(db, 'users', targetUid));
+                        if (s.exists()) {
+                            const ud = s.data();
+                            el.innerHTML = buildBadgesHtml(Boolean(ud.isVerified), Boolean(ud.isPro || ud.lencanaKuning || ud.isLencanaKuning), 'member-verification-icon');
                         }
-                    } catch(e) {
-                        el.innerHTML = '';
-                    }
+                    } catch (e) {}
                 });
-            }, 100);
-        }
-
-        function subscribeUserPosts(uid) {
-            const qPosts = query(collection(db, "forum_posts"), where("authorUid", "==", uid));
-            
-            onSnapshot(qPosts, (snapshot) => {
-                statPostCount.innerText = snapshot.size;
-
-                let totalLikes = 0;
-                const docsList = [];
-                snapshot.forEach(docSnap => {
-                    const data = docSnap.data();
-                    docsList.push({ id: docSnap.id, docSnap: docSnap, data: data });
-                    if (Array.isArray(data.likes)) {
-                        totalLikes += data.likes.length;
-                    }
-                });
-                statLikeCount.innerText = totalLikes;
-
-                if (docsList.length === 0) {
-                    myPostsContainer.innerHTML = '<div class="loader-container"><p>Anda belum pernah membuat postingan di komunitas.</p></div>';
-                    isInitialLoad = false;
-                    return;
-                }
-
-                docsList.sort((a, b) => {
-                    const timeA = a.data.createdAt ? a.data.createdAt.toDate().getTime() : 0;
-                    const timeB = b.data.createdAt ? b.data.createdAt.toDate().getTime() : 0;
-                    return timeB - timeA;
-                });
-
-                if (isInitialLoad) {
-                    let html = "";
-                    docsList.forEach(item => {
-                        html += renderPostCardHtml(item.id, item.data, uid);
-                    });
-                    myPostsContainer.innerHTML = html;
-                    isInitialLoad = false;
-                    runAsyncVerifBadges();
-                    return;
-                }
-
-                const existingCards = {};
-                document.querySelectorAll('.my-posts-list .post-card').forEach(card => {
-                    existingCards[card.getAttribute('data-post-id')] = card;
-                });
-
-                const currentSnapshotIds = new Set();
-                const tempDiv = document.createElement('div');
-
-                docsList.forEach(item => {
-                    const postId = item.id;
-                    const data = item.data;
-                    currentSnapshotIds.add(postId);
-                    const existingCard = existingCards[postId];
-
-                    const likes = data.likes || [];
-                    const isLiked = likes.includes(uid);
-                    const likeCount = likes.length;
-                    const hideStats = data.hideStats === true;
-                    const likeDisplay = hideStats ? 'Suka' : `${likeCount > 0 ? likeCount : ''} Suka`;
-                    const comments = data.comments || [];
-                    const commentDisplay = hideStats ? 'Komentar' : `${comments.length > 0 ? comments.length : ''} Komentar`;
-
-                    if (existingCard) {
-                        const likeBtn = existingCard.querySelector('.action-btn');
-                        if (likeBtn && document.activeElement !== likeBtn) {
-                            if (isLiked) {
-                                likeBtn.classList.add('liked');
-                                likeBtn.querySelector('i').className = 'fas fa-thumbs-up';
-                            } else {
-                                likeBtn.classList.remove('liked');
-                                likeBtn.querySelector('i').className = 'far fa-thumbs-up';
-                            }
-                            likeBtn.querySelector('span').innerText = likeDisplay;
-                        }
-
-                        const commentBtn = existingCard.querySelectorAll('.action-btn')[1];
-                        if (commentBtn) {
-                            commentBtn.querySelector('span').innerText = commentDisplay;
-                        }
-
-                        const commentsListEl = existingCard.querySelector('.comment-list');
-                        if (commentsListEl && document.activeElement.id !== `comment-input-${postId}`) {
-                            let commentsHtml = '';
-                            comments.forEach(c => {
-                                const cDate = c.createdAt ? timeAgo(new Date(c.createdAt)) : 'Baru saja';
-                                const cAuthorUid = c.authorUid || 'unknown';
-                                const cAvatar = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(cAuthorUid)}/profile-photo`;
-                                const cFallback = defaultPersonAvatar;
-                                
-                                const cVerified = `<span class="async-verif-badge" data-uid="${cAuthorUid}"></span>`;
-
-                                const formattedText = formatCommentText(c.isi || '');
-                                const isMyComment = (cAuthorUid === uid);
-                                const deleteBtnHtml = isMyComment ? `<button type="button" class="delete-comment-btn" onclick="deleteComment('${postId}', '${c.createdAt}', '${cAuthorUid}')">Hapus</button>` : '';
-
-                                commentsHtml += `
-                                    <div class="comment-item">
-                                        <a href="https://sitenexs.com/community/profile?uid=${encodeURIComponent(cAuthorUid)}" style="flex-shrink: 0;">
-                                            <img src="${cAvatar}" alt="${c.penulis || 'Mitra'}" class="comment-avatar" onerror="this.onerror=null; this.src='${cFallback}';">
-                                        </a>
-                                        <div class="comment-content-wrapper">
-                                            <div class="comment-bubble">
-                                                <div class="comment-header-row">
-                                                    <div class="comment-author-left">
-                                                        <a href="https://sitenexs.com/community/profile?uid=${encodeURIComponent(cAuthorUid)}" class="comment-author-link">
-                                                            <span class="comment-author">${c.penulis || 'Mitra'}</span>
-                                                        </a>
-                                                        ${cVerified}
-                                                    </div>
-                                                </div>
-                                                <div class="comment-text">${formattedText}</div>
-                                            </div>
-                                            <div class="comment-footer-row">
-                                                <div class="comment-time">${cDate}</div>
-                                                <button type="button" class="reply-trigger-btn" onclick="replyComment('${postId}', '${(c.penulis || 'Mitra').replace(/'/g, "\\'")}')">Balas</button>
-                                                ${deleteBtnHtml}
-                                            </div>
-                                        </div>
-                                    </div>
-                                `;
-                            });
-                            if (comments.length === 0) {
-                                commentsHtml = '<div style="font-size: 0.75rem; color: var(--text-muted); text-align: center; padding: 0.5rem 0;">Belum ada komentar. Jadilah yang pertama membalas!</div>';
-                            }
-                            commentsListEl.innerHTML = commentsHtml;
-                        }
-                    } else {
-                        tempDiv.innerHTML = renderPostCardHtml(postId, data, uid);
-                        const newCard = tempDiv.firstElementChild;
-                        if (newCard) {
-                            myPostsContainer.insertBefore(newCard, myPostsContainer.firstChild);
-                        }
-                    }
-                });
-
-                Object.keys(existingCards).forEach(postId => {
-                    if (!currentSnapshotIds.has(postId)) {
-                        existingCards[postId].remove();
-                    }
-                });
-
-                runAsyncVerifBadges();
-            }, (err) => {
-                console.error("Gagal memuat postingan:", err);
             });
         }
 
         window.toggleLike = async function(postId) {
-            if (!currentUid) {
-                showToast("Silakan login terlebih dahulu.", "error");
-                return;
-            }
-
-            const postCard = document.querySelector(`.post-card[data-post-id="${postId}"]`);
-            const btn = postCard ? postCard.querySelector('.post-actions .action-btn') : null;
-            
-            if (btn) {
-                const icon = btn.querySelector('i');
-                const spanCount = btn.querySelector('span');
-                const isCurrentlyLiked = btn.classList.contains('liked');
-                
-                btn.classList.toggle('liked', !isCurrentlyLiked);
-                playLikeSound(!isCurrentlyLiked);
-
-                let currentText = spanCount.innerText.trim();
-                let currentNum = parseInt(currentText) || 0;
-                let isHideStats = currentText.toLowerCase() === 'suka';
-
-                if (!isHideStats) {
-                    if (!isCurrentlyLiked) {
-                        icon.className = 'fas fa-thumbs-up';
-                        spanCount.innerText = `${currentNum + 1} Suka`;
-                    } else {
-                        icon.className = 'far fa-thumbs-up';
-                        let newCount = Math.max(0, currentNum - 1);
-                        spanCount.innerText = newCount > 0 ? `${newCount} Suka` : 'Suka';
-                    }
-                }
-            }
-
-            const postRef = doc(db, "forum_posts", postId);
-            try {
-                const postSnap = await getDoc(postRef);
-                if (postSnap.exists()) {
-                    const data = postSnap.data();
-                    const likes = data.likes || [];
-                    if (likes.includes(currentUid)) {
-                        await updateDoc(postRef, { likes: arrayRemove(currentUid) });
-                    } else {
-                        await updateDoc(postRef, { likes: arrayUnion(currentUid) });
-                    }
-                }
-            } catch (err) {
-                console.error("Gagal melakukan like:", err);
-                showToast("Gagal menyukai postingan.", "error");
-            }
+            if (!currentUid) return;
+            const ref = doc(db, 'forum_posts', postId);
+            const snap = await getDoc(ref);
+            if (!snap.exists()) return;
+            const likes = snap.data().likes || [];
+            await updateDoc(ref, { likes: likes.includes(currentUid) ? arrayRemove(currentUid) : arrayUnion(currentUid) });
         };
 
         window.toggleComments = function(postId) {
-            const section = document.getElementById(`comments-${postId}`);
-            if (section) {
-                section.classList.toggle('active');
-            }
+            document.getElementById(`comments-${postId}`)?.classList.toggle('active');
         };
 
         window.submitComment = async function(event, postId) {
             event.preventDefault();
-            if (!currentUid) {
-                showToast("Silakan login terlebih dahulu.", "error");
-                return;
-            }
-
-            const inputEl = document.getElementById(`comment-input-${postId}`);
-            const commentText = inputEl.value.trim();
-            if (!commentText) return;
-
-            const nameVal = headerName.innerText || currentUser?.displayName || "Mitra Sitenexs";
-            const verifiedVal = currentUserData ? Boolean(currentUserData.isVerified) : false;
-
-            const postRef = doc(db, "forum_posts", postId);
-            try {
-                const newComment = {
+            if (!currentUid) return;
+            const input = document.getElementById(`comment-input-${postId}`);
+            const text = input.value.trim();
+            if (!text) return;
+            await updateDoc(doc(db, 'forum_posts', postId), {
+                comments: arrayUnion({
                     authorUid: currentUid,
-                    penulis: nameVal,
-                    isVerified: verifiedVal,
-                    isi: commentText,
+                    penulis: currentUserData?.nama || headerName.innerText || 'Mitra Sitenexs',
+                    isVerified: Boolean(currentUserData?.isVerified),
+                    isi: text,
                     createdAt: new Date().toISOString()
-                };
-
-                await updateDoc(postRef, {
-                    comments: arrayUnion(newComment)
-                });
-
-                inputEl.value = '';
-                const dropdown = document.getElementById(`mention-dropdown-${postId}`);
-                if (dropdown) dropdown.classList.remove('active');
-            } catch (err) {
-                console.error("Gagal mengirim komentar:", err);
-                showToast("Terjadi kesalahan saat mengirim komentar.", "error");
-            }
+                })
+            });
+            input.value = '';
         };
 
-        window.deleteComment = async function(postId, commentCreatedAt, commentAuthorUid) {
-            if (!currentUid || currentUid !== commentAuthorUid) {
-                showToast("Anda tidak memiliki izin menghapus komentar ini.", "error");
-                return;
-            }
-
-            if (!confirm("Hapus komentar ini?")) return;
-
-            const postRef = doc(db, "forum_posts", postId);
-            try {
-                const postSnap = await getDoc(postRef);
-                if (postSnap.exists()) {
-                    const data = postSnap.data();
-                    const comments = data.comments || [];
-                    const targetComment = comments.find(c => c.createdAt === commentCreatedAt);
-
-                    if (targetComment) {
-                        await updateDoc(postRef, {
-                            comments: arrayRemove(targetComment)
-                        });
-                        showToast("Komentar berhasil dihapus.");
-                    }
-                }
-            } catch (err) {
-                console.error("Gagal menghapus komentar:", err);
-                showToast("Terjadi kesalahan saat menghapus komentar.", "error");
-            }
+        window.deleteComment = async function(postId, createdAt, commentUid) {
+            if (currentUid !== commentUid || !confirm('Hapus komentar ini?')) return;
+            const ref = doc(db, 'forum_posts', postId);
+            const snap = await getDoc(ref);
+            if (!snap.exists()) return;
+            const target = (snap.data().comments || []).find(c => c.createdAt === createdAt);
+            if (target) await updateDoc(ref, { comments: arrayRemove(target) });
         };
 
         window.deletePost = async function(postId) {
-            if (confirm("Apakah Anda yakin ingin menghapus diskusi ini? Tindakan ini tidak dapat dibatalkan.")) {
-                try {
-                    await deleteDoc(doc(db, "forum_posts", postId));
-                    showToast("Diskusi berhasil dihapus!");
-                } catch (err) {
-                    console.error("Gagal menghapus postingan:", err);
-                    showToast("Gagal menghapus diskusi.", "error");
-                }
-            }
-        };
-
-        let pressTimer = null;
-        let startX = 0;
-        let startY = 0;
-
-        document.addEventListener('pointerdown', (e) => {
-            if (e.target.closest('.comment-item.focused-comment')) return;
-
-            if (e.target.closest('button, input, textarea, a, .post-actions, .mention-dropdown, .post-options-dropdown')) {
-                if ((document.body.classList.contains('forum-focus-mode') && !e.target.closest('.post-card.focused-card')) ||
-                    (document.querySelector('.comment-item.focused-comment') && !e.target.closest('.comment-item.focused-comment'))) {
-                    exitFocusMode();
-                }
-                return;
-            }
-
-            if (document.querySelector('.comment-item.focused-comment') && !e.target.closest('.comment-item.focused-comment')) {
-                exitFocusMode();
-                return;
-            }
-
-            const commentItem = e.target.closest('.comment-item');
-            if (commentItem) {
-                startX = e.clientX;
-                startY = e.clientY;
-                pressTimer = setTimeout(() => {
-                    activateCommentFocusMode(commentItem);
-                }, 600);
-                return;
-            }
-
-            const card = e.target.closest('.post-card');
-            if (!card) {
-                exitFocusMode();
-                return;
-            }
-
-            startX = e.clientX;
-            startY = e.clientY;
-            pressTimer = setTimeout(() => {
-                activateFocusMode(card);
-            }, 600);
-        });
-
-        document.addEventListener('pointermove', (e) => {
-            if (!pressTimer) return;
-            if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) {
-                clearTimeout(pressTimer);
-                pressTimer = null;
-            }
-        });
-
-        document.addEventListener('pointerup', () => {
-            if (pressTimer) {
-                clearTimeout(pressTimer);
-                pressTimer = null;
-            }
-        });
-
-        document.addEventListener('pointercancel', () => {
-            if (pressTimer) {
-                clearTimeout(pressTimer);
-                pressTimer = null;
-            }
-        });
-
-        window.activateFocusMode = function(card) {
-            document.querySelectorAll('.post-card').forEach(c => c.classList.remove('focused-card'));
-            card.classList.add('focused-card');
-            document.body.classList.add('forum-focus-mode');
-            if (navigator.vibrate) navigator.vibrate(50);
-        };
-
-        window.exitFocusMode = function() {
-            document.body.classList.remove('forum-focus-mode');
-            document.querySelectorAll('.post-card').forEach(c => c.classList.remove('focused-card'));
-            document.querySelectorAll('.comments-section').forEach(sec => sec.classList.remove('comment-focus-mode'));
-            document.querySelectorAll('.comment-item').forEach(item => item.classList.remove('focused-comment'));
-        };
-
-        window.activateCommentFocusMode = function(commentItem) {
-            const section = commentItem.closest('.comments-section');
-            if (!section) return;
-
-            section.querySelectorAll('.comment-item').forEach(item => item.classList.remove('focused-comment'));
-            commentItem.classList.add('focused-comment');
-            section.classList.add('comment-focus-mode');
-            if (navigator.vibrate) navigator.vibrate(50);
+            if (!confirm('Hapus diskusi ini?')) return;
+            await deleteDoc(doc(db, 'forum_posts', postId));
+            window.showToast('Diskusi dihapus.');
         };
 
         window.handleLogout = async function() {
-            if (confirm("Apakah Anda yakin ingin keluar dari akun Sitenexs?")) {
-                localStorage.removeItem('sitenexs_uid');
-                localStorage.removeItem('sitenexs_logged_in');
-                localStorage.removeItem('sitenexs_show_welcome');
-                sessionStorage.clear();
-                
-                try {
-                    await signOut(auth);
-                } catch(e) {}
-
-                window.location.replace("https://sitenexs.com/?logout=true");
-            }
+            if (!confirm('Keluar dari akun Sitenexs?')) return;
+            localStorage.removeItem('sitenexs_uid');
+            localStorage.removeItem('sitenexs_logged_in');
+            try { await signOut(auth); } catch (e) {}
+            window.location.replace('https://sitenexs.com/?logout=true');
         };
+
+        const urlUid = new URLSearchParams(window.location.search).get('uid');
+        if (urlUid) {
+            localStorage.setItem('sitenexs_uid', urlUid);
+            localStorage.setItem('sitenexs_logged_in', 'true');
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                subscribeUserProfileRealtime(user.uid, user);
+            } else {
+                const savedUid = localStorage.getItem('sitenexs_uid');
+                if (localStorage.getItem('sitenexs_logged_in') === 'true' && savedUid) {
+                    subscribeUserProfileRealtime(savedUid, { uid: savedUid, email: '', displayName: 'Mitra Sitenexs' });
+                } else {
+                    window.location.replace('https://account.sitenexs.com/sign-in/');
+                }
+            }
+        });
     </script>
 </body>
 </html>
