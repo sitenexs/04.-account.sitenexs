@@ -60,7 +60,12 @@
             --border-accent: #c084fc;
         }
 
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
         html { scroll-behavior: smooth; font-size: 15px; }
         [hidden] { display: none !important; }
 
@@ -74,9 +79,19 @@
         }
 
         body.dialog-open { overflow: hidden; }
-        a { text-decoration: none; color: inherit; }
+        a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
         ul { list-style: none; }
-        button, input, textarea, select { font-family: inherit; outline: none; border: none; }
+        button, input, textarea, select {
+            font-family: inherit;
+            outline: none;
+            border: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button, a, .profile-tab-btn, .mini-action-btn, .action-btn, .close-modal, .close-sidebar-btn, .create-post-trigger-btn, .wa-verify-cta-btn {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
 
         .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 1rem; }
 
@@ -300,35 +315,90 @@
             display: flex; align-items: center; justify-content: space-between;
             gap: 0.5rem; color: var(--text-main);
         }
-        .my-posts-list { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; }
+        .my-posts-list { display: flex; flex-direction: column; gap: 0.85rem; width: 100%; }
 
         /* KARTU ARTIKEL DI PROFIL */
         .article-item-card {
-            background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-            padding: 0.95rem 1rem; box-shadow: var(--shadow-sm); transition: var(--transition);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
         }
         .article-item-card:hover { border-color: var(--border-accent); box-shadow: var(--shadow-md); }
-        .article-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.35rem; }
+        .article-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            margin-bottom: 0.45rem;
+        }
         .article-item-cat {
-            font-size: 0.66rem; font-weight: 700; color: var(--primary-dark); background: var(--primary-light);
-            border: 1px solid #bfdbfe; padding: 0.14rem 0.55rem; border-radius: var(--radius-full);
-            display: inline-block; margin-bottom: 0.35rem;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            border: 1px solid #bfdbfe;
+            padding: 0.14rem 0.55rem;
+            border-radius: var(--radius-full);
+            display: inline-block;
         }
-        .article-item-title { font-size: 0.95rem; font-weight: 800; color: var(--text-main); line-height: 1.35; }
-        .article-item-title a:hover { color: var(--primary); text-decoration: underline; }
-        .article-item-excerpt { font-size: 0.78rem; color: var(--text-muted); margin: 0.3rem 0 0.65rem; line-height: 1.45; }
+        .article-item-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.38;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+        .article-title-link {
+            color: var(--text-main);
+            transition: color 0.18s ease;
+        }
+        .article-title-link:hover { color: var(--primary); }
+        .article-item-excerpt {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0.45rem 0 0.75rem;
+            line-height: 1.52;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
         .article-item-meta {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
-            padding-top: 0.6rem; border-top: 1px solid var(--border-subtle); font-size: 0.73rem; color: var(--text-soft);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.55rem;
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.74rem;
+            color: var(--text-soft);
         }
-        .article-item-actions { display: inline-flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+        .article-item-stats {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 600;
+        }
+        .article-item-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
         .mini-action-btn {
-            display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.65rem;
+            display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.32rem 0.68rem;
             border-radius: var(--radius-sm); font-size: 0.72rem; font-weight: 700; cursor: pointer;
             border: 1px solid var(--border-subtle); background: var(--bg-body); color: var(--text-main);
             transition: var(--transition);
         }
         .mini-action-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .mini-action-btn:active { transform: scale(0.97); }
         .mini-action-btn.danger:hover { border-color: #fca5a5; color: #dc2626; background: #fef2f2; }
 
         /* KARTU POSTINGAN KOMUNITAS */
@@ -853,6 +923,29 @@
             return `${BLOG_ORIGIN}/article/${encodeURIComponent(art.slug || slugify(art.title))}/${encodeURIComponent(String(art.id))}`;
         }
 
+        function cleanArticleExcerpt(art) {
+            const title = String(art.title || '').trim();
+            let raw = String(art.excerpt || art.content || '');
+            raw = raw
+                .replace(/\[\[FOTO:\d+\]\]/gi, ' ')
+                .replace(/<[^>]*>/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            if (title && raw.toLowerCase().startsWith(title.toLowerCase())) {
+                raw = raw.slice(title.length).replace(/^[\s\-–—:|.]+/, '').trim();
+            }
+
+            return raw.length > 145 ? `${raw.slice(0, 145).trim()}...` : raw;
+        }
+
+        function parseArticleTags(categoryRaw) {
+            const matches = String(categoryRaw || '').match(/#[A-Za-z0-9_]+/g);
+            if (matches && matches.length) return matches;
+            const cleaned = String(categoryRaw || 'Berita').replace(/^#+/, '').trim();
+            return [`#${cleaned || 'Berita'}`];
+        }
+
         function updateTotalLikesUI() {
             statLikeCount.innerText = String(postLikesTotal + articleLikesTotal);
         }
@@ -920,23 +1013,26 @@
 
                 const badgeHtml = buildBadgesHtml(currentUserData?.isVerified, currentUserData?.isPro, 'member-verification-icon');
                 myArticlesContainer.innerHTML = mine.map(art => {
-                    const cat = String(art.category || '#Berita').startsWith('#') ? art.category : `#${art.category || 'Berita'}`;
+                    const tagsHtml = parseArticleTags(art.category)
+                        .map(tag => `<span class="article-item-cat">${escapeHtml(tag)}</span>`)
+                        .join('');
                     const likesNum = Number(art.likes) || 0;
                     const commentsNum = Array.isArray(art.comments) ? art.comments.length : 0;
+                    const excerptText = cleanArticleExcerpt(art);
+
                     return `
                         <article class="article-item-card" data-article-id="${escapeHtml(String(art.id))}">
-                            <div class="article-item-top">
-                                <div>
-                                    <span class="article-item-cat">${escapeHtml(cat)}</span>
-                                    <h3 class="article-item-title">
-                                        <a href="${getArticleUrl(art)}" target="_blank" rel="noopener noreferrer">${escapeHtml(art.title || 'Tanpa Judul')}</a>
-                                        ${badgeHtml}
-                                    </h3>
-                                </div>
-                            </div>
-                            <p class="article-item-excerpt">${escapeHtml(art.excerpt || String(art.content || '').slice(0, 130))}</p>
+                            <div class="article-tags-row">${tagsHtml}</div>
+                            <h3 class="article-item-title">
+                                <a class="article-title-link" href="${getArticleUrl(art)}" target="_blank" rel="noopener noreferrer">${escapeHtml(art.title || 'Tanpa Judul')}</a>
+                                ${badgeHtml}
+                            </h3>
+                            <p class="article-item-excerpt">${escapeHtml(excerptText)}</p>
                             <div class="article-item-meta">
-                                <span><i class="far fa-heart" style="color:#ef4444;"></i> ${likesNum} Suka &middot; <i class="far fa-comment"></i> ${commentsNum} Komentar</span>
+                                <div class="article-item-stats">
+                                    <span><i class="far fa-heart" style="color:#ef4444;"></i> ${likesNum} Suka</span>
+                                    <span><i class="far fa-comment"></i> ${commentsNum} Komentar</span>
+                                </div>
                                 <div class="article-item-actions">
                                     <button type="button" class="mini-action-btn" onclick="openEditArticleModal('${escapeHtml(String(art.id))}')">
                                         <i class="fas fa-pen"></i> Edit
