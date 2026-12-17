@@ -440,6 +440,65 @@
 
         const defaultHomeUrl = 'https://sitenexs.com/';
         const mainSiteOrigin = 'https://sitenexs.com';
+        const COOKIE_DOMAIN = '.sitenexs.com';
+
+        // Daftar target yang diizinkan agar sesi bisa berpindah mulus ke semua tujuan
+        const ALLOWED_TARGETS = new Set([
+            'https://sitenexs.com/',
+            'https://sitenexs.com',
+            'https://blog.sitenexs.com/',
+            'https://blog.sitenexs.com',
+            'https://sitenexs.com/community',
+            'https://sitenexs.com/community/',
+            'https://event.sitenexs.com/',
+            'https://event.sitenexs.com'
+        ]);
+
+        function setSharedCookie(name, value, maxAgeSeconds) {
+            const isHttps = window.location.protocol === 'https:';
+            const attrs = [
+                `${name}=${encodeURIComponent(value)}`,
+                `path=/`,
+                `domain=${COOKIE_DOMAIN}`,
+                `SameSite=Lax`
+            ];
+            if (typeof maxAgeSeconds === 'number') {
+                attrs.push(`max-age=${maxAgeSeconds}`);
+            }
+            if (isHttps) {
+                attrs.push('Secure');
+            }
+            document.cookie = attrs.join('; ');
+        }
+
+        function clearSharedCookies() {
+            const cookieNames = ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_user_email', 'sitenexs_show_welcome'];
+            cookieNames.forEach((name) => setSharedCookie(name, '', 0));
+        }
+
+        async function persistCrossSubdomainSession(user, rememberMe = true) {
+            const maxAge = rememberMe ? 60 * 60 * 24 * 30 : undefined; // 30 hari jika diingat, session cookie jika tidak
+            let idToken = '';
+            try {
+                idToken = await user.getIdToken();
+            } catch (_) {}
+
+            setSharedCookie('sitenexs_logged_in', 'true', maxAge);
+            setSharedCookie('sitenexs_uid', user.uid, maxAge);
+            if (user.email) {
+                setSharedCookie('sitenexs_user_email', user.email, maxAge);
+            }
+            setSharedCookie('sitenexs_show_welcome', 'true', 60 * 5);
+
+            try {
+                localStorage.setItem('sitenexs_logged_in', 'true');
+                localStorage.setItem('sitenexs_uid', user.uid);
+                localStorage.setItem('sitenexs_show_welcome', 'true');
+                if (idToken) {
+                    sessionStorage.setItem('sitenexs_id_token', idToken);
+                }
+            } catch (_) {}
+        }
 
         function isSafeSitenexsUrl(rawUrl) {
             if (!rawUrl) return false;
@@ -464,12 +523,15 @@
 
         function getTargetRedirectUrl() {
             const params = new URLSearchParams(window.location.search);
-            const paramKeys = ['redirect', 'redirect_to', 'next', 'returnUrl', 'return_url', 'callback'];
+            const paramKeys = ['redirect', 'redirect_to', 'next', 'returnUrl', 'return_url', 'callback', 'target'];
 
             for (const key of paramKeys) {
                 const val = params.get(key);
                 if (val && isSafeSitenexsUrl(val)) {
-                    return new URL(val, window.location.origin).toString();
+                    const resolved = new URL(val, window.location.origin).toString();
+                    if (ALLOWED_TARGETS.has(resolved) || isSafeSitenexsUrl(resolved)) {
+                        return resolved;
+                    }
                 }
             }
 
@@ -477,7 +539,7 @@
                 try {
                     const refUrl = new URL(document.referrer);
                     const path = refUrl.pathname.toLowerCase();
-                    if (!path.includes('/sign-in') && !path.includes('/register')) {
+                    if (!path.includes('/sign-in') && !path.includes('/login') && !path.includes('/register')) {
                         return refUrl.toString();
                     }
                 } catch {}
@@ -586,11 +648,18 @@
             return null;
         }
 
-        onAuthStateChanged(auth, (user) => {
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                await persistCrossSubdomainSession(user, true);
+            } else {
+                clearSharedCookies();
+            }
+
             if (window.parent !== window) {
                 window.parent.postMessage({
                     type: 'sitenexs-auth-state',
-                    signedIn: Boolean(user)
+                    signedIn: Boolean(user),
+                    uid: user ? user.uid : null
                 }, mainSiteOrigin);
             }
         });
@@ -600,10 +669,8 @@
             message.className = type;
         }
 
-        function handlePostAuthRedirect(user) {
-            localStorage.setItem('sitenexs_logged_in', 'true');
-            localStorage.setItem('sitenexs_uid', user.uid);
-            localStorage.setItem('sitenexs_show_welcome', 'true');
+        async function handlePostAuthRedirect(user, rememberMe = true) {
+            await persistCrossSubdomainSession(user, rememberMe);
             const destination = appendAuthParams(getTargetRedirectUrl(), user.uid);
             window.location.assign(destination);
         }
@@ -616,7 +683,8 @@
             btnText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
             
             try {
-                const persistence = document.getElementById('rememberMe').checked
+                const rememberMe = document.getElementById('rememberMe').checked;
+                const persistence = rememberMe
                     ? browserLocalPersistence
                     : browserSessionPersistence;
                 
@@ -640,6 +708,7 @@
                 const userData = await getUserData(user);
 
                 if (!userData) {
+                    clearSharedCookies();
                     await signOut(auth);
                     showMessage('Anda belum mempunyai akun, silahkan mendaftar dulu', 'error');
                     setTimeout(() => {
@@ -651,7 +720,7 @@
                     return;
                 }
 
-                handlePostAuthRedirect(user);
+                await handlePostAuthRedirect(user, rememberMe);
 
             } catch (error) {
                 const messages = {
@@ -681,6 +750,7 @@
                 const userData = await getUserData(user);
                 
                 if (!userData) {
+                    clearSharedCookies();
                     await deleteUser(user).catch(async () => {
                         await signOut(auth);
                     });
@@ -695,7 +765,7 @@
                     return;
                 }
 
-                handlePostAuthRedirect(user);
+                await handlePostAuthRedirect(user, true);
 
             } catch (error) {
                 console.error("Google Popup Error:", error);
