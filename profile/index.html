@@ -1670,6 +1670,33 @@
             window.showToast('Diskusi dihapus.');
         };
 
+        function clearLocalStorageByPrefix(prefixes) {
+            try {
+                const keysToDelete = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (!key) continue;
+                    if (prefixes.some(p => key.toLowerCase().includes(p))) {
+                        keysToDelete.push(key);
+                    }
+                }
+                keysToDelete.forEach(k => localStorage.removeItem(k));
+            } catch (e) {}
+        }
+
+        function purgeAllAuthStorage() {
+            localStorage.removeItem('sitenexs_uid');
+            localStorage.removeItem('sitenexs_logged_in');
+            clearLocalStorageByPrefix(['sitenexs', 'firebase', 'auth', 'user', 'profile', 'session']);
+            sessionStorage.clear();
+
+            const expire = 'expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.sitenexs.com; Secure; SameSite=Lax';
+            document.cookie = `sitenexs_uid=; ${expire}`;
+            document.cookie = `sitenexs_logged_in=; ${expire}`;
+            document.cookie = `sitenexs_session=; ${expire}`;
+            document.cookie = `sitenexs_logged_out=true; path=/; domain=.sitenexs.com; max-age=3600; Secure; SameSite=Lax`;
+        }
+
         window.handleLogout = async function() {
             if (!confirm('Keluar dari akun Sitenexs di semua layanan?')) return;
 
@@ -1681,28 +1708,18 @@
                 if (cleanupOngoingBanner) cleanupOngoingBanner();
             } catch (e) {}
 
-            localStorage.removeItem('sitenexs_uid');
-            localStorage.removeItem('sitenexs_logged_in');
-            sessionStorage.clear();
-
-            const expire = 'expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.sitenexs.com; Secure; SameSite=Lax';
-            document.cookie = `sitenexs_uid=; ${expire}`;
-            document.cookie = `sitenexs_logged_in=; ${expire}`;
-            document.cookie = `sitenexs_session=; ${expire}`;
-            document.cookie = `sitenexs_logged_out=true; path=/; domain=.sitenexs.com; max-age=300; Secure; SameSite=Lax`;
+            purgeAllAuthStorage();
 
             try {
                 await signOut(auth);
             } catch (e) {}
 
-            window.location.replace('https://sitenexs.com/?logout=true&t=' + Date.now());
+            window.location.replace('https://blog.sitenexs.com/?logout=true&t=' + Date.now());
         };
 
         const params = new URLSearchParams(window.location.search);
         if (params.get('logout') === 'true') {
-            localStorage.removeItem('sitenexs_uid');
-            localStorage.removeItem('sitenexs_logged_in');
-            sessionStorage.clear();
+            purgeAllAuthStorage();
             signOut(auth).finally(() => {
                 window.location.replace('https://account.sitenexs.com/sign-in/');
             });
