@@ -442,7 +442,6 @@
         const mainSiteOrigin = 'https://sitenexs.com';
         const COOKIE_DOMAIN = '.sitenexs.com';
 
-        // Daftar target yang diizinkan agar sesi bisa berpindah mulus ke semua tujuan
         const ALLOWED_TARGETS = new Set([
             'https://sitenexs.com/',
             'https://sitenexs.com',
@@ -453,6 +452,12 @@
             'https://event.sitenexs.com/',
             'https://event.sitenexs.com'
         ]);
+
+        function expireCookie(name) {
+            const isHttps = window.location.protocol === 'https:';
+            const base = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${COOKIE_DOMAIN}; SameSite=Lax`;
+            document.cookie = isHttps ? `${base}; Secure` : base;
+        }
 
         function setSharedCookie(name, value, maxAgeSeconds) {
             const isHttps = window.location.protocol === 'https:';
@@ -472,17 +477,22 @@
         }
 
         function clearSharedCookies() {
-            const cookieNames = ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_user_email', 'sitenexs_show_welcome'];
-            cookieNames.forEach((name) => setSharedCookie(name, '', 0));
+            const cookieNames = ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_user_email', 'sitenexs_show_welcome', 'sitenexs_session'];
+            cookieNames.forEach(expireCookie);
+            try {
+                ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_show_welcome'].forEach(k => localStorage.removeItem(k));
+                sessionStorage.removeItem('sitenexs_id_token');
+            } catch (_) {}
         }
 
         async function persistCrossSubdomainSession(user, rememberMe = true) {
-            const maxAge = rememberMe ? 60 * 60 * 24 * 30 : undefined; // 30 hari jika diingat, session cookie jika tidak
+            const maxAge = rememberMe ? 60 * 60 * 24 * 30 : undefined;
             let idToken = '';
             try {
                 idToken = await user.getIdToken();
             } catch (_) {}
 
+            expireCookie('sitenexs_logged_out');
             setSharedCookie('sitenexs_logged_in', 'true', maxAge);
             setSharedCookie('sitenexs_uid', user.uid, maxAge);
             if (user.email) {
@@ -553,6 +563,12 @@
             urlObj.searchParams.set('welcome', 'true');
             urlObj.searchParams.set('uid', uid);
             return urlObj.toString();
+        }
+
+        const initialParams = new URLSearchParams(window.location.search);
+        if (initialParams.get('logout') === 'true') {
+            clearSharedCookies();
+            signOut(auth).catch(() => {});
         }
 
         const initialTarget = getTargetRedirectUrl();
