@@ -382,19 +382,23 @@
 
         .otp-row {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.5rem;
             align-items: center;
         }
 
         .otp-input {
-            letter-spacing: 0.25em;
+            flex: 1 1 120px;
+            min-width: 110px;
+            letter-spacing: 0.16em;
             font-weight: 700;
             text-align: center;
-            padding-left: 0.75rem !important;
+            padding-left: 0.65rem !important;
+            padding-right: 0.65rem !important;
         }
 
         .btn-sm {
-            padding: 0.58rem 0.85rem;
+            padding: 0.58rem 0.8rem;
             font-size: 0.8rem;
             width: auto;
             white-space: nowrap;
@@ -553,6 +557,8 @@
             .subtext { font-size: 0.8rem; }
             .account-type-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
             .account-type-card { padding: 0.95rem 0.5rem; }
+            .otp-input { flex: 1 1 100%; }
+            .otp-row .btn-sm { flex: 1; }
         }
     </style>
 </head>
@@ -673,7 +679,7 @@
 
                     <div class="otp-box" id="otpSection">
                         <div class="otp-row">
-                            <input id="otp_code" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="Kode 6 digit">
+                            <input id="otp_code" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="Kode OTP">
                             <button type="button" class="btn btn-outline btn-sm" id="sendOtpBtn">
                                 <i class="fab fa-whatsapp"></i> Kirim OTP
                             </button>
@@ -848,7 +854,7 @@
 
         // Konfigurasi OTP WhatsApp API
         const OTP_SEND_URL = 'https://api.sitenexs.com/otp/send';
-        const OTP_VERIFY_URL = 'https://api.sitenexs.com/otp/verify'; // Sesuaikan jika endpoint verifikasi berbeda
+        const OTP_VERIFY_URL = 'https://api.sitenexs.com/otp/verify';
         const OTP_BEARER_TOKEN = 'eyJhbGciOiJSUzI1NiIsImtpZCI6IjgxODA1ZTc2ZmQ1ZmEyZmQ5MWMyYmIzOWU0YjdlZjA1NDY5YmRkY2UiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoiU2l0ZW5leHMiLCJwaWN0dXJlIjoiaHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSl9SdHplWTdaamdXRnkxSXFvRmlKcno1NUpkNE42N0ZpeHRIVGx4WEktbDdhSUUxUT1zOTYtYyIsImlzcyI6Imh0dHBzOi8vc2VjdXJldG9rZW4uZ29vZ2xlLmNvbS9zaXRlbmV4cy02MjkxOSIsImF1ZCI6InNpdGVuZXhzLTYyOTE5IiwiYXV0aF90aW1lIjoxNzk4Mjc5ODg5LCJ1c2VyX2lkIjoiWXdxREE5czF0Mmd5YU1BbmthSmRkNHI5ZUo4MiIsInN1YiI6Ill3cURBOXMxdDJneWFNQW5rYUpkZDRyOWVKODIiLCJpYXQiOjE3OTgyNzk4ODksImV4cCI6MTc5ODI4MzQ4OSwiZW1haWwiOiJzaXRlbmV4c0BnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJnb29nbGUuY29tIjpbIjEwNDIwNTg2MzAzMDA1ODc5MzA3MiJdLCJlbWFpbCI6WyJzaXRlbmV4c0BnbWFpbC5jb20iXX0sInNpZ25faW5fcHJvdmlkZXIiOiJnb29nbGUuY29tIn19.zUJo3on-6KU7dvmT846Eq9KmaCjGe5VuX__lozYCOWX8ec5h4FroX7Sq5tuq7qytZOnz4Cq18_OSWN7pRMq-EO_udDoObSnefTGh9xE58l51jODmvWI7f_POWC_KSIJTwMFx_4eif0EdaHy6KENTC7auET9GoeoMpc9FEI35qvcvGW9is0EpNP_9kzIbpdRA0jdoyHZqVtIKIGeBBkfumvzf1dBdDapjZcjpuf8xZDUxANKIh_sjUbZDPMQRklOh_ZZOZx2ZDxOhbX3YOObujDMvTdAsqbygGy3-P_7TJSAv8SXYkFCG_y78UOKubdD-nLrPFoH1CbBJLRUu3h6w8A';
         const OTP_LENGTH = 6;
         const OTP_EXPIRY_MINUTES = 5;
@@ -862,9 +868,28 @@
         let currentStepId = 'step-0';
         let isWaVerified = false;
         let verifiedPhoneNumber = '';
+        let generatedOtpCode = '';
+        let generatedOtpPhone = '';
+        let generatedOtpExpiresAt = 0;
         let resendInterval = null;
 
         const formFields = ['nama_depan', 'nama_belakang', 'email', 'no_telepon', 'alamat', 'nama_bisnis', 'bidang_bisnis', 'telp_bisnis', 'email_bisnis', 'password'];
+
+        function generateBrowserOtp(length = OTP_LENGTH) {
+            const max = 10 ** length;
+            let num = 0;
+            if (window.crypto && window.crypto.getRandomValues) {
+                const arr = new Uint32Array(1);
+                const limit = Math.floor(0xFFFFFFFF / max) * max;
+                do {
+                    window.crypto.getRandomValues(arr);
+                } while (arr[0] >= limit);
+                num = arr[0] % max;
+            } else {
+                num = Math.floor(Math.random() * max);
+            }
+            return String(num).padStart(length, '0');
+        }
 
         function formatPhoneDisplay(rawValue) {
             let digits = String(rawValue || '').replace(/\D/g, '');
@@ -903,6 +928,11 @@
             if (isWaVerified && verifiedPhoneNumber && currentNormalized !== verifiedPhoneNumber) {
                 isWaVerified = false;
                 verifiedPhoneNumber = '';
+            }
+            if (generatedOtpPhone && currentNormalized !== generatedOtpPhone) {
+                generatedOtpCode = '';
+                generatedOtpPhone = '';
+                generatedOtpExpiresAt = 0;
             }
 
             const stateText = document.getElementById('otpStateText');
@@ -959,6 +989,9 @@
                 return;
             }
 
+            const otpCode = generateBrowserOtp(OTP_LENGTH);
+            const expiresAt = Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000;
+
             const originalHtml = sendBtn.innerHTML;
             sendBtn.disabled = true;
             sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
@@ -972,22 +1005,28 @@
                     },
                     body: JSON.stringify({
                         phone: phoneDigits,
+                        code: otpCode,
+                        otp: otpCode,
                         length: OTP_LENGTH,
                         expiryMinutes: OTP_EXPIRY_MINUTES
                     })
                 });
 
                 const data = await res.json().catch(() => ({}));
-                if (!res.ok) {
+                if (!res.ok || data.ok === false || data.success === false) {
                     throw new Error(data.message || data.error || `Gagal mengirim OTP (${res.status})`);
                 }
 
+                generatedOtpCode = otpCode;
+                generatedOtpPhone = phoneDigits;
+                generatedOtpExpiresAt = expiresAt;
                 isWaVerified = false;
                 verifiedPhoneNumber = '';
                 updateOtpUiState();
+                saveFormData();
 
                 alertBox.className = 'alert-box success';
-                alertBox.textContent = `Kode OTP ${OTP_LENGTH} digit telah dikirim ke WhatsApp +${phoneDigits}.`;
+                alertBox.textContent = `OTP ${OTP_LENGTH} digit dibuat di browser dan dikirim ke WhatsApp +${phoneDigits}.`;
                 startResendCooldown(60);
                 document.getElementById('otp_code').focus();
             } catch (err) {
@@ -1018,29 +1057,27 @@
                 alertBox.textContent = `Masukkan ${OTP_LENGTH} digit kode OTP.`;
                 return;
             }
+            if (!generatedOtpCode || generatedOtpPhone !== phoneDigits) {
+                alertBox.className = 'alert-box error';
+                alertBox.textContent = 'Kirim OTP terlebih dahulu untuk nomor WhatsApp ini.';
+                return;
+            }
+            if (Date.now() > generatedOtpExpiresAt) {
+                alertBox.className = 'alert-box error';
+                alertBox.textContent = 'Kode OTP sudah kedaluwarsa. Silakan kirim OTP baru.';
+                return;
+            }
+            if (code !== generatedOtpCode) {
+                alertBox.className = 'alert-box error';
+                alertBox.textContent = 'Kode OTP tidak sesuai.';
+                return;
+            }
 
             const originalHtml = verifyBtn.innerHTML;
             verifyBtn.disabled = true;
             verifyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
             try {
-                const res = await fetch(OTP_VERIFY_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${OTP_BEARER_TOKEN}`
-                    },
-                    body: JSON.stringify({
-                        phone: phoneDigits,
-                        code: code
-                    })
-                });
-
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok || data.verified === false || data.success === false) {
-                    throw new Error(data.message || data.error || 'Kode OTP tidak valid atau sudah kedaluwarsa.');
-                }
-
                 isWaVerified = true;
                 verifiedPhoneNumber = phoneDigits;
                 updateOtpUiState();
@@ -1048,12 +1085,6 @@
 
                 alertBox.className = 'alert-box success';
                 alertBox.textContent = 'Nomor WhatsApp berhasil diverifikasi!';
-            } catch (err) {
-                isWaVerified = false;
-                verifiedPhoneNumber = '';
-                updateOtpUiState();
-                alertBox.className = 'alert-box error';
-                alertBox.textContent = err.message || 'Verifikasi OTP gagal.';
             } finally {
                 verifyBtn.innerHTML = originalHtml;
                 updateOtpUiState();
@@ -1072,7 +1103,10 @@
                 accountType: selectedAccountType,
                 currentStep: currentStepId,
                 waVerified: isWaVerified,
-                verifiedPhone: verifiedPhoneNumber
+                verifiedPhone: verifiedPhoneNumber,
+                otpCode: generatedOtpCode,
+                otpPhone: generatedOtpPhone,
+                otpExpiresAt: generatedOtpExpiresAt
             };
             formFields.forEach(id => {
                 const el = document.getElementById(id);
@@ -1103,6 +1137,9 @@
                         }
                     }
                 });
+                generatedOtpCode = data.otpCode || '';
+                generatedOtpPhone = data.otpPhone || '';
+                generatedOtpExpiresAt = Number(data.otpExpiresAt || 0);
                 isWaVerified = Boolean(data.waVerified);
                 verifiedPhoneNumber = data.verifiedPhone || '';
                 updateOtpUiState();
