@@ -852,10 +852,11 @@
         const supabasePublishableKey = 'sb_publishable_XKHXYrEw2EDdfYH17Uyx6w_k_BtGLQa';
         const logoBucket = 'profile-photos';
 
-        // Konfigurasi OTP WhatsApp Gateway publik (index.js)
+        // Konfigurasi OTP WhatsApp Gateway publik per domain (index.js)
         const WA_GATEWAY_URL = 'https://api.sitenexs.com';
         const OTP_SEND_URL = `${WA_GATEWAY_URL}/public/otp/send`;
         const OTP_VERIFY_URL = `${WA_GATEWAY_URL}/public/otp/verify`;
+        const OTP_DOMAIN = window.location.hostname || 'account.sitenexs.com';
         const OTP_LENGTH = 6;
         const OTP_EXPIRY_MINUTES = 5;
 
@@ -983,6 +984,7 @@
                     headers: getGatewayHeaders(),
                     body: JSON.stringify({
                         phone: phoneDigits,
+                        domain: OTP_DOMAIN,
                         length: OTP_LENGTH,
                         expiryMinutes: OTP_EXPIRY_MINUTES
                     })
@@ -1042,6 +1044,7 @@
                     headers: getGatewayHeaders(),
                     body: JSON.stringify({
                         phone: phoneDigits,
+                        domain: OTP_DOMAIN,
                         otp: code,
                         code
                     })
