@@ -2,31 +2,35 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Daftar - Sitenexs</title>
     <meta name="description" content="Halaman pendaftaran akun Sitenexs." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary: #2563eb;
             --primary-dark: #1d4ed8;
             --primary-light: #eff6ff;
-            --accent: #3b82f6;
-            --bg-body: #f8fafc;
+            --accent: #0ea5e9;
+            --bg-body: #eef2f6;
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --border-light: #e2e8f0;
+            --border-light: #cbd5e1;
+            --border-soft: #e2e8f0;
             --border-focus: #bfdbfe;
 
-            --shadow-card: 0 24px 48px -14px rgba(37, 99, 235, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.04);
-            --shadow-subtle: 0 4px 12px rgba(37, 99, 235, 0.08);
+            --shadow-card:
+                0 22px 44px -16px rgba(15, 23, 42, 0.14),
+                0 6px 16px -8px rgba(37, 99, 235, 0.08);
+            --shadow-subtle: 0 3px 10px rgba(37, 99, 235, 0.12);
 
             --radius-sm: 10px;
             --radius-md: 18px;
             --radius-btn: 10px;
+            --header-h: 58px;
         }
 
         * {
@@ -37,42 +41,49 @@
             text-size-adjust: 100%;
         }
 
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            max-height: 100dvh;
+            overflow: hidden;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-body);
             background-image:
-                radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 88% 86%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
-            background-attachment: fixed;
+                radial-gradient(circle at 15% 12%, rgba(37, 99, 235, 0.10) 0%, transparent 45%),
+                radial-gradient(circle at 85% 88%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+                radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 20px 20px;
             color: var(--text-main);
-            min-height: 100vh;
             display: flex;
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
         }
 
         a { text-decoration: none; color: inherit; transition: 0.2s ease; }
-        button, input, select, textarea { font: inherit; outline: none; border: none; }
+        button, input, select, textarea { font: inherit; outline: none; border: none; min-width: 0; }
 
         .header-wrapper {
             width: 100%;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-light);
-            position: sticky;
-            top: 0;
+            height: var(--header-h);
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-soft);
             z-index: 10;
         }
 
         .topbar {
             width: 100%;
-            max-width: 1200px;
+            max-width: 1160px;
+            height: 100%;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 62px;
             padding: 0 1.25rem;
         }
 
@@ -80,20 +91,20 @@
             display: inline-flex;
             align-items: center;
             gap: 0.55rem;
-            font-weight: 700;
-            font-size: 1.12rem;
+            font-weight: 800;
+            font-size: 1.1rem;
         }
 
         .brand-mark {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             object-fit: cover;
             box-shadow: var(--shadow-subtle);
         }
 
         .brand-text {
-            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 65%, #0ea5e9 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -102,177 +113,219 @@
 
         .back-link {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             background: #f1f5f9;
-            transition: all 0.2s ease;
+            border: 1px solid var(--border-soft);
         }
-        .back-link:hover { color: var(--primary); background: var(--primary-light); }
+        .back-link:hover { color: var(--primary); background: var(--primary-light); border-color: #bfdbfe; }
 
         .auth-wrap {
             flex: 1;
+            min-height: 0;
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            padding: 0.65rem 1rem;
+            overflow: hidden;
+        }
+
+        #register-form {
             width: 100%;
-            padding: 1.5rem 1rem;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
         }
 
         .card {
             width: 100%;
-            max-width: 450px;
             background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.95);
+            border: 1px solid rgba(203, 213, 225, 0.85);
             box-shadow: var(--shadow-card);
             border-radius: var(--radius-md);
-            padding: 2rem 2rem 1.75rem 2rem;
-            margin: 0 auto;
+            padding: clamp(0.95rem, 2vh, 1.5rem) clamp(1rem, 3vw, 1.75rem) clamp(0.8rem, 1.6vh, 1.25rem);
             position: relative;
-            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            overflow: hidden;
+            animation: fadeIn 0.25s ease forwards;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2563eb, #0ea5e9);
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .progress-container {
             width: 100%;
-            height: 6px;
-            background: #f1f5f9;
+            height: 5px;
+            background: #e2e8f0;
             border-radius: 999px;
-            margin-bottom: 1.25rem;
+            margin-bottom: clamp(0.55rem, 1.2vh, 0.9rem);
             overflow: hidden;
         }
 
         .progress-bar {
             height: 100%;
-            background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+            background: linear-gradient(90deg, #2563eb, #0ea5e9);
             border-radius: 999px;
             width: 25%;
-            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: width 0.35s ease;
         }
 
-        .header-text { text-align: center; margin-bottom: 1.25rem; }
+        .header-text {
+            text-align: center;
+            margin-bottom: clamp(0.6rem, 1.3vh, 1rem);
+        }
+
+        .step-badge-icon {
+            width: clamp(34px, 4.2vh, 42px);
+            height: clamp(34px, 4.2vh, 42px);
+            margin: 0 auto 0.3rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: clamp(0.92rem, 1.8vh, 1.05rem);
+            border: 1px solid #dbeafe;
+        }
 
         h1 {
-            font-size: 1.38rem;
+            font-size: clamp(1.18rem, 2.3vh, 1.4rem);
             font-weight: 800;
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.14rem;
             color: var(--text-main);
             letter-spacing: -0.02em;
+            line-height: 1.2;
         }
 
         .subtext {
             color: var(--text-muted);
-            font-size: 0.84rem;
-            line-height: 1.45;
+            font-size: clamp(0.78rem, 1.45vh, 0.86rem);
+            line-height: 1.3;
         }
 
         .step-indicator {
-            font-size: 0.7rem;
+            font-size: 0.66rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--primary);
             background: var(--primary-light);
-            padding: 0.25rem 0.8rem;
+            padding: 0.16rem 0.65rem;
             border-radius: 999px;
             display: inline-block;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
         }
 
         .account-type-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-            margin-bottom: 1.15rem;
+            gap: 0.7rem;
+            margin-bottom: 0.75rem;
         }
 
         .account-type-card {
-            border: 1px solid var(--border-light);
+            border: 1px solid var(--border-soft);
             border-radius: var(--radius-sm);
-            padding: 1.1rem 0.85rem;
+            padding: clamp(0.8rem, 1.8vh, 1.05rem) 0.65rem;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s ease;
-            background: #ffffff;
-            position: relative;
+            transition: all 0.18s ease;
+            background: #f8fafc;
         }
 
         .account-type-card .icon-box {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: #f8fafc;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid var(--border-soft);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 0.55rem auto;
+            margin: 0 auto 0.4rem;
             color: var(--text-muted);
-            font-size: 1rem;
-            transition: all 0.2s ease;
+            font-size: 0.95rem;
         }
 
         .account-type-card h3 {
             font-size: 0.92rem;
             font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 0.15rem;
+            margin-bottom: 0.1rem;
         }
 
         .account-type-card p {
             font-size: 0.74rem;
             color: var(--text-muted);
-            line-height: 1.35;
+            line-height: 1.25;
         }
 
         .account-type-card:hover {
-            border-color: #cbd5e1;
-            background: #f8fafc;
+            border-color: #93c5fd;
+            background: #ffffff;
         }
 
         .account-type-card.selected {
             border: 2px solid var(--primary);
-            background: #f8fbff;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
+            background: #ffffff;
+            box-shadow: 0 5px 14px rgba(37, 99, 235, 0.11);
         }
 
         .account-type-card.selected .icon-box {
             background: var(--primary-light);
             color: var(--primary);
+            border-color: #bfdbfe;
         }
 
-        .form-group { margin-bottom: 0.95rem; text-align: left; }
+        .form-group {
+            margin-bottom: clamp(0.45rem, 1vh, 0.72rem);
+            text-align: left;
+        }
 
         label {
             display: block;
-            margin-bottom: 0.35rem;
-            font-size: 0.82rem;
+            margin-bottom: clamp(0.18rem, 0.35vh, 0.25rem);
+            font-size: clamp(0.76rem, 1.4vh, 0.82rem);
             font-weight: 600;
             color: #334155;
+            line-height: 1.2;
         }
 
         .input-wrap { position: relative; width: 100%; }
 
         .input-wrap i.icon-left {
             position: absolute;
-            left: 0.9rem;
+            left: 0.8rem;
             top: 50%;
             transform: translateY(-50%);
             color: #94a3b8;
-            font-size: 0.88rem;
-            transition: color 0.2s ease;
+            font-size: 0.84rem;
             z-index: 2;
         }
         .input-wrap.textarea-wrap i.icon-left {
-            top: 0.9rem;
+            top: 0.6rem;
             transform: none;
         }
 
@@ -281,24 +334,35 @@
             background: #f8fafc;
             border: 1px solid var(--border-light);
             border-radius: var(--radius-sm);
-            padding: 0.64rem 0.9rem 0.64rem 2.6rem;
-            font-size: 0.88rem;
+            padding: clamp(0.46rem, 0.95vh, 0.6rem) 0.8rem clamp(0.46rem, 0.95vh, 0.6rem) 2.3rem;
+            font-size: clamp(0.84rem, 1.5vh, 0.9rem);
             color: var(--text-main);
-            transition: all 0.2s ease;
+            line-height: 1.25;
         }
 
-        textarea { resize: vertical; min-height: 70px; padding-top: 0.64rem; }
-        input[type="file"] { padding: 0.48rem 0.9rem 0.48rem 2.6rem; background: #f8fafc; cursor: pointer; font-size: 0.82rem; }
+        textarea {
+            resize: none;
+            height: clamp(44px, 5.6vh, 58px);
+            min-height: 42px;
+            padding-top: 0.44rem;
+        }
+
+        input[type="file"] {
+            padding: 0.38rem 0.75rem 0.38rem 2.3rem;
+            background: #f8fafc;
+            cursor: pointer;
+            font-size: 0.78rem;
+        }
 
         input[type="file"]::file-selector-button {
             border: none;
             background: #e2e8f0;
-            padding: 0.3rem 0.6rem;
+            padding: 0.24rem 0.55rem;
             border-radius: 6px;
-            margin-right: 0.6rem;
+            margin-right: 0.5rem;
             font-weight: 600;
             color: #475569;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             cursor: pointer;
         }
 
@@ -306,14 +370,7 @@
         input:focus, select:focus, textarea:focus {
             background: #ffffff;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--border-focus);
-        }
-
-        input:focus + i.icon-left,
-        select:focus + i.icon-left,
-        textarea:focus + i.icon-left,
-        .input-wrap:focus-within i.icon-left {
-            color: var(--primary);
+            box-shadow: 0 0 0 2px var(--border-focus);
         }
 
         .phone-input-wrap {
@@ -322,7 +379,6 @@
             background: #f8fafc;
             border: 1px solid var(--border-light);
             border-radius: var(--radius-sm);
-            transition: all 0.2s ease;
             position: relative;
             width: 100%;
         }
@@ -330,125 +386,154 @@
         .phone-input-wrap:focus-within {
             background: #ffffff;
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--border-focus);
+            box-shadow: 0 0 0 2px var(--border-focus);
         }
 
         .phone-input-wrap i.icon-left {
             position: absolute;
-            left: 0.9rem;
+            left: 0.8rem;
             top: 50%;
             transform: translateY(-50%);
             color: #94a3b8;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             z-index: 2;
-            transition: color 0.2s ease;
-        }
-
-        .phone-input-wrap:focus-within i.icon-left {
-            color: var(--primary);
         }
 
         .phone-prefix {
-            padding: 0.64rem 0.6rem 0.64rem 2.6rem;
-            font-size: 0.88rem;
-            font-weight: 600;
+            padding: clamp(0.46rem, 0.95vh, 0.6rem) 0.55rem clamp(0.46rem, 0.95vh, 0.6rem) 2.3rem;
+            font-size: clamp(0.84rem, 1.5vh, 0.9rem);
+            font-weight: 700;
             color: var(--text-main);
-            background: transparent;
-            border-right: 1px solid var(--border-light);
+            border-right: 1px solid var(--border-soft);
             white-space: nowrap;
             user-select: none;
+            line-height: 1.25;
+            flex-shrink: 0;
         }
 
         .phone-input-wrap input {
             background: transparent;
             border: none;
             box-shadow: none !important;
-            padding: 0.64rem 0.9rem;
+            padding: clamp(0.46rem, 0.95vh, 0.6rem) 0.8rem;
             flex: 1;
         }
 
-        .phone-input-wrap input:focus {
-            background: transparent;
-            box-shadow: none !important;
-        }
-
+        /* OTP: 1 baris (6 slot garis _ _ _ _ _ _ + tombol Kirim OTP) */
         .otp-box {
-            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
             border-radius: var(--radius-sm);
-            padding: 0.9rem;
-            margin-top: 0.65rem;
+            padding: clamp(0.5rem, 1vh, 0.7rem) 0.65rem;
+            margin-top: clamp(0.35rem, 0.7vh, 0.5rem);
         }
 
-        .otp-row {
+        .otp-line-wrap {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
             align-items: center;
+            gap: 0.5rem;
+            width: 100%;
         }
 
-        .otp-input {
-            flex: 1 1 130px;
-            min-width: 120px;
-            letter-spacing: 0.22em;
+        .otp-slots-container {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            height: clamp(34px, 4.4vh, 42px);
+            display: flex;
+            align-items: center;
+            cursor: text;
+        }
+
+        .otp-lines-visual {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: clamp(0.28rem, 0.8vw, 0.5rem);
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .otp-line-slot {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid #94a3b8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: clamp(0.95rem, 1.9vh, 1.15rem);
             font-weight: 800;
-            font-size: 0.95rem;
-            text-align: center;
-            background: #ffffff;
-            padding-left: 0.65rem !important;
-            padding-right: 0.65rem !important;
+            color: var(--text-main);
+            transition: border-color 0.15s ease;
         }
 
-        .btn-sm {
-            padding: 0.6rem 0.85rem;
-            font-size: 0.8rem;
-            width: auto;
-            white-space: nowrap;
+        .otp-line-slot.filled {
+            border-bottom-color: var(--primary);
+            color: var(--primary-dark);
+        }
+
+        .otp-line-slot.active {
+            border-bottom-color: var(--primary);
+            border-bottom-width: 2.5px;
+        }
+
+        .otp-hidden-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            background: transparent;
+            border: none;
+            padding: 0 !important;
+            letter-spacing: normal;
+            cursor: text;
+            z-index: 2;
+        }
+
+        .btn-send-otp {
+            flex-shrink: 0;
+            width: auto !important;
+            padding: clamp(0.42rem, 0.85vh, 0.54rem) 0.75rem !important;
+            font-size: clamp(0.74rem, 1.35vh, 0.8rem) !important;
+            border-radius: 8px;
         }
 
         .otp-status {
-            margin-top: 0.55rem;
-            font-size: 0.75rem;
+            margin-top: clamp(0.28rem, 0.55vh, 0.4rem);
+            font-size: clamp(0.68rem, 1.25vh, 0.73rem);
             color: var(--text-muted);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        .otp-auto-hint {
-            margin-top: 0.45rem;
-            font-size: 0.73rem;
-            color: #475569;
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
+            gap: 0.4rem;
+            line-height: 1.2;
         }
 
         .otp-verified-badge {
             color: #047857;
             background: #ecfdf5;
             border: 1px solid #a7f3d0;
-            padding: 0.3rem 0.6rem;
-            border-radius: 7px;
-            font-size: 0.75rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
-            margin-top: 0.55rem;
+            gap: 0.3rem;
+            margin-top: 0.32rem;
         }
 
         .toggle-password {
             position: absolute;
-            right: 0.9rem;
+            right: 0.8rem;
             top: 50%;
             transform: translateY(-50%);
             background: none;
             color: #94a3b8;
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             padding: 0.2rem;
         }
         .toggle-password:hover { color: var(--text-main); }
@@ -456,68 +541,69 @@
         .terms-wrap {
             display: flex;
             align-items: flex-start;
-            gap: 0.65rem;
-            margin-bottom: 1.15rem;
-            font-size: 0.82rem;
+            gap: 0.55rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
-            line-height: 1.4;
+            line-height: 1.35;
             text-align: left;
         }
         .terms-wrap input[type="checkbox"] {
-            width: 1rem;
-            height: 1rem;
+            width: 0.95rem;
+            height: 0.95rem;
             margin-top: 0.1rem;
             accent-color: var(--primary);
             cursor: pointer;
+            flex-shrink: 0;
         }
         .terms-wrap a { color: var(--primary); font-weight: 600; }
 
         .btn-group {
             display: flex;
-            gap: 0.75rem;
-            margin-top: 1.15rem;
+            gap: 0.65rem;
+            margin-top: clamp(0.5rem, 1vh, 0.8rem);
         }
 
         .btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.45rem;
+            gap: 0.4rem;
             width: 100%;
-            padding: 0.72rem 1.1rem;
+            padding: clamp(0.52rem, 1.05vh, 0.68rem) 0.95rem;
             border-radius: var(--radius-btn);
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: clamp(0.82rem, 1.5vh, 0.9rem);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.18s ease;
+            line-height: 1.2;
         }
 
         .btn-primary {
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
             color: #fff;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+            box-shadow: 0 5px 14px rgba(37, 99, 235, 0.24);
         }
         .btn-primary:hover:not(:disabled) {
             background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-            transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
         }
         .btn-outline {
             background: #ffffff;
             border: 1px solid var(--border-light);
             color: var(--text-main);
         }
-        .btn-outline:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
-        .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+        .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
         .alert-box {
-            margin-top: 0.85rem;
-            padding: 0.65rem 0.75rem;
-            border-radius: var(--radius-sm);
-            font-size: 0.8rem;
+            margin-top: 0.4rem;
+            padding: 0.38rem 0.6rem;
+            border-radius: 8px;
+            font-size: 0.72rem;
             display: none;
             text-align: center;
             font-weight: 500;
+            line-height: 1.25;
         }
         .alert-box.error {
             display: block;
@@ -533,44 +619,68 @@
         }
 
         .alt-in-card {
-            margin-top: 1.25rem;
+            margin-top: clamp(0.5rem, 1vh, 0.8rem);
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.82rem;
-            border-top: 1px solid var(--border-light);
-            padding-top: 1rem;
+            font-size: clamp(0.72rem, 1.35vh, 0.78rem);
+            border-top: 1px solid var(--border-soft);
+            padding-top: clamp(0.45rem, 0.9vh, 0.7rem);
+            line-height: 1.25;
         }
         .alt-in-card a { color: var(--primary); font-weight: 700; }
-        .alt-in-card a:hover { text-decoration: underline; color: var(--primary-dark); }
 
-        .row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; text-align: left; }
+        .card-footnote {
+            margin-top: clamp(0.35rem, 0.7vh, 0.55rem);
+            text-align: center;
+            font-size: clamp(0.66rem, 1.2vh, 0.72rem);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            line-height: 1.2;
+        }
+        .card-footnote i { color: var(--primary); }
+
+        .row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; text-align: left; }
 
         .logo-preview-box {
             display: none;
-            margin-top: 0.6rem;
+            margin-top: 0.3rem;
             text-align: center;
-            padding: 0.5rem;
+            padding: 0.25rem;
             background: var(--bg-body);
-            border-radius: var(--radius-sm);
+            border-radius: 7px;
             border: 1px dashed #cbd5e1;
         }
         .logo-preview-box img {
-            max-width: 48px;
-            max-height: 48px;
-            border-radius: 6px;
+            max-width: 34px;
+            max-height: 34px;
+            border-radius: 5px;
             object-fit: cover;
         }
 
-        @media (max-width: 640px) {
-            .topbar { padding: 0 1rem; height: 56px; }
-            .card { padding: 1.5rem 1.15rem; max-width: 100%; }
-            .row-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-            h1 { font-size: 1.22rem; }
-            .subtext { font-size: 0.8rem; }
-            .account-type-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
-            .account-type-card { padding: 0.95rem 0.5rem; }
-            .otp-input { flex: 1 1 100%; }
-            .otp-row .btn-sm { flex: 1; }
+        @media (min-width: 768px) {
+            #register-form {
+                max-width: 560px;
+            }
+            .card {
+                padding: 1.45rem 2.1rem 1.25rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .otp-lines-visual {
+                gap: 0.22rem;
+            }
+            .btn-send-otp {
+                padding: 0.4rem 0.55rem !important;
+                font-size: 0.7rem !important;
+            }
+        }
+
+        @media (max-height: 670px) {
+            .step-badge-icon { display: none; }
         }
     </style>
 </head>
@@ -588,7 +698,7 @@
     </header>
 
     <main class="auth-wrap">
-        <form id="register-form" style="width: 100%; max-width: 450px;" novalidate>
+        <form id="register-form" novalidate>
 
             <!-- STEP 0: Pilih Jenis Akun -->
             <section class="card form-step" id="step-0">
@@ -596,6 +706,7 @@
                     <div class="progress-bar" style="width: 25%;"></div>
                 </div>
                 <div class="header-text">
+                    <div class="step-badge-icon"><i class="fas fa-layer-group"></i></div>
                     <div class="step-indicator">Pilih Kategori</div>
                     <h1>Jenis Akun</h1>
                     <p class="subtext">Bagaimana Anda akan menggunakan Sitenexs?</p>
@@ -633,6 +744,7 @@
                     <div class="progress-bar" style="width: 50%;"></div>
                 </div>
                 <div class="header-text">
+                    <div class="step-badge-icon"><i class="fas fa-id-card"></i></div>
                     <div class="step-indicator" id="stepIndicator1">Langkah 1 dari 3</div>
                     <h1>Buat Akun Baru</h1>
                     <p class="subtext">Masukkan informasi identitas pribadi Anda.</p>
@@ -669,6 +781,7 @@
                     <div class="progress-bar" style="width: 75%;"></div>
                 </div>
                 <div class="header-text">
+                    <div class="step-badge-icon"><i class="fab fa-whatsapp"></i></div>
                     <div class="step-indicator" id="stepIndicator2">Langkah 2 dari 3</div>
                     <h1>Data Kontak &amp; OTP</h1>
                     <p class="subtext">Verifikasi nomor WhatsApp dan lengkapi alamat Anda.</p>
@@ -690,18 +803,21 @@
                     </div>
 
                     <div class="otp-box" id="otpSection">
-                        <div class="otp-row">
-                            <input id="otp_code" class="otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
-                            <button type="button" class="btn btn-outline btn-sm" id="sendOtpBtn">
+                        <div class="otp-line-wrap">
+                            <div class="otp-slots-container" id="otpSlotsContainer">
+                                <div class="otp-lines-visual" id="otpLinesVisual" aria-hidden="true">
+                                    <span class="otp-line-slot"></span>
+                                    <span class="otp-line-slot"></span>
+                                    <span class="otp-line-slot"></span>
+                                    <span class="otp-line-slot"></span>
+                                    <span class="otp-line-slot"></span>
+                                    <span class="otp-line-slot"></span>
+                                </div>
+                                <input id="otp_code" class="otp-hidden-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="Kode OTP 6 digit">
+                            </div>
+                            <button type="button" class="btn btn-outline btn-send-otp" id="sendOtpBtn">
                                 <i class="fab fa-whatsapp"></i> Kirim OTP
                             </button>
-                            <button type="button" class="btn btn-primary btn-sm" id="verifyOtpBtn" disabled>
-                                Verifikasi
-                            </button>
-                        </div>
-                        <div class="otp-auto-hint" id="otpAutoHint">
-                            <i class="fas fa-wand-magic-sparkles"></i>
-                            <span>OTP otomatis terisi &amp; terverifikasi saat 6 digit lengkap.</span>
                         </div>
                         <div class="otp-status">
                             <span id="otpTimerText">Kode berlaku 5 menit.</span>
@@ -736,6 +852,7 @@
                     <div class="progress-bar" style="width: 75%;"></div>
                 </div>
                 <div class="header-text">
+                    <div class="step-badge-icon"><i class="fas fa-store"></i></div>
                     <div class="step-indicator">Langkah Khusus Bisnis</div>
                     <h1>Profil Bisnis</h1>
                     <p class="subtext">Lengkapi informasi badan usaha atau toko Anda.</p>
@@ -809,6 +926,7 @@
                     <div class="progress-bar" style="width: 100%;"></div>
                 </div>
                 <div class="header-text">
+                    <div class="step-badge-icon"><i class="fas fa-shield-halved"></i></div>
                     <div class="step-indicator" id="stepIndicatorFinal">Langkah Terakhir</div>
                     <h1>Keamanan Akun</h1>
                     <p class="subtext">Amankan akun Anda dengan membuat kata sandi.</p>
@@ -845,6 +963,11 @@
                     Sudah punya akun? <a href="https://account.sitenexs.com/sign-in/">Masuk di sini</a>
                 </div>
             </section>
+
+            <div class="card-footnote">
+                <i class="fas fa-lock"></i>
+                <span>Draf tersimpan otomatis &middot; Terenkripsi aman</span>
+            </div>
 
         </form>
     </main>
@@ -942,6 +1065,19 @@
             }
         }
 
+        function renderOtpLines(code, isFocused) {
+            const slots = document.querySelectorAll('#otpLinesVisual .otp-line-slot');
+            const digits = String(code || '').replace(/\D/g, '').slice(0, OTP_LENGTH);
+            const activeIndex = digits.length < OTP_LENGTH ? digits.length : OTP_LENGTH - 1;
+
+            slots.forEach((slot, idx) => {
+                const char = digits[idx] || '';
+                slot.textContent = char;
+                slot.classList.toggle('filled', Boolean(char));
+                slot.classList.toggle('active', Boolean(isFocused && idx === activeIndex));
+            });
+        }
+
         function updateOtpUiState() {
             const currentNormalized = normalizeIndoPhone(document.getElementById('no_telepon').value);
             if (isWaVerified && verifiedPhoneNumber && currentNormalized !== verifiedPhoneNumber) {
@@ -955,21 +1091,20 @@
 
             const stateText = document.getElementById('otpStateText');
             const badge = document.getElementById('otpVerifiedBadge');
-            const verifyBtn = document.getElementById('verifyOtpBtn');
             const otpInput = document.getElementById('otp_code');
             const cleanCode = otpInput.value.replace(/\D/g, '');
+
+            renderOtpLines(cleanCode, document.activeElement === otpInput);
 
             if (isWaVerified) {
                 stateText.textContent = 'Terverifikasi';
                 stateText.style.color = '#047857';
                 badge.style.display = 'inline-flex';
             } else {
-                stateText.textContent = isVerifyingOtp ? 'Memverifikasi...' : 'Belum terverifikasi';
+                stateText.textContent = isVerifyingOtp ? 'Memverifikasi otomatis...' : 'Belum terverifikasi';
                 stateText.style.color = isVerifyingOtp ? '#1d4ed8' : '#b91c1c';
                 badge.style.display = 'none';
             }
-
-            verifyBtn.disabled = isVerifyingOtp || cleanCode.length < OTP_LENGTH;
         }
 
         function startResendCooldown(seconds = 60) {
@@ -1005,7 +1140,7 @@
             saveFormData();
 
             alertBox.className = 'alert-box success';
-            alertBox.textContent = `Kode OTP (${code}) terdeteksi otomatis dari ${sourceLabel}. Memverifikasi...`;
+            alertBox.textContent = `OTP (${code}) otomatis terisi dari ${sourceLabel}. Memverifikasi...`;
 
             if (!isWaVerified && !isVerifyingOtp && lastAutoVerifiedCode !== code) {
                 verifyWhatsAppOtp(true);
@@ -1014,12 +1149,7 @@
 
         function startOtpAutoCapture(phoneDigits) {
             stopOtpPolling();
-            const hintEl = document.getElementById('otpAutoHint');
-            if (hintEl) {
-                hintEl.innerHTML = '<i class="fas fa-satellite-dish fa-beat-fade"></i> <span>Menunggu OTP otomatis dari pesan masuk / browser...</span>';
-            }
 
-            // 1. WebOTP API (jika didukung browser/perangkat)
             if ('OTPCredential' in window && navigator.credentials) {
                 navigator.credentials.get({
                     otp: { transport: ['sms'] }
@@ -1030,15 +1160,11 @@
                 }).catch(() => {});
             }
 
-            // 2. Polling status OTP dari gateway (mendukung jika gateway mengekspos status/kode masuk)
             let attempts = 0;
             otpPollInterval = setInterval(async () => {
                 attempts += 1;
                 if (isWaVerified || attempts > 45) {
                     stopOtpPolling();
-                    if (hintEl && !isWaVerified) {
-                        hintEl.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> <span>Tempel (Ctrl+V) atau ketik 6 digit OTP untuk verifikasi otomatis.</span>';
-                    }
                     return;
                 }
 
@@ -1065,9 +1191,7 @@
                         stopOtpPolling();
                         applyCapturedOtp(detected, 'WhatsApp');
                     }
-                } catch (_) {
-                    // Abaikan jika endpoint polling belum tersedia di server
-                }
+                } catch (_) {}
             }, 3000);
         }
 
@@ -1088,7 +1212,7 @@
 
             const originalHtml = sendBtn.innerHTML;
             sendBtn.disabled = true;
-            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+            sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Kirim...';
 
             try {
                 const res = await fetch(OTP_SEND_URL, {
@@ -1115,7 +1239,7 @@
                 saveFormData();
 
                 alertBox.className = 'alert-box success';
-                alertBox.textContent = `Kode OTP dikirim ke WhatsApp +${phoneDigits}. Berlaku ${OTP_EXPIRY_MINUTES} menit.`;
+                alertBox.textContent = `OTP dikirim ke WhatsApp +${phoneDigits} (berlaku ${OTP_EXPIRY_MINUTES} mnt).`;
                 startResendCooldown(60);
                 startOtpAutoCapture(phoneDigits);
                 document.getElementById('otp_code').focus();
@@ -1132,7 +1256,6 @@
             if (isVerifyingOtp) return;
 
             const alertBox = document.getElementById('msg-step-2');
-            const verifyBtn = document.getElementById('verifyOtpBtn');
             const phoneDigits = normalizeIndoPhone(document.getElementById('no_telepon').value);
             const code = document.getElementById('otp_code').value.replace(/\D/g, '').trim();
 
@@ -1147,20 +1270,12 @@
                 return;
             }
             if (code.length < OTP_LENGTH) {
-                if (!isAuto) {
-                    alertBox.className = 'alert-box error';
-                    alertBox.textContent = `Masukkan ${OTP_LENGTH} digit kode OTP yang dikirim ke WhatsApp.`;
-                }
                 return;
             }
 
             isVerifyingOtp = true;
             lastAutoVerifiedCode = code;
             updateOtpUiState();
-
-            const originalHtml = verifyBtn.innerHTML;
-            verifyBtn.disabled = true;
-            verifyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
 
             try {
                 const res = await fetch(OTP_VERIFY_URL, {
@@ -1195,21 +1310,29 @@
                 alertBox.textContent = err.message || 'Gagal memverifikasi kode OTP.';
             } finally {
                 isVerifyingOtp = false;
-                verifyBtn.innerHTML = originalHtml;
                 updateOtpUiState();
             }
         }
 
         const otpCodeInput = document.getElementById('otp_code');
+        const otpSlotsContainer = document.getElementById('otpSlotsContainer');
+
+        otpSlotsContainer.addEventListener('click', () => otpCodeInput.focus());
+        otpCodeInput.addEventListener('focus', updateOtpUiState);
+        otpCodeInput.addEventListener('blur', updateOtpUiState);
         document.getElementById('sendOtpBtn').addEventListener('click', sendWhatsAppOtp);
-        document.getElementById('verifyOtpBtn').addEventListener('click', () => verifyWhatsAppOtp(false));
 
         otpCodeInput.addEventListener('paste', (e) => {
             const pasted = (e.clipboardData || window.clipboardData)?.getData('text') || '';
             const extracted = extractOtpFromText(pasted) || pasted.replace(/\D/g, '').slice(0, OTP_LENGTH);
-            if (extracted.length === OTP_LENGTH) {
+            if (extracted.length > 0) {
                 e.preventDefault();
-                applyCapturedOtp(extracted, 'tempelan');
+                otpCodeInput.value = extracted;
+                updateOtpUiState();
+                saveFormData();
+                if (extracted.length === OTP_LENGTH) {
+                    applyCapturedOtp(extracted, 'tempelan');
+                }
             }
         });
 
@@ -1388,7 +1511,6 @@
             const target = document.getElementById(stepId);
             if (target) {
                 target.style.display = 'block';
-                target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
 
@@ -1438,6 +1560,7 @@
             const emailParam = urlParams.get('email');
 
             restoreFormData();
+            updateOtpUiState();
 
             if (emailParam && !document.getElementById('email').value) {
                 const emailInput = document.getElementById('email');
