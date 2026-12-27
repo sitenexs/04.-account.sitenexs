@@ -27,9 +27,9 @@
                 0 6px 16px -8px rgba(37, 99, 235, 0.08);
             --shadow-subtle: 0 3px 10px rgba(37, 99, 235, 0.12);
 
-            --radius-sm: 12px;
-            --radius-md: 20px;
-            --radius-btn: 11px;
+            --radius-sm: 10px;
+            --radius-md: 18px;
+            --radius-btn: 10px;
             --header-h: 58px;
         }
 
@@ -200,7 +200,7 @@
             width: clamp(34px, 4.2vh, 42px);
             height: clamp(34px, 4.2vh, 42px);
             margin: 0 auto 0.35rem;
-            border-radius: 12px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -258,7 +258,7 @@
         .account-type-card .icon-box {
             width: 38px;
             height: 38px;
-            border-radius: 11px;
+            border-radius: 10px;
             background: #ffffff;
             border: 1px solid var(--border-soft);
             display: flex;
@@ -300,13 +300,13 @@
         }
 
         .form-group {
-            margin-bottom: clamp(0.65rem, 1.4vh, 0.95rem);
+            margin-bottom: clamp(0.7rem, 1.5vh, 1rem);
             text-align: left;
         }
 
         label {
             display: block;
-            margin-bottom: clamp(0.24rem, 0.5vh, 0.34rem);
+            margin-bottom: clamp(0.28rem, 0.55vh, 0.38rem);
             font-size: clamp(0.76rem, 1.4vh, 0.82rem);
             font-weight: 600;
             color: #334155;
@@ -342,7 +342,7 @@
 
         textarea {
             resize: none;
-            height: clamp(46px, 5.8vh, 60px);
+            height: clamp(48px, 6vh, 62px);
             min-height: 44px;
             padding-top: 0.48rem;
         }
@@ -358,7 +358,7 @@
             border: none;
             background: #e2e8f0;
             padding: 0.24rem 0.55rem;
-            border-radius: 7px;
+            border-radius: 6px;
             margin-right: 0.5rem;
             font-weight: 600;
             color: #475569;
@@ -373,7 +373,7 @@
             box-shadow: 0 0 0 2px var(--border-focus);
         }
 
-        /* Input Telepon + WhatsApp dengan tombol Kirim OTP di dalamnya */
+        /* Input Telepon + WhatsApp persegi sudut tegas dengan tombol Kirim OTP di dalam */
         .phone-input-wrap {
             display: flex;
             align-items: center;
@@ -417,6 +417,7 @@
         .phone-input-wrap input {
             background: transparent;
             border: none;
+            border-radius: 0;
             box-shadow: none !important;
             padding: clamp(0.5rem, 1vh, 0.64rem) 0.45rem;
             flex: 1;
@@ -428,7 +429,7 @@
             width: auto !important;
             padding: clamp(0.36rem, 0.75vh, 0.46rem) 0.65rem !important;
             font-size: clamp(0.72rem, 1.3vh, 0.78rem) !important;
-            border-radius: 8px !important;
+            border-radius: 7px !important;
             background: var(--primary-light);
             color: var(--primary-dark);
             border: 1px solid #bfdbfe;
@@ -446,7 +447,7 @@
             border: 1px solid #cbd5e1;
             border-radius: var(--radius-sm);
             padding: clamp(0.55rem, 1.1vh, 0.75rem) 0.75rem;
-            margin-top: clamp(0.45rem, 0.9vh, 0.6rem);
+            margin-top: clamp(0.5rem, 1vh, 0.65rem);
             animation: fadeIn 0.2s ease forwards;
         }
         .otp-box.visible {
@@ -525,7 +526,7 @@
             background: #ecfdf5;
             border: 1px solid #a7f3d0;
             padding: 0.22rem 0.55rem;
-            border-radius: 7px;
+            border-radius: 6px;
             font-size: 0.7rem;
             font-weight: 700;
             display: inline-flex;
@@ -551,7 +552,7 @@
             display: flex;
             align-items: flex-start;
             gap: 0.55rem;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.85rem;
             font-size: 0.78rem;
             color: var(--text-muted);
             line-height: 1.35;
@@ -570,7 +571,7 @@
         .btn-group {
             display: flex;
             gap: 0.75rem;
-            margin-top: clamp(0.65rem, 1.3vh, 0.95rem);
+            margin-top: clamp(0.7rem, 1.4vh, 1rem);
         }
 
         .btn {
@@ -605,9 +606,9 @@
         .btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
         .alert-box {
-            margin-top: 0.45rem;
+            margin-top: 0.5rem;
             padding: 0.4rem 0.65rem;
-            border-radius: 9px;
+            border-radius: 8px;
             font-size: 0.72rem;
             display: none;
             text-align: center;
@@ -628,18 +629,18 @@
         }
 
         .alt-in-card {
-            margin-top: clamp(0.6rem, 1.2vh, 0.9rem);
+            margin-top: clamp(0.65rem, 1.3vh, 0.95rem);
             text-align: center;
             color: var(--text-muted);
             font-size: clamp(0.72rem, 1.35vh, 0.78rem);
             border-top: 1px solid var(--border-soft);
-            padding-top: clamp(0.55rem, 1.1vh, 0.8rem);
+            padding-top: clamp(0.6rem, 1.2vh, 0.85rem);
             line-height: 1.25;
         }
         .alt-in-card a { color: var(--primary); font-weight: 700; }
 
         .card-footnote {
-            margin-top: clamp(0.45rem, 0.9vh, 0.7rem);
+            margin-top: clamp(0.5rem, 1vh, 0.75rem);
             text-align: center;
             font-size: clamp(0.66rem, 1.2vh, 0.72rem);
             color: var(--text-muted);
@@ -651,7 +652,7 @@
         }
         .card-footnote i { color: var(--primary); }
 
-        .row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; text-align: left; }
+        .row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; text-align: left; }
 
         .logo-preview-box {
             display: none;
@@ -659,7 +660,7 @@
             text-align: center;
             padding: 0.25rem;
             background: var(--bg-body);
-            border-radius: 8px;
+            border-radius: 7px;
             border: 1px dashed #cbd5e1;
         }
         .logo-preview-box img {
