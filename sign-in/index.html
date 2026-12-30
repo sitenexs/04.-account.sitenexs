@@ -19,12 +19,12 @@
             --border-light: #cbd5e1;
             --border-focus: #93c5fd;
             --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
-            --radius-sm: 0.4rem;  
-            --radius-md: 0.75rem; 
+            --radius-sm: 0.4rem;
+            --radius-md: 0.75rem;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-body);
@@ -84,7 +84,7 @@
             align-items: center;
             gap: 0.4rem;
         }
-        
+
         .back-link:hover { color: var(--primary); }
 
         .auth-wrap {
@@ -97,19 +97,19 @@
 
         .card {
             width: 100%;
-            max-width: 360px; 
+            max-width: 360px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
             box-shadow: var(--shadow-card);
             border-radius: var(--radius-md);
-            padding: 2rem 1.75rem; 
+            padding: 2rem 1.75rem;
             animation: fadeIn 0.4s ease-out forwards;
         }
 
         .header-text { text-align: center; margin-bottom: 1.5rem; }
 
         h1 {
-            font-size: 1.35rem; 
+            font-size: 1.35rem;
             font-weight: 700;
             margin-bottom: 0.25rem;
             color: #0f172a;
@@ -126,7 +126,7 @@
         label {
             display: block;
             margin-bottom: 0.35rem;
-            font-size: 0.75rem; 
+            font-size: 0.75rem;
             font-weight: 600;
             color: #475569;
         }
@@ -139,7 +139,7 @@
             top: 50%;
             transform: translateY(-50%);
             color: #94a3b8;
-            font-size: 0.85rem; 
+            font-size: 0.85rem;
             transition: color 0.2s ease;
         }
 
@@ -148,8 +148,8 @@
             background: #ffffff;
             border: 1px solid var(--border-light);
             border-radius: var(--radius-sm);
-            padding: 0.6rem 0.8rem 0.6rem 2.2rem; 
-            font-size: 0.85rem; 
+            padding: 0.6rem 0.8rem 0.6rem 2.2rem;
+            font-size: 0.85rem;
             color: var(--text-main);
             transition: all 0.2s ease;
         }
@@ -158,10 +158,10 @@
         input:hover { border-color: #94a3b8; }
         input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--border-focus); 
+            box-shadow: 0 0 0 3px var(--border-focus);
         }
 
-        input:focus + i.icon-left, 
+        input:focus + i.icon-left,
         .input-wrap:focus-within i.icon-left {
             color: var(--primary);
         }
@@ -213,7 +213,7 @@
             padding: 0;
             font-size: 0.75rem;
         }
-        
+
         .link:hover { text-decoration: underline; }
 
         .btn {
@@ -222,10 +222,10 @@
             justify-content: center;
             gap: 0.5rem;
             width: 100%;
-            padding: 0.65rem; 
+            padding: 0.65rem;
             border-radius: var(--radius-sm);
             font-weight: 600;
-            font-size: 0.85rem; 
+            font-size: 0.85rem;
             cursor: pointer;
             transition: all 0.2s ease;
         }
@@ -295,7 +295,7 @@
             color: #b91c1c;
             border: 1px solid #fecaca;
         }
-        
+
         #auth-message.success {
             display: block;
             background: #ecfdf5;
@@ -386,14 +386,13 @@
             </div>
         </section>
     </main>
-    
+
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
         import {
             browserLocalPersistence,
             browserSessionPersistence,
             getAuth,
-            onAuthStateChanged,
             setPersistence,
             signInWithEmailAndPassword,
             sendPasswordResetEmail,
@@ -402,7 +401,7 @@
             signOut,
             deleteUser
         } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
-        
+
         import {
             getFirestore,
             doc,
@@ -433,80 +432,34 @@
         const submitButton = document.getElementById('submitBtn');
         const btnText = document.getElementById('btnText');
         const loginIdentifierInput = document.getElementById('loginIdentifier');
-        
+
         const googleBtn = document.getElementById('googleBtn');
         const googleBtnText = document.getElementById('googleBtnText');
         const googleProvider = new GoogleAuthProvider();
 
-        const defaultHomeUrl = 'https://sitenexs.com/';
-        const mainSiteOrigin = 'https://sitenexs.com';
-        const COOKIE_DOMAIN = '.sitenexs.com';
+        const defaultHomeUrl = 'https://account.sitenexs.com/profile';
+        const SESSION_LOGIN_ENDPOINT = 'https://account.sitenexs.com/api/session/login';
+        const SESSION_LOGOUT_ENDPOINT = 'https://account.sitenexs.com/api/session/logout';
 
-        const ALLOWED_TARGETS = new Set([
-            'https://sitenexs.com/',
-            'https://sitenexs.com',
-            'https://blog.sitenexs.com/',
-            'https://blog.sitenexs.com',
-            'https://sitenexs.com/community',
-            'https://sitenexs.com/community/',
-            'https://event.sitenexs.com/',
-            'https://event.sitenexs.com'
-        ]);
-
-        function expireCookie(name) {
-            const isHttps = window.location.protocol === 'https:';
-            const base = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${COOKIE_DOMAIN}; SameSite=Lax`;
-            document.cookie = isHttps ? `${base}; Secure` : base;
+        async function saveCloudflareSession(user, rememberMe = true) {
+            const idToken = await user.getIdToken(true);
+            const res = await fetch(SESSION_LOGIN_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ idToken, rememberMe })
+            });
+            if (!res.ok) {
+                throw new Error('Gagal menyimpan sesi login ke Cloudflare');
+            }
         }
 
-        function setSharedCookie(name, value, maxAgeSeconds) {
-            const isHttps = window.location.protocol === 'https:';
-            const attrs = [
-                `${name}=${encodeURIComponent(value)}`,
-                `path=/`,
-                `domain=${COOKIE_DOMAIN}`,
-                `SameSite=Lax`
-            ];
-            if (typeof maxAgeSeconds === 'number') {
-                attrs.push(`max-age=${maxAgeSeconds}`);
-            }
-            if (isHttps) {
-                attrs.push('Secure');
-            }
-            document.cookie = attrs.join('; ');
-        }
-
-        function clearSharedCookies() {
-            const cookieNames = ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_user_email', 'sitenexs_show_welcome', 'sitenexs_session'];
-            cookieNames.forEach(expireCookie);
+        async function destroyCloudflareSession() {
             try {
-                ['sitenexs_logged_in', 'sitenexs_uid', 'sitenexs_show_welcome'].forEach(k => localStorage.removeItem(k));
-                sessionStorage.removeItem('sitenexs_id_token');
-            } catch (_) {}
-        }
-
-        async function persistCrossSubdomainSession(user, rememberMe = true) {
-            const maxAge = rememberMe ? 60 * 60 * 24 * 30 : undefined;
-            let idToken = '';
-            try {
-                idToken = await user.getIdToken();
-            } catch (_) {}
-
-            expireCookie('sitenexs_logged_out');
-            setSharedCookie('sitenexs_logged_in', 'true', maxAge);
-            setSharedCookie('sitenexs_uid', user.uid, maxAge);
-            if (user.email) {
-                setSharedCookie('sitenexs_user_email', user.email, maxAge);
-            }
-            setSharedCookie('sitenexs_show_welcome', 'true', 60 * 5);
-
-            try {
-                localStorage.setItem('sitenexs_logged_in', 'true');
-                localStorage.setItem('sitenexs_uid', user.uid);
-                localStorage.setItem('sitenexs_show_welcome', 'true');
-                if (idToken) {
-                    sessionStorage.setItem('sitenexs_id_token', idToken);
-                }
+                await fetch(SESSION_LOGOUT_ENDPOINT, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
             } catch (_) {}
         }
 
@@ -538,10 +491,7 @@
             for (const key of paramKeys) {
                 const val = params.get(key);
                 if (val && isSafeSitenexsUrl(val)) {
-                    const resolved = new URL(val, window.location.origin).toString();
-                    if (ALLOWED_TARGETS.has(resolved) || isSafeSitenexsUrl(resolved)) {
-                        return resolved;
-                    }
+                    return new URL(val, window.location.origin).toString();
                 }
             }
 
@@ -558,22 +508,15 @@
             return defaultHomeUrl;
         }
 
-        function appendAuthParams(targetUrl, uid) {
-            const urlObj = new URL(targetUrl, window.location.origin);
-            urlObj.searchParams.set('welcome', 'true');
-            urlObj.searchParams.set('uid', uid);
-            return urlObj.toString();
-        }
-
         const initialParams = new URLSearchParams(window.location.search);
         if (initialParams.get('logout') === 'true') {
-            clearSharedCookies();
+            destroyCloudflareSession();
             signOut(auth).catch(() => {});
         }
 
         const initialTarget = getTargetRedirectUrl();
         const backLinkEl = document.getElementById('backLink');
-        if (backLinkEl && initialTarget !== defaultHomeUrl) {
+        if (backLinkEl) {
             backLinkEl.href = initialTarget;
         }
 
@@ -664,31 +607,14 @@
             return null;
         }
 
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                await persistCrossSubdomainSession(user, true);
-            } else {
-                clearSharedCookies();
-            }
-
-            if (window.parent !== window) {
-                window.parent.postMessage({
-                    type: 'sitenexs-auth-state',
-                    signedIn: Boolean(user),
-                    uid: user ? user.uid : null
-                }, mainSiteOrigin);
-            }
-        });
-
         function showMessage(msg, type = 'error') {
             message.textContent = msg;
             message.className = type;
         }
 
         async function handlePostAuthRedirect(user, rememberMe = true) {
-            await persistCrossSubdomainSession(user, rememberMe);
-            const destination = appendAuthParams(getTargetRedirectUrl(), user.uid);
-            window.location.assign(destination);
+            await saveCloudflareSession(user, rememberMe);
+            window.location.assign(getTargetRedirectUrl());
         }
 
         form.addEventListener('submit', async (event) => {
@@ -697,13 +623,13 @@
             message.textContent = '';
             submitButton.disabled = true;
             btnText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
-            
+
             try {
                 const rememberMe = document.getElementById('rememberMe').checked;
                 const persistence = rememberMe
                     ? browserLocalPersistence
                     : browserSessionPersistence;
-                
+
                 await setPersistence(auth, persistence);
 
                 const resolvedEmail = await resolveEmailFromIdentifier(loginIdentifierInput.value);
@@ -713,18 +639,18 @@
                     btnText.textContent = 'Masuk';
                     return;
                 }
-                
+
                 const userCredential = await signInWithEmailAndPassword(
                     auth,
                     resolvedEmail,
                     document.getElementById('password').value
                 );
-                
+
                 const user = userCredential.user;
                 const userData = await getUserData(user);
 
                 if (!userData) {
-                    clearSharedCookies();
+                    await destroyCloudflareSession();
                     await signOut(auth);
                     showMessage('Anda belum mempunyai akun, silahkan mendaftar dulu', 'error');
                     setTimeout(() => {
@@ -746,7 +672,7 @@
                     'auth/network-request-failed': 'Koneksi bermasalah. Periksa internet Anda.'
                 };
                 showMessage(messages[error.code] || 'Terjadi kesalahan saat masuk.', 'error');
-                
+
                 submitButton.disabled = false;
                 btnText.textContent = 'Masuk';
             }
@@ -764,9 +690,9 @@
                 const user = result.user;
 
                 const userData = await getUserData(user);
-                
+
                 if (!userData) {
-                    clearSharedCookies();
+                    await destroyCloudflareSession();
                     await deleteUser(user).catch(async () => {
                         await signOut(auth);
                     });
