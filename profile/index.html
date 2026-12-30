@@ -880,6 +880,7 @@
         let currentUid = null;
         let currentUser = null;
         let currentUserData = null;
+        let googlePhotoUrl = '';
         let isInitialLoad = true;
         let cleanupIncomingRedirect = null;
         let cleanupOngoingBanner = null;
@@ -916,6 +917,40 @@
         const form = document.getElementById('createPostForm');
         const submitBtn = document.getElementById('submitPostBtn');
         const forumCollection = collection(db, "forum_posts");
+
+        function applyAvatarWithGoogleFallback(uid, googleUrl) {
+            const customUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`;
+            const fallbackGoogle = String(googleUrl || '').trim();
+
+            sidebarAvatarPreview.onerror = () => {
+                sidebarAvatarPreview.onerror = null;
+                sidebarAvatarPreview.src = fallbackGoogle || defaultPersonAvatar;
+            };
+            sidebarAvatarPreview.src = customUrl;
+
+            avatarImg.onload = () => {
+                avatarImg.hidden = false;
+                avatarInitials.hidden = true;
+            };
+            avatarImg.onerror = () => {
+                avatarImg.onerror = null;
+                if (fallbackGoogle) {
+                    avatarImg.onload = () => {
+                        avatarImg.hidden = false;
+                        avatarInitials.hidden = true;
+                    };
+                    avatarImg.onerror = () => {
+                        avatarImg.hidden = true;
+                        avatarInitials.hidden = false;
+                    };
+                    avatarImg.src = fallbackGoogle;
+                } else {
+                    avatarImg.hidden = true;
+                    avatarInitials.hidden = false;
+                }
+            };
+            avatarImg.src = customUrl;
+        }
 
         window.switchProfileTab = function(tab) {
             const isArticles = tab === 'articles';
@@ -1030,7 +1065,7 @@
 
                 const authorDisplay = currentUserData?.nama || headerName.innerText || 'Mitra Sitenexs';
                 const businessDisplay = currentUserData?.bisnisNama || '';
-                const avatarSrc = currentUserData?.avatar || defaultPersonAvatar;
+                const avatarSrc = currentUserData?.avatar || googlePhotoUrl || defaultPersonAvatar;
                 const badgeHtml = buildBadgesHtml(currentUserData?.isVerified, currentUserData?.isPro, 'member-verification-icon');
 
                 myArticlesContainer.innerHTML = mine.map(art => {
@@ -1049,7 +1084,7 @@
                                 <a class="article-title-link" href="${getArticleUrl(art)}" target="_blank" rel="noopener noreferrer">${escapeHtml(art.title || 'Tanpa Judul')}</a>
                             </h3>
                             <div class="article-author-bar">
-                                <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(authorDisplay)}" class="article-author-avatar" onerror="this.onerror=null; this.src='${defaultPersonAvatar}';">
+                                <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(authorDisplay)}" class="article-author-avatar" onerror="this.onerror=null; this.src='${escapeHtml(googlePhotoUrl || defaultPersonAvatar)}';">
                                 <div class="article-author-meta">
                                     <span class="article-author-name">${escapeHtml(authorDisplay)}</span>
                                     ${badgeHtml}
@@ -1319,7 +1354,7 @@
                 method: 'POST', headers: { apikey: supabasePublishableKey, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: blob
             });
             const url = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${path}?t=${Date.now()}`;
-            avatarImg.src = url; avatarImg.hidden = false; avatarInitials.hidden = true; sidebarAvatarPreview.src = url;
+            applyAvatarWithGoogleFallback(currentUid, googlePhotoUrl);
             if (currentUserData) currentUserData.avatar = url;
             cropDialog.close(); closeSidebar(); window.showToast('Foto profil diperbarui!');
             loadAndSyncUserArticles();
@@ -1418,12 +1453,12 @@
             currentUid = uid;
             currentUser = fallbackUser;
 
-            const photoUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`;
-            avatarImg.onload = () => { avatarImg.hidden = false; avatarInitials.hidden = true; };
-            avatarImg.onerror = () => { avatarImg.hidden = true; avatarInitials.hidden = false; };
-            avatarImg.src = photoUrl;
-            sidebarAvatarPreview.onerror = () => { sidebarAvatarPreview.onerror = null; sidebarAvatarPreview.src = defaultPersonAvatar; };
-            sidebarAvatarPreview.src = photoUrl;
+            if (fallbackUser?.photoURL) {
+                googlePhotoUrl = fallbackUser.photoURL;
+                setDoc(doc(db, 'users', uid), { googlePhotoUrl: fallbackUser.photoURL }, { merge: true }).catch(() => {});
+            }
+
+            applyAvatarWithGoogleFallback(uid, googlePhotoUrl);
 
             if (cleanupIncomingRedirect) cleanupIncomingRedirect();
             cleanupIncomingRedirect = attachForcedIncomingCallRedirect({ rtdb, currentUid: uid, callPageUrl: DEFAULT_CALL_PAGE_URL, fallbackPeerName: fallbackUser?.displayName || 'Mitra Sitenexs' });
@@ -1443,6 +1478,12 @@
                 const isVerified = Boolean(data.isVerified);
                 const isPro = Boolean(data.isPro) || Boolean(data.lencanaKuning) || Boolean(data.isLencanaKuning);
 
+                const resolvedGooglePhoto = data.googlePhotoUrl || fallbackUser?.photoURL || googlePhotoUrl || '';
+                if (resolvedGooglePhoto !== googlePhotoUrl) {
+                    googlePhotoUrl = resolvedGooglePhoto;
+                    applyAvatarWithGoogleFallback(uid, googlePhotoUrl);
+                }
+
                 inputNamaDepan.value = depan;
                 inputNamaBelakang.value = belakang;
                 headerName.innerText = namaLengkap;
@@ -1460,8 +1501,8 @@
                     bisnisNama,
                     isVerified,
                     isPro,
-                    avatar: photoUrl,
-                    fallbackAvatar: defaultPersonAvatar
+                    avatar: `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`,
+                    fallbackAvatar: googlePhotoUrl || defaultPersonAvatar
                 };
 
                 syncProfileToBlogServer(currentUserData);
@@ -1493,7 +1534,7 @@
             const comments = Array.isArray(data.comments) ? data.comments : [];
             const isLiked = Array.isArray(data.likes) && data.likes.includes(currentActiveUid);
             const authorPhoto = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(authorUid)}/profile-photo`;
-            const activeAvatarUrl = currentUserData ? currentUserData.avatar : defaultPersonAvatar;
+            const activeAvatarUrl = currentUserData ? currentUserData.avatar : (googlePhotoUrl || defaultPersonAvatar);
 
             let commentsHtml = '';
             if (!commentsDisabled) {
@@ -1558,7 +1599,7 @@
                     <div class="comments-section" id="comments-${postId}">
                         <div class="comment-list">${commentsHtml}</div>
                         <form class="comment-form" onsubmit="submitComment(event, '${postId}')">
-                            <img src="${activeAvatarUrl}" class="comment-form-avatar" onerror="this.onerror=null; this.src='${defaultPersonAvatar}';">
+                            <img src="${activeAvatarUrl}" class="comment-form-avatar" onerror="this.onerror=null; this.src='${googlePhotoUrl || defaultPersonAvatar}';">
                             <div class="comment-input-wrapper">
                                 <input type="text" id="comment-input-${postId}" class="comment-input" placeholder="Tulis komentar..." required>
                                 <button type="submit" class="comment-submit-btn"><i class="fas fa-paper-plane" style="font-size:0.7rem;"></i></button>
