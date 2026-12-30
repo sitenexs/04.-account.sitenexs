@@ -234,7 +234,29 @@
         }
         .profile-name { font-size: 1.22rem; font-weight: 700; color: var(--text-main); line-height: 1.28; letter-spacing: -0.01em; }
         .verified-badge { width: 16px; height: 16px; object-fit: contain; }
-        .profile-email { font-size: 0.8rem; font-weight: 400; color: var(--text-soft); margin-bottom: 0.7rem; word-break: break-all; }
+        .profile-email { font-size: 0.8rem; font-weight: 400; color: var(--text-soft); margin-bottom: 0.45rem; word-break: break-all; }
+        .profile-bio {
+            font-size: 0.82rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 0.7rem;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .form-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+            margin-bottom: 0.3rem;
+        }
+        .form-char-counter {
+            font-size: 0.7rem;
+            color: var(--text-soft);
+            font-weight: 500;
+        }
 
         .profile-badges-wrapper {
             display: flex; flex-wrap: wrap; align-items: center;
@@ -496,6 +518,7 @@
         .form-label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--text-main); margin-bottom: 0.3rem; }
         .form-control { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border-medium); border-radius: var(--radius-md); font-size: 0.82rem; background: #f9fafb; color: var(--text-main); }
         .form-control:focus { background: #fff; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        textarea.form-control { resize: vertical; min-height: 74px; line-height: 1.45; }
 
         .logo-upload-container { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.3rem; }
         .business-logo-preview { width: 42px; height: 42px; border-radius: var(--radius-md); object-fit: cover; border: 1px solid var(--border-medium); background: #fff; }
@@ -575,6 +598,13 @@
             <div class="form-group">
                 <label class="form-label">Nama Belakang</label>
                 <input type="text" id="inputNamaBelakang" class="form-control">
+            </div>
+            <div class="form-group">
+                <div class="form-label-row">
+                    <label class="form-label" for="inputBio" style="margin-bottom: 0;">Bio Profil</label>
+                    <span id="bioCharCount" class="form-char-counter">0/240</span>
+                </div>
+                <textarea id="inputBio" class="form-control" rows="3" maxlength="240" placeholder="Tulis bio singkat tentang diri atau bisnis Anda..."></textarea>
             </div>
 
             <div class="form-group" style="margin-top: 0.85rem; border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
@@ -665,6 +695,7 @@
                     <span id="profileBadgesContainer" style="display:inline-flex; align-items:center; gap:0.25rem;"></span>
                 </div>
                 <p id="profileHeaderEmail" class="profile-email">Memuat email...</p>
+                <p id="profileBioText" class="profile-bio" hidden></p>
                 
                 <div class="profile-badges-wrapper">
                     <span id="profileHeaderBusiness" class="profile-business-tag"><i class="fas fa-store"></i> UMKM / Bisnis Mitra</span>
@@ -904,6 +935,7 @@
         const logoPreviewImg = document.getElementById('businessLogoPreview');
         const headerName = document.getElementById('profileHeaderName');
         const headerEmail = document.getElementById('profileHeaderEmail');
+        const headerBio = document.getElementById('profileBioText');
         const headerBusiness = document.getElementById('profileHeaderBusiness');
         const profileBadgesContainer = document.getElementById('profileBadgesContainer');
         const statPostCount = document.getElementById('statPostCount');
@@ -911,12 +943,35 @@
         const statLikeCount = document.getElementById('statLikeCount');
         const inputNamaDepan = document.getElementById('inputNamaDepan');
         const inputNamaBelakang = document.getElementById('inputNamaBelakang');
+        const inputBio = document.getElementById('inputBio');
+        const bioCharCount = document.getElementById('bioCharCount');
         const myPostsContainer = document.getElementById('myPostsContainer');
         const myArticlesContainer = document.getElementById('myArticlesContainer');
         const modal = document.getElementById('postModal');
         const form = document.getElementById('createPostForm');
         const submitBtn = document.getElementById('submitPostBtn');
         const forumCollection = collection(db, "forum_posts");
+
+        function updateBioCounter() {
+            if (!inputBio || !bioCharCount) return;
+            const len = inputBio.value.length;
+            const max = inputBio.maxLength || 240;
+            bioCharCount.textContent = `${len}/${max}`;
+        }
+
+        function renderProfileBio(bioText) {
+            if (!headerBio) return;
+            const clean = String(bioText || '').trim();
+            if (clean) {
+                headerBio.textContent = clean;
+                headerBio.hidden = false;
+            } else {
+                headerBio.textContent = '';
+                headerBio.hidden = true;
+            }
+        }
+
+        inputBio.addEventListener('input', updateBioCounter);
 
         function applyAvatarWithGoogleFallback(uid, googleUrl) {
             const customUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`;
@@ -1031,6 +1086,7 @@
                         uid: profileObj.uid,
                         name: profileObj.nama,
                         businessName: profileObj.bisnisNama || '',
+                        bio: profileObj.bio || '',
                         isVerified: Boolean(profileObj.isVerified),
                         isPro: Boolean(profileObj.isPro)
                     })
@@ -1301,7 +1357,11 @@
             }
         });
 
-        window.openSidebar = function() { document.getElementById('sidebarOverlay').classList.add('active'); document.getElementById('sidebarDrawer').classList.add('active'); };
+        window.openSidebar = function() {
+            updateBioCounter();
+            document.getElementById('sidebarOverlay').classList.add('active');
+            document.getElementById('sidebarDrawer').classList.add('active');
+        };
         window.closeSidebar = function() { document.getElementById('sidebarOverlay').classList.remove('active'); document.getElementById('sidebarDrawer').classList.remove('active'); };
         window.checkAuthAndOpenModal = function() { modal.classList.add('active'); document.body.style.overflow = 'hidden'; };
         window.closeModal = function() { modal.classList.remove('active'); document.body.style.overflow = ''; removeImage(); };
@@ -1363,13 +1423,34 @@
         window.saveProfileChanges = async function(e) {
             e.preventDefault();
             if (!currentUid) return;
+            const saveBtn = document.getElementById('saveBtn');
+            saveBtn.disabled = true;
             const depan = inputNamaDepan.value.trim(), belakang = inputNamaBelakang.value.trim();
             const fullName = `${depan} ${belakang}`.trim();
-            await setDoc(doc(db, 'users', currentUid), { namaDepan: depan, namaBelakang: belakang, namaLengkap: fullName, updatedAt: new Date() }, { merge: true });
-            if (currentUser) await updateProfile(currentUser, { displayName: fullName }).catch(() => {});
-            headerName.innerText = fullName;
-            closeSidebar();
-            window.showToast('Profil berhasil diperbarui!');
+            const bioVal = (inputBio.value || '').trim().slice(0, inputBio.maxLength || 240);
+            try {
+                await setDoc(doc(db, 'users', currentUid), {
+                    namaDepan: depan,
+                    namaBelakang: belakang,
+                    namaLengkap: fullName,
+                    bio: bioVal,
+                    updatedAt: new Date()
+                }, { merge: true });
+                if (currentUser) await updateProfile(currentUser, { displayName: fullName }).catch(() => {});
+                headerName.innerText = fullName;
+                renderProfileBio(bioVal);
+                if (currentUserData) {
+                    currentUserData.nama = fullName;
+                    currentUserData.bio = bioVal;
+                    syncProfileToBlogServer(currentUserData);
+                }
+                closeSidebar();
+                window.showToast('Profil & bio berhasil diperbarui!');
+            } catch (err) {
+                window.showToast('Gagal menyimpan perubahan profil.', 'error');
+            } finally {
+                saveBtn.disabled = false;
+            }
         };
 
         window.uploadBusinessLogo = async function(event) {
@@ -1472,6 +1553,7 @@
                 const depan = data.namaDepan || fallbackUser?.displayName?.split(' ')[0] || '';
                 const belakang = data.namaBelakang || fallbackUser?.displayName?.split(' ').slice(1).join(' ') || '';
                 const namaLengkap = data.namaLengkap || `${depan} ${belakang}`.trim() || fallbackUser?.displayName || 'Mitra Sitenexs';
+                const bioVal = String(data.bio || data.deskripsi || data.tentang || data.keterangan || '').trim();
                 const bisnisNama = (data.bisnis && typeof data.bisnis === 'object') ? (data.bisnis.nama || '') : (data.bisnisNama || '');
                 const bisnisLabel = bisnisNama || 'UMKM / Bisnis Mitra';
                 const pkgRaw = String(data.paketLangganan || data.paket || 'Basic').replace(/^(paket\s*)+/i, '').trim() || 'Basic';
@@ -1486,8 +1568,13 @@
 
                 inputNamaDepan.value = depan;
                 inputNamaBelakang.value = belakang;
+                if (document.activeElement !== inputBio) {
+                    inputBio.value = bioVal;
+                    updateBioCounter();
+                }
                 headerName.innerText = namaLengkap;
                 headerEmail.innerText = data.email || fallbackUser?.email || '';
+                renderProfileBio(bioVal);
                 headerBusiness.innerHTML = `<i class="fas fa-store"></i> ${escapeHtml(bisnisLabel)}`;
                 applyPackageTheme(pkgRaw);
                 updateWaVerificationUI(Boolean(data.waVerified), data.noTelepon || (data.noWa ? `+${data.noWa}` : ''));
@@ -1498,6 +1585,7 @@
                 currentUserData = {
                     uid,
                     nama: namaLengkap,
+                    bio: bioVal,
                     bisnisNama,
                     isVerified,
                     isPro,
