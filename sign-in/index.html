@@ -287,6 +287,7 @@
             font-size: 0.75rem;
             display: none;
             text-align: center;
+            word-break: break-word;
         }
 
         #auth-message.error {
@@ -450,7 +451,11 @@
                 body: JSON.stringify({ idToken, rememberMe })
             });
             if (!res.ok) {
-                throw new Error('Gagal menyimpan sesi login ke Cloudflare');
+                const errData = await res.json().catch(() => null);
+                const errText = errData?.error
+                    ? `${errData.error}${errData.detail ? ` (${errData.detail})` : ''}`
+                    : `HTTP ${res.status}`;
+                throw new Error(`Gagal menyimpan sesi login ke Cloudflare: ${errText}`);
             }
         }
 
@@ -671,7 +676,7 @@
                     'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.',
                     'auth/network-request-failed': 'Koneksi bermasalah. Periksa internet Anda.'
                 };
-                showMessage(messages[error.code] || 'Terjadi kesalahan saat masuk.', 'error');
+                showMessage(messages[error.code] || error.message || 'Terjadi kesalahan saat masuk.', 'error');
 
                 submitButton.disabled = false;
                 btnText.textContent = 'Masuk';
@@ -707,7 +712,12 @@
                     return;
                 }
 
-                await handlePostAuthRedirect(user, true);
+                try {
+                    await handlePostAuthRedirect(user, true);
+                } catch (sessionErr) {
+                    await signOut(auth).catch(() => {});
+                    throw sessionErr;
+                }
 
             } catch (error) {
                 console.error("Google Popup Error:", error);
@@ -719,7 +729,7 @@
                     'auth/account-exists-with-different-credential': 'Akun sudah terdaftar dengan metode lain.',
                     'auth/unauthorized-domain': 'Domain ini belum diizinkan di Firebase Console.'
                 };
-                showMessage(messages[error.code] || 'Gagal masuk dengan Google: ' + error.message, 'error');
+                showMessage(messages[error.code] || error.message || 'Gagal masuk dengan Google.', 'error');
             }
         });
 
