@@ -882,6 +882,9 @@
         import { DEFAULT_CALL_PAGE_URL, attachForcedIncomingCallRedirect, attachOngoingCallBanner } from 'https://sitenexs.com/assets/js/sitenexs-call-presence.js';
 
         const WORKER_URL = 'https://sitenexs-otp.sitenexs.workers.dev';
+        const SESSION_CHECK_ENDPOINT = 'https://account.sitenexs.com/__session';
+        const SESSION_LOGOUT_ENDPOINT = 'https://account.sitenexs.com/api/session/logout';
+        const SIGN_IN_PAGE_URL = 'https://account.sitenexs.com/sign-in/';
         const BLOG_API_BASE = 'https://blog-sitenexs.sitenexs.workers.dev/api';
         const BLOG_ORIGIN = 'https://blog.sitenexs.com';
 
@@ -913,6 +916,7 @@
         let currentUserData = null;
         let googlePhotoUrl = '';
         let isInitialLoad = true;
+        let profileSubscribedUid = null;
         let cleanupIncomingRedirect = null;
         let cleanupOngoingBanner = null;
 
@@ -1531,6 +1535,14 @@
         }
 
         function subscribeUserProfileRealtime(uid, fallbackUser) {
+            if (profileSubscribedUid === uid && unsubUserDoc && unsubPostsDoc) {
+                if (fallbackUser && (!currentUser || !currentUser.email)) {
+                    currentUser = fallbackUser;
+                }
+                return;
+            }
+
+            profileSubscribedUid = uid;
             currentUid = uid;
             currentUser = fallbackUser;
 
@@ -1814,6 +1826,39 @@
                 .forEach(expireCookie);
         }
 
+        async function deleteCloudflareSession() {
+            try {
+                await fetch(SESSION_LOGOUT_ENDPOINT, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+            } catch (_) {}
+        }
+
+        async function readCloudflareSession() {
+            try {
+                const res = await fetch(SESSION_CHECK_ENDPOINT, {
+                    method: 'GET',
+                    credentials: 'include',
+                    cache: 'no-store'
+                });
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (data && data.authenticated && data.user && data.user.uid) {
+                    return data.user;
+                }
+                return null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function redirectToSignIn() {
+            purgeAllAuthStorage();
+            const redirectTarget = encodeURIComponent(window.location.href);
+            window.location.replace(`${SIGN_IN_PAGE_URL}?redirect=${redirectTarget}`);
+        }
+
         window.handleLogout = async function() {
             if (!confirm('Keluar dari akun Sitenexs di semua layanan?')) return;
 
@@ -1825,6 +1870,8 @@
                 if (cleanupOngoingBanner) cleanupOngoingBanner();
             } catch (e) {}
 
+            await deleteCloudflareSession();
+
             try {
                 await signOut(auth);
             } catch (e) {}
@@ -1833,33 +1880,46 @@
             window.location.replace('https://sitenexs.com/?logout=true&t=' + Date.now());
         };
 
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('logout') === 'true') {
-            purgeAllAuthStorage();
-            signOut(auth).catch(() => {}).finally(() => {
+        async function initProfileWithCloudflareSession() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('logout') === 'true') {
+                await deleteCloudflareSession();
+                purgeAllAuthStorage();
+                await signOut(auth).catch(() => {});
                 window.location.replace('https://account.sitenexs.com/sign-in/?logout=true');
-            });
-        } else {
-            const urlUid = params.get('uid');
-            if (urlUid) {
-                localStorage.setItem('sitenexs_uid', urlUid);
-                localStorage.setItem('sitenexs_logged_in', 'true');
+                return;
             }
 
-            onAuthStateChanged(auth, (user) => {
-                if (user) {
-                    subscribeUserProfileRealtime(user.uid, user);
-                } else {
-                    const savedUid = localStorage.getItem('sitenexs_uid');
-                    if (localStorage.getItem('sitenexs_logged_in') === 'true' && savedUid) {
-                        subscribeUserProfileRealtime(savedUid, { uid: savedUid, email: '', displayName: 'Mitra Sitenexs' });
-                    } else {
-                        purgeAllAuthStorage();
-                        window.location.replace('https://account.sitenexs.com/sign-in/');
+            const cfSessionUser = await readCloudflareSession();
+            if (!cfSessionUser || !cfSessionUser.uid) {
+                await signOut(auth).catch(() => {});
+                redirectToSignIn();
+                return;
+            }
+
+            const cfUid = String(cfSessionUser.uid);
+            const fallbackProfile = {
+                uid: cfUid,
+                email: cfSessionUser.email || '',
+                displayName: 'Mitra Sitenexs'
+            };
+
+            subscribeUserProfileRealtime(cfUid, fallbackProfile);
+
+            onAuthStateChanged(auth, async (fbUser) => {
+                if (fbUser) {
+                    if (fbUser.uid !== cfUid) {
+                        await deleteCloudflareSession();
+                        await signOut(auth).catch(() => {});
+                        redirectToSignIn();
+                        return;
                     }
+                    subscribeUserProfileRealtime(cfUid, fbUser);
                 }
             });
         }
+
+        initProfileWithCloudflareSession();
     </script>
 </body>
 </html>
