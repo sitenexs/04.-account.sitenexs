@@ -499,6 +499,7 @@
         .stat-value { font-weight: 700; font-size: 1.04rem; color: var(--text-main); }
         .stat-label { font-size: 0.66rem; font-weight: 600; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.1rem; }
 
+        /* TAB TANPA BORDER TEBAL & ANTI-GESER */
         .profile-tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -512,25 +513,27 @@
         }
 
         .profile-tab-btn {
-            padding: 0.52rem 0.7rem;
+            padding: 0.54rem 0.72rem;
+            border: none;
             border-radius: var(--radius-md);
             background: transparent;
             color: var(--text-muted);
             font-size: 0.78rem;
             font-weight: 600;
+            line-height: 1.25;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.42rem;
-            transition: var(--transition);
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-        .profile-tab-btn:hover { color: var(--text-main); background: #f9fafb; }
+        .profile-tab-btn:hover { color: var(--text-main); background: #f3f4f6; }
         .profile-tab-btn.active {
             background: var(--primary-light);
             color: var(--primary-dark);
-            border: 1px solid var(--border-accent);
+            border: none;
         }
 
         .profile-card {
@@ -1208,7 +1211,7 @@
 
         const ARTICLES_CACHE_KEY = 'sitenexs_blog_posts_cache_v1';
         const USERS_CACHE_KEY = 'sitenexs_users_map_cache_v1';
-        const CACHE_TTL_MS = 2 * 60 * 1000;
+        const CACHE_TTL_MS = 15 * 60 * 1000;
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
@@ -1234,6 +1237,7 @@
         let unsubUserDoc = null;
         let unsubPostsDoc = null;
         let articlePollTimer = null;
+        let articleFetchInFlight = false;
 
         let currentWaVerified = false;
         let currentSavedPhone = '';
@@ -1695,7 +1699,7 @@
                 const raw = sessionStorage.getItem(key);
                 if (!raw) return null;
                 const parsed = JSON.parse(raw);
-                if (!parsed) return null;
+                if (!parsed || !('value' in parsed)) return null;
                 if (!allowStale && Date.now() - parsed.ts > CACHE_TTL_MS) return null;
                 return parsed.value;
             } catch (_) {
@@ -1774,11 +1778,10 @@
         }
 
         async function fetchAllUsersForMention() {
-            const cachedUsers = readSessionCache(USERS_CACHE_KEY);
+            const cachedUsers = readSessionCache(USERS_CACHE_KEY, true);
             if (Array.isArray(cachedUsers)) {
                 allRegisteredUsers = cachedUsers;
                 renderProfileBio(rawProfileBio);
-                return;
             }
 
             try {
@@ -1885,6 +1888,9 @@
             document.getElementById('tabPostsBtn').setAttribute('aria-selected', !isArticles ? 'true' : 'false');
             document.getElementById('panelArticles').hidden = !isArticles;
             document.getElementById('panelPosts').hidden = isArticles;
+            if (isArticles) {
+                loadAndSyncUserArticles();
+            }
         };
 
         function escapeHtml(s) {
@@ -1965,6 +1971,7 @@
         }
 
         function renderUserArticlesList(allPosts) {
+            if (!Array.isArray(allPosts)) return;
             const myName = (currentUserData?.nama || headerName.innerText || '').trim().toLowerCase();
             const mine = allPosts.filter(p => {
                 const pUid = p.authorUid || p.author_uid || '';
@@ -2030,22 +2037,36 @@
             }).join('');
         }
 
-        async function loadAndSyncUserArticles() {
+        async function loadAndSyncUserArticles(forceRefresh = false) {
             if (!currentUid) return;
             const staleArticles = readSessionCache(ARTICLES_CACHE_KEY, true);
             if (Array.isArray(staleArticles)) {
                 renderUserArticlesList(staleArticles);
             }
 
+            if (articleFetchInFlight && !forceRefresh) return;
+            articleFetchInFlight = true;
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 5000);
+
             try {
-                const res = await fetch(`${BLOG_API_BASE}/posts`, { headers: { 'Accept': 'application/json' } });
+                const res = await fetch(`${BLOG_API_BASE}/posts`, {
+                    headers: { 'Accept': 'application/json' },
+                    cache: 'no-store',
+                    signal: controller.signal
+                });
                 if (!res.ok) return;
                 const data = await res.json();
                 const allPosts = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
                 writeSessionCache(ARTICLES_CACHE_KEY, allPosts);
                 renderUserArticlesList(allPosts);
             } catch (err) {
-                console.error('Gagal memuat artikel user:', err);
+                if (err?.name !== 'AbortError') {
+                    console.error('Gagal memuat artikel user:', err);
+                }
+            } finally {
+                clearTimeout(timeoutId);
+                articleFetchInFlight = false;
             }
         }
 
@@ -2092,7 +2113,7 @@
                 if (!res.ok) throw new Error('Gagal update artikel');
                 window.closeEditArticleModal();
                 window.showToast('Artikel berhasil diperbarui & sitemap disinkronkan!');
-                await loadAndSyncUserArticles();
+                await loadAndSyncUserArticles(true);
             } catch (err) {
                 window.showToast('Gagal menyimpan perubahan artikel.', 'error');
             } finally {
@@ -2111,7 +2132,7 @@
                 });
                 if (!res.ok) throw new Error('Gagal hapus artikel');
                 window.showToast('Artikel dihapus & sitemap artikel diperbarui!');
-                await loadAndSyncUserArticles();
+                await loadAndSyncUserArticles(true);
             } catch (err) {
                 window.showToast('Gagal menghapus artikel.', 'error');
             }
@@ -2403,7 +2424,10 @@
                 el.innerHTML = buildBadgesHtml(isVer, isPro, 'member-verification-icon');
             });
 
-            loadAndSyncUserArticles();
+            const cachedPosts = readSessionCache(ARTICLES_CACHE_KEY, true);
+            if (Array.isArray(cachedPosts)) {
+                renderUserArticlesList(cachedPosts);
+            }
         }
 
         function subscribeUserProfileRealtime(uid, fallbackUser) {
@@ -2425,6 +2449,8 @@
 
             applyAvatarWithGoogleFallback(uid, googlePhotoUrl);
             fetchAllUsersForMention();
+            subscribeUserPostsRealtime(uid);
+            loadAndSyncUserArticles();
 
             if (cleanupIncomingRedirect) cleanupIncomingRedirect();
             cleanupIncomingRedirect = attachForcedIncomingCallRedirect({ rtdb, currentUid: uid, callPageUrl: DEFAULT_CALL_PAGE_URL, fallbackPeerName: fallbackUser?.displayName || 'Mitra Sitenexs' });
@@ -2518,10 +2544,8 @@
                 logoPreviewImg.onerror = () => { logoPreviewImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(bisnisLabel)}&background=e5e7eb&color=4b5563`; };
             });
 
-            subscribeUserPostsRealtime(uid);
-            loadAndSyncUserArticles();
             clearInterval(articlePollTimer);
-            articlePollTimer = setInterval(loadAndSyncUserArticles, 8000);
+            articlePollTimer = setInterval(() => loadAndSyncUserArticles(), 15000);
         }
 
         function renderPostCardHtml(postId, data, currentActiveUid) {
