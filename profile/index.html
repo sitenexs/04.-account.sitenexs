@@ -234,27 +234,14 @@
         }
         .profile-name { font-size: 1.22rem; font-weight: 700; color: var(--text-main); line-height: 1.28; letter-spacing: -0.01em; }
         .verified-badge { width: 16px; height: 16px; object-fit: contain; }
-        .profile-email { font-size: 0.8rem; font-weight: 400; color: var(--text-soft); margin-bottom: 0.35rem; word-break: break-all; }
-        .profile-phone-public,
-        .profile-meta-public {
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            margin-bottom: 0.4rem;
-            display: flex;
-            align-items: center;
-            gap: 0.38rem;
-            flex-wrap: wrap;
-            word-break: break-word;
-        }
-        .profile-phone-public a { color: var(--text-main); font-weight: 600; }
-        .profile-phone-public a:hover { color: var(--primary); text-decoration: underline; }
+        .profile-email { font-size: 0.8rem; font-weight: 400; color: var(--text-soft); margin-bottom: 0.55rem; word-break: break-all; }
+
         .profile-bio {
             font-size: 0.82rem;
             font-weight: 400;
             color: var(--text-muted);
             line-height: 1.5;
-            margin-bottom: 0.7rem;
+            margin-bottom: 0.65rem;
             white-space: pre-line;
             word-break: break-word;
         }
@@ -264,6 +251,37 @@
         }
         .profile-bio .mention-link:hover {
             text-decoration: underline;
+        }
+
+        .profile-below-bio-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .profile-phone-public,
+        .profile-meta-public {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.42rem;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+        .profile-phone-public i,
+        .profile-meta-public i {
+            margin-top: 0.16rem;
+            flex-shrink: 0;
+        }
+        .profile-phone-public a { color: var(--text-main); font-weight: 600; }
+        .profile-phone-public a:hover { color: var(--primary); text-decoration: underline; }
+        .profile-education-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.16rem;
         }
 
         .form-label-row {
@@ -312,32 +330,138 @@
         .mention-item:hover { background: var(--primary-light); color: var(--primary); }
         .mention-item img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 
-        .public-phone-toggle {
+        /* TITIK TIGA VISIBILITY CONTROL (PUBLIK / PRIVAT) */
+        .visibility-bar {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 0.5rem;
-            margin-top: 0.5rem;
-            padding: 0.45rem 0.6rem;
+            margin-top: 0.45rem;
+            padding: 0.42rem 0.62rem;
             background: #f9fafb;
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
-            font-size: 0.74rem;
-            color: var(--text-main);
-            cursor: pointer;
+            position: relative;
         }
-        .public-phone-toggle input[type="checkbox"] {
-            width: 15px;
-            height: 15px;
-            accent-color: var(--primary);
+        .visibility-bar.disabled {
+            opacity: 0.6;
+        }
+        .visibility-status-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .visibility-status-label.is-public {
+            color: var(--primary-dark);
+        }
+        .dots-menu-wrap {
+            position: relative;
+        }
+        .dots-trigger-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        .dots-trigger-btn:hover:not(:disabled) {
+            color: var(--primary);
+            border-color: var(--border-accent);
+            background: var(--primary-light);
+        }
+        .dots-trigger-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .dots-dropdown-menu {
+            position: fixed;
+            min-width: 175px;
+            background: #ffffff;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 10050;
+            padding: 0.3rem;
+            display: none;
+        }
+        .dots-dropdown-menu.open {
+            display: block;
+        }
+        .dots-dropdown-item {
+            width: 100%;
+            background: transparent;
+            padding: 0.45rem 0.65rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            cursor: pointer;
+            text-align: left;
+        }
+        .dots-dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        .dots-dropdown-item.danger:hover {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        .dots-dropdown-item-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+        }
+
+        /* MULTIPLE EDUCATION INPUTS */
+        .education-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .education-row {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .education-row .form-control {
+            flex: 1;
+        }
+        .remove-edu-btn {
+            width: 34px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
+            font-size: 0.76rem;
         }
-        .public-phone-toggle.disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
+        .remove-edu-btn:hover {
+            background: #dc2626;
+            color: #ffffff;
         }
-        .public-phone-toggle.disabled input {
-            cursor: not-allowed;
+        .add-edu-btn {
+            margin-top: 0.45rem;
+            font-size: 0.73rem;
+            padding: 0.36rem 0.7rem;
         }
 
         .profile-badges-wrapper {
@@ -535,7 +659,7 @@
 
         .post-card {
             background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
-            padding: 0; box-shadow: var(--shadow-sm); transition: var(--transition); width: 100%; overflow: hidden;
+            padding: 0; box-shadow: var(--shadow-sm); transition: var(--transition); width: 100%; overflow: visible;
             user-select: none; text-align: left; position: relative;
         }
         .post-card:hover { border-color: var(--border-medium); }
@@ -547,7 +671,7 @@
         .author-name-row { display: flex; align-items: center; gap: 0.25rem; min-width: 0; }
         .author-name { font-weight: 600; font-size: 0.84rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
         .member-verification-icon { width: 13px; height: 13px; object-fit: contain; flex-shrink: 0; }
-        .author-time-wrapper { display: flex; align-items: center; gap: 0.4rem; font-size: 0.68rem; color: var(--text-soft); font-weight: 400; margin-top: 0.05rem; }
+        .author-time-wrapper { display: flex; align-items: center; gap: 0.4rem; font-size: 0.68rem; color: var(--text-soft); font-weight: 400; margin-top: 0.05rem; flex-wrap: wrap; }
 
         .post-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.25rem; line-height: 1.35; color: var(--text-main); }
         .post-content { font-size: 0.8rem; font-weight: 400; color: var(--text-main); margin-bottom: 0.65rem; line-height: 1.48; white-space: pre-wrap; }
@@ -556,7 +680,7 @@
         .post-actions {
             display: flex; align-items: center; justify-content: space-between;
             border-top: 1px solid var(--border-subtle); padding: 0.28rem 0.5rem; gap: 0.25rem;
-            background: #f9fafb;
+            background: #f9fafb; border-radius: 0 0 var(--radius-lg) var(--radius-lg);
         }
         .action-btn {
             flex: 1 1 0px; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
@@ -568,7 +692,7 @@
         .action-btn.delete-btn { color: #dc2626; }
         .action-btn.delete-btn:hover { background: #fef2f2; }
 
-        .comments-section { background: #f9fafb; border-top: 1px solid var(--border-subtle); padding: 0.85rem 1rem; display: none; }
+        .comments-section { background: #f9fafb; border-top: 1px solid var(--border-subtle); padding: 0.85rem 1rem; display: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
         .comments-section.active { display: block; }
         .comment-list { display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 0.85rem; max-height: 250px; overflow-y: auto; }
         .comment-item { display: flex; gap: 0.5rem; align-items: flex-start; }
@@ -590,7 +714,7 @@
 
         .sidebar-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(17, 24, 39, 0.45); backdrop-filter: blur(3px); z-index: 9999; opacity: 0; visibility: hidden; transition: var(--transition); }
         .sidebar-overlay.active { opacity: 1; visibility: visible; }
-        .sidebar-drawer { position: fixed; top: 0; right: -360px; width: min(340px, 85vw); height: 100%; background: #fff; z-index: 10000; box-shadow: -8px 0 24px rgba(17, 24, 39, 0.12); transition: right 0.25s ease; display: flex; flex-direction: column; overflow-y: auto; padding: 1.2rem; }
+        .sidebar-drawer { position: fixed; top: 0; right: -380px; width: min(360px, 88vw); height: 100%; background: #fff; z-index: 10000; box-shadow: -8px 0 24px rgba(17, 24, 39, 0.12); transition: right 0.25s ease; display: flex; flex-direction: column; overflow-y: auto; padding: 1.2rem; }
         .sidebar-drawer.active { right: 0; }
         .sidebar-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.8rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--border-subtle); }
         .sidebar-title { font-size: 0.94rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem; }
@@ -651,6 +775,7 @@
 <body data-package="basic">
 
     <div id="toastContainer"></div>
+    <div id="floatingDotsDropdown" class="dots-dropdown-menu" role="menu"></div>
 
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
     <aside class="sidebar-drawer" id="sidebarDrawer">
@@ -695,19 +820,30 @@
             <div class="form-group" style="margin-top: 0.85rem; border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
                 <label class="form-label" for="inputAlamat">Alamat</label>
                 <input type="text" id="inputAlamat" class="form-control" maxlength="180" placeholder="Contoh: Kota Bengkulu / Kecamatan Sungai Serut">
-                <label class="public-phone-toggle" for="inputShowAddressPublic">
-                    <input type="checkbox" id="inputShowAddressPublic">
-                    <span>Tampilkan alamat di profil publik</span>
-                </label>
+                <div class="visibility-bar" id="addressVisibilityBar">
+                    <span class="visibility-status-label" id="addressVisibilityLabel">
+                        <i class="fas fa-lock"></i> Privat
+                    </span>
+                    <button type="button" class="dots-trigger-btn" title="Opsi tampilkan alamat" onclick="toggleFieldVisibilityMenu(event, 'address')">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="inputPendidikan">Pendidikan</label>
-                <input type="text" id="inputPendidikan" class="form-control" maxlength="160" placeholder="Contoh: S1 Manajemen / SMK Negeri 1">
-                <label class="public-phone-toggle" for="inputShowEducationPublic">
-                    <input type="checkbox" id="inputShowEducationPublic">
-                    <span>Tampilkan pendidikan di profil publik</span>
-                </label>
+                <label class="form-label">Pendidikan (Bisa Lebih dari Satu)</label>
+                <div id="educationInputsList" class="education-items-list"></div>
+                <button type="button" class="btn btn-secondary add-edu-btn" onclick="addEducationInputRow('')">
+                    <i class="fas fa-plus"></i> Tambah Pendidikan
+                </button>
+                <div class="visibility-bar" id="educationVisibilityBar">
+                    <span class="visibility-status-label" id="educationVisibilityLabel">
+                        <i class="fas fa-lock"></i> Privat
+                    </span>
+                    <button type="button" class="dots-trigger-btn" title="Opsi tampilkan pendidikan" onclick="toggleFieldVisibilityMenu(event, 'education')">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
             </div>
 
             <div class="form-group" style="margin-top: 0.85rem; border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
@@ -718,10 +854,14 @@
                         <i class="fab fa-whatsapp"></i> Verifikasi
                     </button>
                 </div>
-                <label id="publicPhoneToggleLabel" class="public-phone-toggle disabled" for="inputShowPhonePublic">
-                    <input type="checkbox" id="inputShowPhonePublic" disabled>
-                    <span>Tampilkan nomor terverifikasi di profil publik</span>
-                </label>
+                <div class="visibility-bar disabled" id="phoneVisibilityBar">
+                    <span class="visibility-status-label" id="phoneVisibilityLabel">
+                        <i class="fas fa-lock"></i> Privat
+                    </span>
+                    <button type="button" class="dots-trigger-btn" id="phoneVisibilityDotsBtn" title="Opsi tampilkan nomor telepon" disabled onclick="toggleFieldVisibilityMenu(event, 'phone')">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
             </div>
 
             <div class="form-group" style="margin-top: 0.85rem; border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
@@ -802,19 +942,22 @@
                     <span id="profileBadgesContainer" style="display:inline-flex; align-items:center; gap:0.25rem;"></span>
                 </div>
                 <p id="profileHeaderEmail" class="profile-email">Memuat email...</p>
-                <div id="profileHeaderPhonePublic" class="profile-phone-public" hidden>
-                    <i class="fas fa-phone-alt" style="font-size: 0.7rem; color: var(--primary);"></i>
-                    <a id="profileHeaderPhoneLink" href="#"></a>
-                </div>
-                <div id="profileHeaderAddressPublic" class="profile-meta-public" hidden>
-                    <i class="fas fa-location-dot" style="font-size: 0.72rem; color: var(--primary);"></i>
-                    <span id="profileHeaderAddressText"></span>
-                </div>
-                <div id="profileHeaderEducationPublic" class="profile-meta-public" hidden>
-                    <i class="fas fa-graduation-cap" style="font-size: 0.72rem; color: var(--primary);"></i>
-                    <span id="profileHeaderEducationText"></span>
-                </div>
                 <p id="profileBioText" class="profile-bio" hidden></p>
+
+                <div class="profile-below-bio-stack">
+                    <div id="profileHeaderPhonePublic" class="profile-phone-public" hidden>
+                        <i class="fas fa-phone-alt" style="font-size: 0.7rem; color: var(--primary);"></i>
+                        <a id="profileHeaderPhoneLink" href="#"></a>
+                    </div>
+                    <div id="profileHeaderAddressPublic" class="profile-meta-public" hidden>
+                        <i class="fas fa-location-dot" style="font-size: 0.72rem; color: var(--primary);"></i>
+                        <span id="profileHeaderAddressText"></span>
+                    </div>
+                    <div id="profileHeaderEducationPublic" class="profile-meta-public" hidden>
+                        <i class="fas fa-graduation-cap" style="font-size: 0.72rem; color: var(--primary);"></i>
+                        <div id="profileHeaderEducationList" class="profile-education-list"></div>
+                    </div>
+                </div>
                 
                 <div class="profile-badges-wrapper">
                     <span id="profileHeaderBusiness" class="profile-business-tag"><i class="fas fa-store"></i> UMKM / Bisnis Mitra</span>
@@ -872,6 +1015,38 @@
             </div>
         </div>
     </main>
+
+    <!-- MODAL EDIT POSTINGAN KOMUNITAS -->
+    <div class="modal-overlay" id="editPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-pen-to-square text-primary"></i> Edit Postingan</h3>
+                <button type="button" class="close-modal" onclick="closeEditPostModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="editPostForm" onsubmit="saveEditedPost(event)">
+                <input type="hidden" id="editPostId">
+                <div class="form-group">
+                    <label class="form-label" for="editPostTitle">Judul Postingan (Opsional)</label>
+                    <input type="text" id="editPostTitle" class="form-control" placeholder="Judul Postingan">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="editPostContent">Isi Postingan</label>
+                    <textarea id="editPostContent" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="editPostVisibility">Visibilitas Postingan</label>
+                    <select id="editPostVisibility" class="form-control">
+                        <option value="public">Publik (Dapat dilihat semua anggota)</option>
+                        <option value="private">Privat (Hanya Anda yang melihat)</option>
+                    </select>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditPostModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="saveEditPostBtn"><i class="fas fa-save"></i> Simpan Postingan</button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <div class="modal-overlay" id="editArticleModal">
         <div class="modal-content">
@@ -963,6 +1138,12 @@
                 <div class="form-group">
                     <textarea id="postContent" class="form-control" rows="4" placeholder="Jelaskan pertanyaan atau bagikan pemikiran Anda secara detail..." required></textarea>
                 </div>
+                <div class="form-group">
+                    <select id="postVisibilitySelect" class="form-control">
+                        <option value="public" selected>Visibilitas: Publik</option>
+                        <option value="private">Visibilitas: Privat</option>
+                    </select>
+                </div>
                 <div class="form-group image-upload-wrapper">
                     <input type="file" id="postImage" accept="image/*" style="display: none;" onchange="previewImage(event)">
                     <label for="postImage" class="image-upload-label"><i class="fas fa-image"></i> Tambah Foto (Opsional)</label>
@@ -1049,12 +1230,18 @@
         let postLikesTotal = 0;
         let articleLikesTotal = 0;
         let myArticlesCache = [];
+        let myPostsMap = new Map();
         let unsubUserDoc = null;
         let unsubPostsDoc = null;
         let articlePollTimer = null;
 
         let currentWaVerified = false;
         let currentSavedPhone = '';
+        let visibilityState = {
+            address: false,
+            education: false,
+            phone: false
+        };
         let waOtpSession = { uid: '', token: '', expiredAt: 0 };
         let waOtpCooldownTimer = null;
 
@@ -1070,7 +1257,7 @@
         const profileHeaderAddressPublic = document.getElementById('profileHeaderAddressPublic');
         const profileHeaderAddressText = document.getElementById('profileHeaderAddressText');
         const profileHeaderEducationPublic = document.getElementById('profileHeaderEducationPublic');
-        const profileHeaderEducationText = document.getElementById('profileHeaderEducationText');
+        const profileHeaderEducationList = document.getElementById('profileHeaderEducationList');
         const headerBio = document.getElementById('profileBioText');
         const headerBusiness = document.getElementById('profileHeaderBusiness');
         const profileBadgesContainer = document.getElementById('profileBadgesContainer');
@@ -1083,17 +1270,321 @@
         const bioCharCount = document.getElementById('bioCharCount');
         const bioMentionDropdown = document.getElementById('bioMentionDropdown');
         const inputAlamat = document.getElementById('inputAlamat');
-        const inputShowAddressPublic = document.getElementById('inputShowAddressPublic');
-        const inputPendidikan = document.getElementById('inputPendidikan');
-        const inputShowEducationPublic = document.getElementById('inputShowEducationPublic');
-        const inputShowPhonePublic = document.getElementById('inputShowPhonePublic');
-        const publicPhoneToggleLabel = document.getElementById('publicPhoneToggleLabel');
+        const educationInputsList = document.getElementById('educationInputsList');
+        const floatingDotsDropdown = document.getElementById('floatingDotsDropdown');
         const myPostsContainer = document.getElementById('myPostsContainer');
         const myArticlesContainer = document.getElementById('myArticlesContainer');
         const modal = document.getElementById('postModal');
         const form = document.getElementById('createPostForm');
         const submitBtn = document.getElementById('submitPostBtn');
         const forumCollection = collection(db, "forum_posts");
+
+        /* FORMAT NOMOR TELEPON: contoh +62 851-7713-7899 */
+        function formatPhoneDisplay(rawPhone) {
+            const str = String(rawPhone || '').trim();
+            if (!str) return '';
+            let digits = str.replace(/\D/g, '');
+            if (!digits) return str;
+
+            if (str.startsWith('0') && !str.startsWith('+')) {
+                digits = '62' + digits.slice(1);
+            }
+
+            if (digits.startsWith('62') && digits.length >= 10) {
+                const rest = digits.slice(2);
+                if (rest.length <= 4) return `+62 ${rest}`;
+                if (rest.length <= 8) return `+62 ${rest.slice(0, 3)}-${rest.slice(3)}`;
+                return `+62 ${rest.slice(0, 3)}-${rest.slice(3, 7)}-${rest.slice(7)}`;
+            }
+
+            if (digits.length > 6) {
+                const cc = digits.slice(0, digits.length - 8) || '62';
+                const body = digits.slice(-8);
+                return `+${cc} ${body.slice(0, 4)}-${body.slice(4)}`;
+            }
+
+            return str.startsWith('+') ? str : `+${digits}`;
+        }
+
+        /* PARSE & RENDER PENDIDIKAN MULTI-ITEM */
+        function normalizeEducationList(rawEducation) {
+            if (Array.isArray(rawEducation)) {
+                return rawEducation
+                    .map(item => String(item || '').trim())
+                    .filter(Boolean);
+            }
+            const str = String(rawEducation || '').trim();
+            if (!str) return [];
+            return str
+                .split(/\r?\n|\s*\|\s*|\s*;\s*/)
+                .map(s => s.trim())
+                .filter(Boolean);
+        }
+
+        window.addEducationInputRow = function(value = '') {
+            const row = document.createElement('div');
+            row.className = 'education-row';
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'form-control education-item-input';
+            input.maxLength = 160;
+            input.placeholder = 'Contoh: S1 Manajemen / SMK Negeri 1';
+            input.value = value || '';
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'remove-edu-btn';
+            removeBtn.title = 'Hapus pendidikan ini';
+            removeBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+            removeBtn.onclick = () => {
+                if (educationInputsList.children.length > 1) {
+                    row.remove();
+                } else {
+                    input.value = '';
+                }
+            };
+
+            row.appendChild(input);
+            row.appendChild(removeBtn);
+            educationInputsList.appendChild(row);
+        };
+
+        function setEducationInputs(items) {
+            educationInputsList.innerHTML = '';
+            const cleanItems = normalizeEducationList(items);
+            if (cleanItems.length === 0) {
+                window.addEducationInputRow('');
+            } else {
+                cleanItems.forEach(edu => window.addEducationInputRow(edu));
+            }
+        }
+
+        function getEducationInputsValues() {
+            return Array.from(educationInputsList.querySelectorAll('.education-item-input'))
+                .map(el => el.value.trim())
+                .filter(Boolean);
+        }
+
+        /* TITIK TIGA VISIBILITY CONTROL (PUBLIK / PRIVAT) */
+        function renderVisibilityBarUI(fieldKey, isPublic) {
+            const isPub = Boolean(isPublic);
+            if (fieldKey === 'address') {
+                const labelEl = document.getElementById('addressVisibilityLabel');
+                labelEl.className = `visibility-status-label${isPub ? ' is-public' : ''}`;
+                labelEl.innerHTML = isPub
+                    ? '<i class="fas fa-globe"></i> Tampilkan Publik'
+                    : '<i class="fas fa-lock"></i> Privat';
+            } else if (fieldKey === 'education') {
+                const labelEl = document.getElementById('educationVisibilityLabel');
+                labelEl.className = `visibility-status-label${isPub ? ' is-public' : ''}`;
+                labelEl.innerHTML = isPub
+                    ? '<i class="fas fa-globe"></i> Tampilkan Publik'
+                    : '<i class="fas fa-lock"></i> Privat';
+            } else if (fieldKey === 'phone') {
+                const barEl = document.getElementById('phoneVisibilityBar');
+                const btnEl = document.getElementById('phoneVisibilityDotsBtn');
+                const labelEl = document.getElementById('phoneVisibilityLabel');
+                const canToggle = Boolean(currentWaVerified);
+                barEl.classList.toggle('disabled', !canToggle);
+                btnEl.disabled = !canToggle;
+                const effectivePub = canToggle && isPub;
+                labelEl.className = `visibility-status-label${effectivePub ? ' is-public' : ''}`;
+                labelEl.innerHTML = effectivePub
+                    ? '<i class="fas fa-globe"></i> Tampilkan Publik'
+                    : '<i class="fas fa-lock"></i> Privat';
+            }
+        }
+
+        function hideFloatingDropdown() {
+            floatingDotsDropdown.classList.remove('open');
+            floatingDotsDropdown.innerHTML = '';
+        }
+
+        function positionFloatingDropdown(triggerEl) {
+            const rect = triggerEl.getBoundingClientRect();
+            floatingDotsDropdown.style.top = `${Math.min(window.innerHeight - 130, rect.bottom + 4)}px`;
+            floatingDotsDropdown.style.left = `${Math.max(12, Math.min(window.innerWidth - 190, rect.right - 175))}px`;
+        }
+
+        window.toggleFieldVisibilityMenu = function(event, fieldKey) {
+            event.stopPropagation();
+            if (fieldKey === 'phone' && !currentWaVerified) return;
+
+            const isAlreadyOpenForField =
+                floatingDotsDropdown.classList.contains('open') &&
+                floatingDotsDropdown.dataset.menuType === 'field-visibility' &&
+                floatingDotsDropdown.dataset.fieldKey === fieldKey;
+
+            if (isAlreadyOpenForField) {
+                hideFloatingDropdown();
+                return;
+            }
+
+            const currentVal = Boolean(visibilityState[fieldKey]);
+            floatingDotsDropdown.dataset.menuType = 'field-visibility';
+            floatingDotsDropdown.dataset.fieldKey = fieldKey;
+            floatingDotsDropdown.innerHTML = `
+                <button type="button" class="dots-dropdown-item" onclick="setFieldVisibilityOption('${fieldKey}', true)">
+                    <span class="dots-dropdown-item-left"><i class="fas fa-globe"></i> Tampilkan Publik</span>
+                    ${currentVal ? '<i class="fas fa-check text-primary"></i>' : ''}
+                </button>
+                <button type="button" class="dots-dropdown-item" onclick="setFieldVisibilityOption('${fieldKey}', false)">
+                    <span class="dots-dropdown-item-left"><i class="fas fa-lock"></i> Privat</span>
+                    ${!currentVal ? '<i class="fas fa-check text-primary"></i>' : ''}
+                </button>
+            `;
+            positionFloatingDropdown(event.currentTarget);
+            floatingDotsDropdown.classList.add('open');
+        };
+
+        window.setFieldVisibilityOption = async function(fieldKey, makePublic) {
+            hideFloatingDropdown();
+            if (!currentUid) return;
+            const targetPub = Boolean(makePublic);
+
+            if (fieldKey === 'phone' && !currentWaVerified) return;
+
+            visibilityState[fieldKey] = targetPub;
+            renderVisibilityBarUI(fieldKey, targetPub);
+
+            try {
+                if (fieldKey === 'address') {
+                    const addressVal = (inputAlamat.value || '').trim().slice(0, inputAlamat.maxLength || 180);
+                    await setDoc(doc(db, 'users', currentUid), {
+                        alamat: addressVal,
+                        showAddressPublic: targetPub,
+                        tampilkanAlamatPublik: targetPub,
+                        updatedAt: new Date()
+                    }, { merge: true });
+                    updateAddressAndEducationUI(addressVal, targetPub, getEducationInputsValues(), visibilityState.education);
+                    window.showToast(targetPub ? 'Alamat diatur menjadi Publik.' : 'Alamat diatur menjadi Privat.');
+                } else if (fieldKey === 'education') {
+                    const eduList = getEducationInputsValues();
+                    await setDoc(doc(db, 'users', currentUid), {
+                        pendidikan: eduList,
+                        showEducationPublic: targetPub,
+                        tampilkanPendidikanPublik: targetPub,
+                        updatedAt: new Date()
+                    }, { merge: true });
+                    updateAddressAndEducationUI(inputAlamat.value, visibilityState.address, eduList, targetPub);
+                    window.showToast(targetPub ? 'Pendidikan diatur menjadi Publik.' : 'Pendidikan diatur menjadi Privat.');
+                } else if (fieldKey === 'phone') {
+                    await setDoc(doc(db, 'users', currentUid), {
+                        showPhonePublic: targetPub,
+                        tampilkanTeleponPublik: targetPub,
+                        updatedAt: new Date()
+                    }, { merge: true });
+                    updateWaVerificationUI(currentWaVerified, currentSavedPhone, targetPub);
+                    window.showToast(targetPub ? 'Nomor telepon diatur menjadi Publik.' : 'Nomor telepon diatur menjadi Privat.');
+                }
+            } catch (_) {
+                window.showToast('Gagal menyimpan pengaturan visibilitas.', 'error');
+            }
+        };
+
+        /* TITIK TIGA MENU PADA KARTU POSTINGAN KOMUNITAS */
+        window.togglePostCardMenu = function(event, postId) {
+            event.stopPropagation();
+            const postData = myPostsMap.get(postId);
+            if (!postData) return;
+
+            const isAlreadyOpen =
+                floatingDotsDropdown.classList.contains('open') &&
+                floatingDotsDropdown.dataset.menuType === 'post-card' &&
+                floatingDotsDropdown.dataset.postId === postId;
+
+            if (isAlreadyOpen) {
+                hideFloatingDropdown();
+                return;
+            }
+
+            const isCurrentlyPrivate = postData.isPrivate === true;
+            floatingDotsDropdown.dataset.menuType = 'post-card';
+            floatingDotsDropdown.dataset.postId = postId;
+            floatingDotsDropdown.innerHTML = `
+                <button type="button" class="dots-dropdown-item" onclick="openEditPostModal('${postId}')">
+                    <span class="dots-dropdown-item-left"><i class="fas fa-pen"></i> Edit Postingan</span>
+                </button>
+                <button type="button" class="dots-dropdown-item" onclick="togglePostPrivacyQuick('${postId}', ${!isCurrentlyPrivate})">
+                    <span class="dots-dropdown-item-left">
+                        <i class="fas ${isCurrentlyPrivate ? 'fa-globe' : 'fa-lock'}"></i>
+                        ${isCurrentlyPrivate ? 'Jadikan Publik' : 'Jadikan Privat'}
+                    </span>
+                </button>
+                <button type="button" class="dots-dropdown-item danger" onclick="deletePost('${postId}')">
+                    <span class="dots-dropdown-item-left"><i class="fas fa-trash-alt"></i> Hapus Postingan</span>
+                </button>
+            `;
+            positionFloatingDropdown(event.currentTarget);
+            floatingDotsDropdown.classList.add('open');
+        };
+
+        window.togglePostPrivacyQuick = async function(postId, makePrivate) {
+            hideFloatingDropdown();
+            if (!currentUid) return;
+            try {
+                await updateDoc(doc(db, 'forum_posts', postId), {
+                    isPrivate: Boolean(makePrivate),
+                    updatedAt: serverTimestamp()
+                });
+                window.showToast(makePrivate ? 'Postingan diubah menjadi Privat.' : 'Postingan diubah menjadi Publik.');
+            } catch (_) {
+                window.showToast('Gagal mengubah visibilitas postingan.', 'error');
+            }
+        };
+
+        window.openEditPostModal = function(postId) {
+            hideFloatingDropdown();
+            const postData = myPostsMap.get(postId);
+            if (!postData) return;
+            document.getElementById('editPostId').value = postId;
+            document.getElementById('editPostTitle').value = postData.judul || '';
+            document.getElementById('editPostContent').value = postData.isi || '';
+            document.getElementById('editPostVisibility').value = postData.isPrivate === true ? 'private' : 'public';
+            document.getElementById('editPostModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeEditPostModal = function() {
+            document.getElementById('editPostModal').classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        window.saveEditedPost = async function(e) {
+            e.preventDefault();
+            if (!currentUid) return;
+            const postId = document.getElementById('editPostId').value;
+            const newTitle = document.getElementById('editPostTitle').value.trim();
+            const newContent = document.getElementById('editPostContent').value.trim();
+            const isPrivate = document.getElementById('editPostVisibility').value === 'private';
+            if (!newContent) return;
+
+            const btn = document.getElementById('saveEditPostBtn');
+            btn.disabled = true;
+            btn.innerHTML = 'Menyimpan...';
+            try {
+                await updateDoc(doc(db, 'forum_posts', postId), {
+                    judul: newTitle,
+                    isi: newContent,
+                    isPrivate,
+                    updatedAt: serverTimestamp()
+                });
+                closeEditPostModal();
+                window.showToast('Postingan berhasil diperbarui!');
+            } catch (_) {
+                window.showToast('Gagal menyimpan perubahan postingan.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> Simpan Postingan';
+            }
+        };
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.dots-trigger-btn') && !e.target.closest('#floatingDotsDropdown')) {
+                hideFloatingDropdown();
+            }
+        });
 
         function readSessionCache(key, allowStale = false) {
             try {
@@ -1144,7 +1635,7 @@
             }
         }
 
-        function updateAddressAndEducationUI(addressText, showAddressPublic, educationText, showEducationPublic) {
+        function updateAddressAndEducationUI(addressText, showAddressPublic, educationRaw, showEducationPublic) {
             const cleanAddress = String(addressText || '').trim();
             const isAddrPublic = Boolean(showAddressPublic);
             if (cleanAddress && isAddrPublic) {
@@ -1155,13 +1646,15 @@
                 profileHeaderAddressPublic.hidden = true;
             }
 
-            const cleanEducation = String(educationText || '').trim();
+            const eduItems = normalizeEducationList(educationRaw);
             const isEduPublic = Boolean(showEducationPublic);
-            if (cleanEducation && isEduPublic) {
-                profileHeaderEducationText.textContent = cleanEducation;
+            if (eduItems.length > 0 && isEduPublic) {
+                profileHeaderEducationList.innerHTML = eduItems
+                    .map(item => `<span>${escapeHtml(item)}</span>`)
+                    .join('');
                 profileHeaderEducationPublic.hidden = false;
             } else {
-                profileHeaderEducationText.textContent = '';
+                profileHeaderEducationList.innerHTML = '';
                 profileHeaderEducationPublic.hidden = true;
             }
         }
@@ -1233,60 +1726,6 @@
             inputBio.setSelectionRange(before.length, before.length);
             updateBioCounter();
         };
-
-        inputShowAddressPublic.addEventListener('change', async () => {
-            if (!currentUid) return;
-            const checked = Boolean(inputShowAddressPublic.checked);
-            const addressVal = (inputAlamat.value || '').trim().slice(0, inputAlamat.maxLength || 180);
-            try {
-                await setDoc(doc(db, 'users', currentUid), {
-                    alamat: addressVal,
-                    showAddressPublic: checked,
-                    tampilkanAlamatPublik: checked,
-                    updatedAt: new Date()
-                }, { merge: true });
-                updateAddressAndEducationUI(addressVal, checked, inputPendidikan.value, inputShowEducationPublic.checked);
-                window.showToast(checked ? 'Alamat kini ditampilkan di profil publik.' : 'Alamat disembunyikan dari profil publik.');
-            } catch (_) {
-                inputShowAddressPublic.checked = !checked;
-                window.showToast('Gagal memperbarui pengaturan visibilitas alamat.', 'error');
-            }
-        });
-
-        inputShowEducationPublic.addEventListener('change', async () => {
-            if (!currentUid) return;
-            const checked = Boolean(inputShowEducationPublic.checked);
-            const educationVal = (inputPendidikan.value || '').trim().slice(0, inputPendidikan.maxLength || 160);
-            try {
-                await setDoc(doc(db, 'users', currentUid), {
-                    pendidikan: educationVal,
-                    showEducationPublic: checked,
-                    tampilkanPendidikanPublik: checked,
-                    updatedAt: new Date()
-                }, { merge: true });
-                updateAddressAndEducationUI(inputAlamat.value, inputShowAddressPublic.checked, educationVal, checked);
-                window.showToast(checked ? 'Pendidikan kini ditampilkan di profil publik.' : 'Pendidikan disembunyikan dari profil publik.');
-            } catch (_) {
-                inputShowEducationPublic.checked = !checked;
-                window.showToast('Gagal memperbarui pengaturan visibilitas pendidikan.', 'error');
-            }
-        });
-
-        inputShowPhonePublic.addEventListener('change', async () => {
-            if (!currentUid || !currentWaVerified) return;
-            const checked = Boolean(inputShowPhonePublic.checked);
-            try {
-                await setDoc(doc(db, 'users', currentUid), {
-                    showPhonePublic: checked,
-                    tampilkanTeleponPublik: checked,
-                    updatedAt: new Date()
-                }, { merge: true });
-                window.showToast(checked ? 'Nomor telepon kini ditampilkan di profil publik.' : 'Nomor telepon disembunyikan dari profil publik.');
-            } catch (_) {
-                inputShowPhonePublic.checked = !checked;
-                window.showToast('Gagal memperbarui pengaturan visibilitas nomor.', 'error');
-            }
-        });
 
         function applyAvatarWithGoogleFallback(uid, googleUrl) {
             const customUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`;
@@ -1585,11 +2024,10 @@
 
         function updateWaVerificationUI(isVerified, phoneDisplay, showPhonePublic = false) {
             currentWaVerified = Boolean(isVerified);
-            currentSavedPhone = phoneDisplay || '';
+            currentSavedPhone = phoneDisplay ? formatPhoneDisplay(phoneDisplay) : '';
+            visibilityState.phone = currentWaVerified && Boolean(showPhonePublic);
 
-            inputShowPhonePublic.disabled = !currentWaVerified;
-            inputShowPhonePublic.checked = currentWaVerified && Boolean(showPhonePublic);
-            publicPhoneToggleLabel.classList.toggle('disabled', !currentWaVerified);
+            renderVisibilityBarUI('phone', visibilityState.phone);
 
             if (currentWaVerified) {
                 profileVerifyWaBtn.hidden = true;
@@ -1598,7 +2036,7 @@
                 sidebarVerifyWaBtn.className = 'btn btn-secondary';
                 sidebarVerifyWaBtn.innerHTML = '<i class="fas fa-pen"></i> Ubah';
 
-                if (currentSavedPhone && showPhonePublic) {
+                if (currentSavedPhone && visibilityState.phone) {
                     const telClean = currentSavedPhone.replace(/[^\d+]/g, '');
                     profileHeaderPhoneLink.textContent = currentSavedPhone;
                     profileHeaderPhoneLink.href = `tel:${telClean}`;
@@ -1681,15 +2119,16 @@
                 const data = await res.json();
                 if (data.status) {
                     const localNum = sanitizeLocalPhone(waModalPhoneInput.value, waModalCodeSelect.value);
-                    const formattedWithPlus = `${waModalCodeSelect.value}${localNum}`;
+                    const rawWithPlus = `${waModalCodeSelect.value}${localNum}`;
+                    const prettyPhone = formatPhoneDisplay(rawWithPlus);
                     await setDoc(doc(db, 'users', currentUid), {
-                        noTelepon: formattedWithPlus,
-                        noWa: formattedWithPlus.replace(/\D/g, ''),
+                        noTelepon: prettyPhone,
+                        noWa: rawWithPlus.replace(/\D/g, ''),
                         waVerified: true,
                         phoneVerified: true,
                         isPhoneVerified: true
                     }, { merge: true });
-                    updateWaVerificationUI(true, formattedWithPlus, inputShowPhonePublic.checked);
+                    updateWaVerificationUI(true, prettyPhone, visibilityState.phone);
                     window.showToast('Nomor WhatsApp berhasil diverifikasi!');
                     closeWaVerifyModal();
                 } else {
@@ -1706,6 +2145,7 @@
             document.getElementById('sidebarDrawer').classList.add('active');
         };
         window.closeSidebar = function() {
+            hideFloatingDropdown();
             bioMentionDropdown.classList.remove('active');
             document.getElementById('sidebarOverlay').classList.remove('active');
             document.getElementById('sidebarDrawer').classList.remove('active');
@@ -1778,10 +2218,10 @@
             const fullName = `${depan} ${belakang}`.trim();
             const bioVal = (inputBio.value || '').trim().slice(0, inputBio.maxLength || 240);
             const addressVal = (inputAlamat.value || '').trim().slice(0, inputAlamat.maxLength || 180);
-            const showAddress = Boolean(inputShowAddressPublic.checked);
-            const educationVal = (inputPendidikan.value || '').trim().slice(0, inputPendidikan.maxLength || 160);
-            const showEducation = Boolean(inputShowEducationPublic.checked);
-            const showPhone = currentWaVerified && Boolean(inputShowPhonePublic.checked);
+            const showAddress = Boolean(visibilityState.address);
+            const educationList = getEducationInputsValues();
+            const showEducation = Boolean(visibilityState.education);
+            const showPhone = currentWaVerified && Boolean(visibilityState.phone);
             try {
                 await setDoc(doc(db, 'users', currentUid), {
                     namaDepan: depan,
@@ -1791,7 +2231,7 @@
                     alamat: addressVal,
                     showAddressPublic: showAddress,
                     tampilkanAlamatPublik: showAddress,
-                    pendidikan: educationVal,
+                    pendidikan: educationList,
                     showEducationPublic: showEducation,
                     tampilkanPendidikanPublik: showEducation,
                     showPhonePublic: showPhone,
@@ -1801,14 +2241,14 @@
                 if (currentUser) await updateProfile(currentUser, { displayName: fullName }).catch(() => {});
                 headerName.innerText = fullName;
                 renderProfileBio(bioVal);
-                updateAddressAndEducationUI(addressVal, showAddress, educationVal, showEducation);
+                updateAddressAndEducationUI(addressVal, showAddress, educationList, showEducation);
                 updateWaVerificationUI(currentWaVerified, currentSavedPhone, showPhone);
                 if (currentUserData) {
                     currentUserData.nama = fullName;
                     currentUserData.bio = bioVal;
                     currentUserData.alamat = addressVal;
                     currentUserData.showAddressPublic = showAddress;
-                    currentUserData.pendidikan = educationVal;
+                    currentUserData.pendidikan = educationList;
                     currentUserData.showEducationPublic = showEducation;
                     syncProfileToBlogServer(currentUserData);
                 }
@@ -1839,6 +2279,7 @@
             if (!currentUid) return;
             const title = document.getElementById('postTitle').value.trim();
             const content = document.getElementById('postContent').value.trim();
+            const isPrivatePost = document.getElementById('postVisibilitySelect').value === 'private';
             if (!content) return;
             submitBtn.disabled = true;
             try {
@@ -1856,7 +2297,7 @@
                     penulis: headerName.innerText || 'Mitra Sitenexs',
                     isVerified: Boolean(currentUserData?.isVerified),
                     judul: title, isi: content, imageUrl, likes: [], comments: [],
-                    isPrivate: false, commentsDisabled: false, hideStats: false, createdAt: serverTimestamp()
+                    isPrivate: isPrivatePost, commentsDisabled: false, hideStats: false, createdAt: serverTimestamp()
                 });
                 form.reset(); removeImage(); closeModal();
                 window.showToast('Postingan baru berhasil diposting!');
@@ -1936,7 +2377,7 @@
                 const bioVal = String(data.bio || data.deskripsi || data.tentang || data.keterangan || '').trim();
                 const addressVal = String(data.alamat || data.address || '').trim();
                 const showAddressPublic = Boolean(data.showAddressPublic || data.tampilkanAlamatPublik || data.isAddressPublic || data.alamatPublik);
-                const educationVal = String(data.pendidikan || data.education || '').trim();
+                const educationList = normalizeEducationList(data.pendidikan || data.education || '');
                 const showEducationPublic = Boolean(data.showEducationPublic || data.tampilkanPendidikanPublik || data.isEducationPublic || data.pendidikanPublik);
                 const bisnisNama = (data.bisnis && typeof data.bisnis === 'object') ? (data.bisnis.nama || '') : (data.bisnisNama || '');
                 const bisnisLabel = bisnisNama || 'UMKM / Bisnis Mitra';
@@ -1952,6 +2393,10 @@
                     applyAvatarWithGoogleFallback(uid, googlePhotoUrl);
                 }
 
+                visibilityState.address = showAddressPublic;
+                visibilityState.education = showEducationPublic;
+                visibilityState.phone = isWaVerified && showPhonePublic;
+
                 inputNamaDepan.value = depan;
                 inputNamaBelakang.value = belakang;
                 if (document.activeElement !== inputBio) {
@@ -1961,19 +2406,20 @@
                 if (document.activeElement !== inputAlamat) {
                     inputAlamat.value = addressVal;
                 }
-                inputShowAddressPublic.checked = showAddressPublic;
-                if (document.activeElement !== inputPendidikan) {
-                    inputPendidikan.value = educationVal;
+                if (!educationInputsList.contains(document.activeElement)) {
+                    setEducationInputs(educationList);
                 }
-                inputShowEducationPublic.checked = showEducationPublic;
+
+                renderVisibilityBarUI('address', visibilityState.address);
+                renderVisibilityBarUI('education', visibilityState.education);
 
                 headerName.innerText = namaLengkap;
                 headerEmail.innerText = data.email || fallbackUser?.email || '';
                 renderProfileBio(bioVal);
-                updateAddressAndEducationUI(addressVal, showAddressPublic, educationVal, showEducationPublic);
+                updateAddressAndEducationUI(addressVal, showAddressPublic, educationList, showEducationPublic);
                 headerBusiness.innerHTML = `<i class="fas fa-store"></i> ${escapeHtml(bisnisLabel)}`;
                 applyPackageTheme(pkgRaw);
-                updateWaVerificationUI(isWaVerified, data.noTelepon || (data.noWa ? `+${data.noWa}` : ''), showPhonePublic);
+                updateWaVerificationUI(isWaVerified, data.noTelepon || data.telepon || data.phoneNumber || data.phone || (data.noWa ? `+${data.noWa}` : ''), showPhonePublic);
 
                 const prevVerified = currentUserData?.isVerified;
                 const prevPro = currentUserData?.isPro;
@@ -1984,7 +2430,7 @@
                     bio: bioVal,
                     alamat: addressVal,
                     showAddressPublic,
-                    pendidikan: educationVal,
+                    pendidikan: educationList,
                     showEducationPublic,
                     bisnisNama,
                     isVerified,
@@ -2066,10 +2512,15 @@
                                     </div>
                                     <div class="author-time-wrapper">
                                         <span>${timeAgo(dateObj)}</span>
-                                        ${isPrivate ? '<span style="color:#d97706;"><i class="fas fa-lock"></i> Privat</span>' : ''}
+                                        ${isPrivate
+                                            ? '<span style="color:#d97706; font-weight:600;"><i class="fas fa-lock"></i> Privat</span>'
+                                            : '<span style="color:var(--primary-dark); font-weight:600;"><i class="fas fa-globe"></i> Publik</span>'}
                                     </div>
                                 </div>
                             </div>
+                            <button type="button" class="dots-trigger-btn" title="Opsi postingan" onclick="togglePostCardMenu(event, '${postId}')">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
                         </div>
                         ${data.judul ? `<h2 class="post-title">${escapeHtml(data.judul)}</h2>` : ''}
                         <p class="post-content">${escapeHtml(data.isi || '')}</p>
@@ -2104,8 +2555,10 @@
                 statPostCount.innerText = String(snapshot.size);
                 let likesSum = 0;
                 const list = [];
+                myPostsMap.clear();
                 snapshot.forEach(dSnap => {
                     const d = dSnap.data();
+                    myPostsMap.set(dSnap.id, d);
                     list.push({ id: dSnap.id, data: d });
                     if (Array.isArray(d.likes)) likesSum += d.likes.length;
                 });
@@ -2178,6 +2631,7 @@
         };
 
         window.deletePost = async function(postId) {
+            hideFloatingDropdown();
             if (!confirm('Hapus postingan ini?')) return;
             await deleteDoc(doc(db, 'forum_posts', postId));
             window.showToast('Postingan dihapus.');
