@@ -388,375 +388,389 @@
         </section>
     </main>
 
-    <script type="module">
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
-        import {
-            browserLocalPersistence,
-            browserSessionPersistence,
-            getAuth,
-            setPersistence,
-            signInWithEmailAndPassword,
-            sendPasswordResetEmail,
-            GoogleAuthProvider,
-            signInWithPopup,
-            signOut,
-            deleteUser
-        } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
+   <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
+    import {
+        browserLocalPersistence,
+        browserSessionPersistence,
+        getAuth,
+        setPersistence,
+        signInWithEmailAndPassword,
+        sendPasswordResetEmail,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut
+    } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
 
-        import {
-            getFirestore,
-            doc,
-            getDoc,
-            collection,
-            query,
-            where,
-            getDocs,
-            limit
-        } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
+    import {
+        getFirestore,
+        doc,
+        getDoc,
+        setDoc,
+        serverTimestamp,
+        collection,
+        query,
+        where,
+        getDocs,
+        limit
+    } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
-        const firebaseConfig = {
-            apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
-            authDomain: 'sitenexs-62919.firebaseapp.com',
-            projectId: 'sitenexs-62919',
-            storageBucket: 'sitenexs-62919.firebasestorage.app',
-            messagingSenderId: '1060348110644',
-            appId: '1:1060348110644:web:e45af14d5f26a9cf8e6761',
-            measurementId: 'G-C7YL0Q7YRQ'
-        };
+    const firebaseConfig = {
+        apiKey: 'AIzaSyDuN4zlRaSnmcUSuXE_E84IE7d3Mz8E-N4',
+        authDomain: 'sitenexs-62919.firebaseapp.com',
+        projectId: 'sitenexs-62919',
+        storageBucket: 'sitenexs-62919.firebasestorage.app',
+        messagingSenderId: '1060348110644',
+        appId: '1:1060348110644:web:e45af14d5f26a9cf8e6761',
+        measurementId: 'G-C7YL0Q7YRQ'
+    };
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
-        const form = document.getElementById('login-form');
-        const message = document.getElementById('auth-message');
-        const submitButton = document.getElementById('submitBtn');
-        const btnText = document.getElementById('btnText');
-        const loginIdentifierInput = document.getElementById('loginIdentifier');
+    // Atur persistence di awal agar tidak memblokir popup Google
+    setPersistence(auth, browserLocalPersistence).catch((err) => {
+        console.warn('Gagal mengatur persistence awal:', err);
+    });
 
-        const googleBtn = document.getElementById('googleBtn');
-        const googleBtnText = document.getElementById('googleBtnText');
-        const googleProvider = new GoogleAuthProvider();
+    const form = document.getElementById('login-form');
+    const message = document.getElementById('auth-message');
+    const submitButton = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const loginIdentifierInput = document.getElementById('loginIdentifier');
 
-        const defaultHomeUrl = 'https://account.sitenexs.com/profile';
-        const SESSION_LOGIN_ENDPOINT = 'https://account.sitenexs.com/api/session/login';
-        const SESSION_LOGOUT_ENDPOINT = 'https://account.sitenexs.com/api/session/logout';
+    const googleBtn = document.getElementById('googleBtn');
+    const googleBtnText = document.getElementById('googleBtnText');
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-        async function saveCloudflareSession(user, rememberMe = true) {
-            const idToken = await user.getIdToken(true);
-            const res = await fetch(SESSION_LOGIN_ENDPOINT, {
+    const defaultHomeUrl = 'https://account.sitenexs.com/profile';
+    const SESSION_LOGIN_ENDPOINT = 'https://account.sitenexs.com/api/session/login';
+    const SESSION_LOGOUT_ENDPOINT = 'https://account.sitenexs.com/api/session/logout';
+
+    async function saveCloudflareSession(user, rememberMe = true) {
+        const idToken = await user.getIdToken(true);
+        const res = await fetch(SESSION_LOGIN_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ idToken, rememberMe })
+        });
+        if (!res.ok) {
+            const errData = await res.json().catch(() => null);
+            const errText = errData?.error
+                ? `${errData.error}${errData.detail ? ` (${errData.detail})` : ''}`
+                : `HTTP ${res.status}`;
+            throw new Error(`Gagal menyimpan sesi login ke Cloudflare: ${errText}`);
+        }
+    }
+
+    async function destroyCloudflareSession() {
+        try {
+            await fetch(SESSION_LOGOUT_ENDPOINT, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                credentials: 'include',
-                body: JSON.stringify({ idToken, rememberMe })
+                credentials: 'include'
             });
-            if (!res.ok) {
-                const errData = await res.json().catch(() => null);
-                const errText = errData?.error
-                    ? `${errData.error}${errData.detail ? ` (${errData.detail})` : ''}`
-                    : `HTTP ${res.status}`;
-                throw new Error(`Gagal menyimpan sesi login ke Cloudflare: ${errText}`);
-            }
+        } catch (_) {}
+    }
+
+    function isSafeSitenexsUrl(rawUrl) {
+        if (!rawUrl) return false;
+        const candidate = String(rawUrl).trim();
+        if (!candidate) return false;
+
+        if (candidate.startsWith('/') && !candidate.startsWith('//')) {
+            return true;
         }
 
-        async function destroyCloudflareSession() {
-            try {
-                await fetch(SESSION_LOGOUT_ENDPOINT, {
-                    method: 'POST',
-                    credentials: 'include'
-                });
-            } catch (_) {}
-        }
-
-        function isSafeSitenexsUrl(rawUrl) {
-            if (!rawUrl) return false;
-            const candidate = String(rawUrl).trim();
-            if (!candidate) return false;
-
-            if (candidate.startsWith('/') && !candidate.startsWith('//')) {
-                return true;
-            }
-
-            try {
-                const parsed = new URL(candidate, window.location.origin);
-                if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-                    return false;
-                }
-                const host = parsed.hostname.toLowerCase();
-                return host === 'sitenexs.com' || host.endsWith('.sitenexs.com');
-            } catch {
+        try {
+            const parsed = new URL(candidate, window.location.origin);
+            if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
                 return false;
             }
+            const host = parsed.hostname.toLowerCase();
+            return host === 'sitenexs.com' || host.endsWith('.sitenexs.com');
+        } catch {
+            return false;
         }
+    }
 
-        function getTargetRedirectUrl() {
-            const params = new URLSearchParams(window.location.search);
-            const paramKeys = ['redirect', 'redirect_to', 'next', 'returnUrl', 'return_url', 'callback', 'target'];
+    function getTargetRedirectUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const paramKeys = ['redirect', 'redirect_to', 'next', 'returnUrl', 'return_url', 'callback', 'target'];
 
-            for (const key of paramKeys) {
-                const val = params.get(key);
-                if (val && isSafeSitenexsUrl(val)) {
-                    return new URL(val, window.location.origin).toString();
-                }
+        for (const key of paramKeys) {
+            const val = params.get(key);
+            if (val && isSafeSitenexsUrl(val)) {
+                return new URL(val, window.location.origin).toString();
             }
-
-            if (document.referrer && isSafeSitenexsUrl(document.referrer)) {
-                try {
-                    const refUrl = new URL(document.referrer);
-                    const path = refUrl.pathname.toLowerCase();
-                    if (!path.includes('/sign-in') && !path.includes('/login') && !path.includes('/register')) {
-                        return refUrl.toString();
-                    }
-                } catch {}
-            }
-
-            return defaultHomeUrl;
         }
 
-        const initialParams = new URLSearchParams(window.location.search);
-        if (initialParams.get('logout') === 'true') {
-            destroyCloudflareSession();
-            signOut(auth).catch(() => {});
-        }
-
-        const initialTarget = getTargetRedirectUrl();
-        const backLinkEl = document.getElementById('backLink');
-        if (backLinkEl) {
-            backLinkEl.href = initialTarget;
-        }
-
-        const registerLinkEl = document.getElementById('registerLink');
-        if (registerLinkEl && initialTarget !== defaultHomeUrl) {
-            registerLinkEl.href = `https://account.sitenexs.com/register/?redirect=${encodeURIComponent(initialTarget)}`;
-        }
-
-        const togglePassword = document.getElementById('togglePassword');
-        const passwordInput = document.getElementById('password');
-
-        togglePassword.addEventListener('click', function () {
-            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            passwordInput.setAttribute('type', type);
-            this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
-        });
-
-        window.addEventListener('pageshow', () => {
-            googleBtn.disabled = false;
-            googleBtnText.textContent = 'Lanjutkan dengan Google';
-            submitButton.disabled = false;
-            btnText.textContent = 'Masuk';
-        });
-
-        async function getUserData(user) {
+        if (document.referrer && isSafeSitenexsUrl(document.referrer)) {
             try {
-                const userRef = doc(db, 'users', user.uid);
-                const userSnap = await getDoc(userRef);
-                return userSnap.exists() ? userSnap.data() : null;
-            } catch (err) {
-                console.error("Gagal memeriksa data user:", err);
-                return null;
-            }
+                const refUrl = new URL(document.referrer);
+                const path = refUrl.pathname.toLowerCase();
+                if (!path.includes('/sign-in') && !path.includes('/login') && !path.includes('/register')) {
+                    return refUrl.toString();
+                }
+            } catch {}
         }
 
-        async function resolveEmailFromIdentifier(rawInput) {
-            const trimmed = rawInput.trim();
-            if (!trimmed) return null;
+        return defaultHomeUrl;
+    }
 
-            if (trimmed.includes('@') && !trimmed.startsWith('@')) {
-                return trimmed;
-            }
+    const initialParams = new URLSearchParams(window.location.search);
+    if (initialParams.get('logout') === 'true') {
+        destroyCloudflareSession();
+        signOut(auth).catch(() => {});
+    }
 
-            const usersRef = collection(db, 'users');
-            const cleanUsername = trimmed.replace(/^@/, '').toLowerCase();
-            const digitsOnly = trimmed.replace(/\D/g, '');
+    const initialTarget = getTargetRedirectUrl();
+    const backLinkEl = document.getElementById('backLink');
+    if (backLinkEl) {
+        backLinkEl.href = initialTarget;
+    }
 
-            if (digitsOnly.length >= 7 && /^[\d+\s()-]+$/.test(trimmed)) {
-                const normalized62 = digitsOnly.startsWith('0')
-                    ? '62' + digitsOnly.slice(1)
-                    : (digitsOnly.startsWith('8') ? '62' + digitsOnly : digitsOnly);
-                const localZero = normalized62.startsWith('62')
-                    ? '0' + normalized62.slice(2)
-                    : digitsOnly;
+    const registerLinkEl = document.getElementById('registerLink');
+    if (registerLinkEl && initialTarget !== defaultHomeUrl) {
+        registerLinkEl.href = `https://account.sitenexs.com/register/?redirect=${encodeURIComponent(initialTarget)}`;
+    }
 
-                const phoneCandidates = [...new Set([
-                    normalized62,
-                    `+${normalized62}`,
-                    localZero,
-                    digitsOnly,
-                    trimmed
-                ])];
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
 
-                for (const field of ['noWa', 'noTelepon']) {
-                    const qPhone = query(usersRef, where(field, 'in', phoneCandidates.slice(0, 10)), limit(1));
-                    const snap = await getDocs(qPhone);
-                    if (!snap.empty && snap.docs[0].data().email) {
-                        return snap.docs[0].data().email;
-                    }
-                }
-            }
+    togglePassword.addEventListener('click', function () {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+    });
 
-            const usernameCandidates = [...new Set([
-                trimmed,
-                trimmed.toLowerCase(),
-                cleanUsername,
-                `@${cleanUsername}`
+    window.addEventListener('pageshow', () => {
+        googleBtn.disabled = false;
+        googleBtnText.textContent = 'Lanjutkan dengan Google';
+        submitButton.disabled = false;
+        btnText.textContent = 'Masuk';
+    });
+
+    // Pastikan dokumen user tersedia di Firestore; jika belum ada, buat otomatis
+    async function ensureGoogleUserDocument(user) {
+        const userRef = doc(db, 'users', user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+            const newProfile = {
+                uid: user.uid,
+                email: user.email || '',
+                nama: user.displayName || '',
+                foto: user.photoURL || '',
+                provider: 'google',
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            };
+            await setDoc(userRef, newProfile, { merge: true });
+            return newProfile;
+        }
+
+        return userSnap.data();
+    }
+
+    async function getUserData(user) {
+        const userRef = doc(db, 'users', user.uid);
+        const userSnap = await getDoc(userRef);
+        return userSnap.exists() ? userSnap.data() : null;
+    }
+
+    async function resolveEmailFromIdentifier(rawInput) {
+        const trimmed = rawInput.trim();
+        if (!trimmed) return null;
+
+        if (trimmed.includes('@') && !trimmed.startsWith('@')) {
+            return trimmed;
+        }
+
+        const usersRef = collection(db, 'users');
+        const cleanUsername = trimmed.replace(/^@/, '').toLowerCase();
+        const digitsOnly = trimmed.replace(/\D/g, '');
+
+        if (digitsOnly.length >= 7 && /^[\d+\s()-]+$/.test(trimmed)) {
+            const normalized62 = digitsOnly.startsWith('0')
+                ? '62' + digitsOnly.slice(1)
+                : (digitsOnly.startsWith('8') ? '62' + digitsOnly : digitsOnly);
+            const localZero = normalized62.startsWith('62')
+                ? '0' + normalized62.slice(2)
+                : digitsOnly;
+
+            const phoneCandidates = [...new Set([
+                normalized62,
+                `+${normalized62}`,
+                localZero,
+                digitsOnly,
+                trimmed
             ])];
 
-            for (const field of ['username', 'waUsername']) {
-                const qUser = query(usersRef, where(field, 'in', usernameCandidates), limit(1));
-                const snap = await getDocs(qUser);
+            for (const field of ['noWa', 'noTelepon']) {
+                const qPhone = query(usersRef, where(field, 'in', phoneCandidates.slice(0, 10)), limit(1));
+                const snap = await getDocs(qPhone);
                 if (!snap.empty && snap.docs[0].data().email) {
                     return snap.docs[0].data().email;
                 }
             }
-
-            return null;
         }
 
-        function showMessage(msg, type = 'error') {
-            message.textContent = msg;
-            message.className = type;
+        const usernameCandidates = [...new Set([
+            trimmed,
+            trimmed.toLowerCase(),
+            cleanUsername,
+            `@${cleanUsername}`
+        ])];
+
+        for (const field of ['username', 'waUsername']) {
+            const qUser = query(usersRef, where(field, 'in', usernameCandidates), limit(1));
+            const snap = await getDocs(qUser);
+            if (!snap.empty && snap.docs[0].data().email) {
+                return snap.docs[0].data().email;
+            }
         }
 
-        async function handlePostAuthRedirect(user, rememberMe = true) {
-            await saveCloudflareSession(user, rememberMe);
-            window.location.assign(getTargetRedirectUrl());
-        }
+        return null;
+    }
 
-        form.addEventListener('submit', async (event) => {
-            event.preventDefault();
-            message.className = '';
-            message.textContent = '';
-            submitButton.disabled = true;
-            btnText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+    function showMessage(msg, type = 'error') {
+        message.textContent = msg;
+        message.className = type;
+    }
 
-            try {
-                const rememberMe = document.getElementById('rememberMe').checked;
-                const persistence = rememberMe
-                    ? browserLocalPersistence
-                    : browserSessionPersistence;
+    async function handlePostAuthRedirect(user, rememberMe = true) {
+        await saveCloudflareSession(user, rememberMe);
+        window.location.assign(getTargetRedirectUrl());
+    }
 
-                await setPersistence(auth, persistence);
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        message.className = '';
+        message.textContent = '';
+        submitButton.disabled = true;
+        btnText.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
 
-                const resolvedEmail = await resolveEmailFromIdentifier(loginIdentifierInput.value);
-                if (!resolvedEmail) {
-                    showMessage('Akun dengan email, nomor WA, atau username tersebut tidak ditemukan.', 'error');
-                    submitButton.disabled = false;
-                    btnText.textContent = 'Masuk';
-                    return;
-                }
+        try {
+            const rememberMe = document.getElementById('rememberMe').checked;
+            const persistence = rememberMe
+                ? browserLocalPersistence
+                : browserSessionPersistence;
 
-                const userCredential = await signInWithEmailAndPassword(
-                    auth,
-                    resolvedEmail,
-                    document.getElementById('password').value
-                );
+            await setPersistence(auth, persistence);
 
-                const user = userCredential.user;
-                const userData = await getUserData(user);
-
-                if (!userData) {
-                    await destroyCloudflareSession();
-                    await signOut(auth);
-                    showMessage('Anda belum mempunyai akun, silahkan mendaftar dulu', 'error');
-                    setTimeout(() => {
-                        const targetAfterReg = getTargetRedirectUrl();
-                        window.location.assign(
-                            `https://account.sitenexs.com/register/?email=${encodeURIComponent(user.email)}&redirect=${encodeURIComponent(targetAfterReg)}`
-                        );
-                    }, 1200);
-                    return;
-                }
-
-                await handlePostAuthRedirect(user, rememberMe);
-
-            } catch (error) {
-                const messages = {
-                    'auth/invalid-credential': 'Email / Username WA atau password salah.',
-                    'auth/invalid-email': 'Format email atau akun tidak valid.',
-                    'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.',
-                    'auth/network-request-failed': 'Koneksi bermasalah. Periksa internet Anda.'
-                };
-                showMessage(messages[error.code] || error.message || 'Terjadi kesalahan saat masuk.', 'error');
-
+            const resolvedEmail = await resolveEmailFromIdentifier(loginIdentifierInput.value);
+            if (!resolvedEmail) {
+                showMessage('Akun dengan email, nomor WA, atau username tersebut tidak ditemukan.', 'error');
                 submitButton.disabled = false;
                 btnText.textContent = 'Masuk';
-            }
-        });
-
-        googleBtn.addEventListener('click', async () => {
-            message.className = '';
-            message.textContent = '';
-            googleBtn.disabled = true;
-            googleBtnText.innerHTML = 'Menghubungkan...';
-
-            try {
-                await setPersistence(auth, browserLocalPersistence);
-                const result = await signInWithPopup(auth, googleProvider);
-                const user = result.user;
-
-                const userData = await getUserData(user);
-
-                if (!userData) {
-                    await destroyCloudflareSession();
-                    await deleteUser(user).catch(async () => {
-                        await signOut(auth);
-                    });
-
-                    showMessage('Anda belum mempunyai akun, silahkan mendaftar dulu', 'error');
-                    setTimeout(() => {
-                        const targetAfterReg = getTargetRedirectUrl();
-                        window.location.assign(
-                            `https://account.sitenexs.com/register/?email=${encodeURIComponent(user.email)}&redirect=${encodeURIComponent(targetAfterReg)}`
-                        );
-                    }, 1200);
-                    return;
-                }
-
-                try {
-                    await handlePostAuthRedirect(user, true);
-                } catch (sessionErr) {
-                    await signOut(auth).catch(() => {});
-                    throw sessionErr;
-                }
-
-            } catch (error) {
-                console.error("Google Popup Error:", error);
-                googleBtn.disabled = false;
-                googleBtnText.textContent = 'Lanjutkan dengan Google';
-                const messages = {
-                    'auth/popup-closed-by-user': 'Login Google dibatalkan.',
-                    'auth/cancelled-popup-request': 'Permintaan login dibatalkan.',
-                    'auth/account-exists-with-different-credential': 'Akun sudah terdaftar dengan metode lain.',
-                    'auth/unauthorized-domain': 'Domain ini belum diizinkan di Firebase Console.'
-                };
-                showMessage(messages[error.code] || error.message || 'Gagal masuk dengan Google.', 'error');
-            }
-        });
-
-        document.getElementById('reset-password').addEventListener('click', async () => {
-            const rawIdentifier = loginIdentifierInput.value.trim();
-            if (!rawIdentifier) {
-                showMessage('Masukkan email atau nomor/username WA Anda terlebih dahulu untuk reset password.', 'error');
-                loginIdentifierInput.focus();
                 return;
             }
 
-            try {
-                const email = await resolveEmailFromIdentifier(rawIdentifier);
-                if (!email) {
-                    showMessage('Email atau username WA tidak terdaftar.', 'error');
-                    return;
-                }
-                await sendPasswordResetEmail(auth, email);
-                showMessage(`Tautan reset password telah dikirim ke ${email}.`, 'success');
-            } catch (error) {
-                const messages = {
-                    'auth/invalid-email': 'Masukkan alamat email yang valid.',
-                    'auth/user-not-found': 'Email tidak terdaftar.',
-                };
-                showMessage(messages[error.code] || 'Gagal mengirim tautan reset.', 'error');
+            const userCredential = await signInWithEmailAndPassword(
+                auth,
+                resolvedEmail,
+                document.getElementById('password').value
+            );
+
+            const user = userCredential.user;
+            const userData = await getUserData(user);
+
+            if (!userData) {
+                await destroyCloudflareSession();
+                await signOut(auth);
+                showMessage('Anda belum mempunyai akun, silahkan mendaftar dulu', 'error');
+                setTimeout(() => {
+                    const targetAfterReg = getTargetRedirectUrl();
+                    window.location.assign(
+                        `https://account.sitenexs.com/register/?email=${encodeURIComponent(user.email)}&redirect=${encodeURIComponent(targetAfterReg)}`
+                    );
+                }, 1200);
+                return;
             }
-        });
-    </script>
+
+            await handlePostAuthRedirect(user, rememberMe);
+
+        } catch (error) {
+            const messages = {
+                'auth/invalid-credential': 'Email / Username WA atau password salah.',
+                'auth/invalid-email': 'Format email atau akun tidak valid.',
+                'auth/too-many-requests': 'Terlalu banyak percobaan. Coba lagi nanti.',
+                'auth/network-request-failed': 'Koneksi bermasalah. Periksa internet Anda.'
+            };
+            showMessage(messages[error.code] || error.message || 'Terjadi kesalahan saat masuk.', 'error');
+
+            submitButton.disabled = false;
+            btnText.textContent = 'Masuk';
+        }
+    });
+
+    googleBtn.addEventListener('click', async () => {
+        message.className = '';
+        message.textContent = '';
+        googleBtn.disabled = true;
+        googleBtnText.innerHTML = 'Menghubungkan...';
+
+        try {
+            // Panggil signInWithPopup langsung tanpa await sebelumnya
+            const result = await signInWithPopup(auth, googleProvider);
+            const user = result.user;
+
+            // Pastikan data user ada di Firestore (buat baru jika belum ada)
+            await ensureGoogleUserDocument(user);
+
+            // Simpan sesi ke Cloudflare lalu redirect
+            try {
+                await handlePostAuthRedirect(user, true);
+            } catch (sessionErr) {
+                await signOut(auth).catch(() => {});
+                throw sessionErr;
+            }
+
+        } catch (error) {
+            console.error('Google Popup Error:', error);
+            googleBtn.disabled = false;
+            googleBtnText.textContent = 'Lanjutkan dengan Google';
+
+            const messages = {
+                'auth/popup-closed-by-user': 'Login Google dibatalkan.',
+                'auth/popup-blocked': 'Popup login diblokir oleh browser. Izinkan popup untuk situs ini.',
+                'auth/cancelled-popup-request': 'Permintaan login dibatalkan.',
+                'auth/account-exists-with-different-credential': 'Akun sudah terdaftar dengan metode lain.',
+                'auth/unauthorized-domain': 'Domain ini belum diizinkan di Firebase Console.',
+                'permission-denied': 'Akses ke database Firestore ditolak (periksa Firestore Rules).'
+            };
+            showMessage(messages[error.code] || error.message || 'Gagal masuk dengan Google.', 'error');
+        }
+    });
+
+    document.getElementById('reset-password').addEventListener('click', async () => {
+        const rawIdentifier = loginIdentifierInput.value.trim();
+        if (!rawIdentifier) {
+            showMessage('Masukkan email atau nomor/username WA Anda terlebih dahulu untuk reset password.', 'error');
+            loginIdentifierInput.focus();
+            return;
+        }
+
+        try {
+            const email = await resolveEmailFromIdentifier(rawIdentifier);
+            if (!email) {
+                showMessage('Email atau username WA tidak terdaftar.', 'error');
+                return;
+            }
+            await sendPasswordResetEmail(auth, email);
+            showMessage(`Tautan reset password telah dikirim ke ${email}.`, 'success');
+        } catch (error) {
+            const messages = {
+                'auth/invalid-email': 'Masukkan alamat email yang valid.',
+                'auth/user-not-found': 'Email tidak terdaftar.'
+            };
+            showMessage(messages[error.code] || 'Gagal mengirim tautan reset.', 'error');
+        }
+    });
+</script>
+
 </body>
 </html>
