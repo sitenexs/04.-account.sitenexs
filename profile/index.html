@@ -1120,7 +1120,10 @@
                 const list = [];
                 usersSnap.forEach(dSnap => {
                     const d = dSnap.data();
-                    const name = d.namaLengkap || (d.namaDepan ? `${d.namaDepan}${d.namaBelakang ? ' ' + d.namaBelakang : ''}` : '') || 'Pengguna';
+                    const hasNameFields = ('namaDepan' in d) || ('namaBelakang' in d);
+                    const name = (hasNameFields
+                        ? `${d.namaDepan || ''} ${d.namaBelakang || ''}`.trim()
+                        : (d.namaLengkap || '')) || 'Pengguna';
                     list.push({
                         uid: dSnap.id,
                         nama: name,
@@ -1810,9 +1813,12 @@
             if (unsubUserDoc) unsubUserDoc();
             unsubUserDoc = onSnapshot(doc(db, 'users', uid), (snap) => {
                 const data = snap.exists() ? snap.data() : {};
-                const depan = data.namaDepan || fallbackUser?.displayName?.split(' ')[0] || '';
-                const belakang = data.namaBelakang || fallbackUser?.displayName?.split(' ').slice(1).join(' ') || '';
-                const namaLengkap = data.namaLengkap || `${depan} ${belakang}`.trim() || fallbackUser?.displayName || 'Mitra Sitenexs';
+                const hasNameFields = ('namaDepan' in data) || ('namaBelakang' in data);
+                const depan = data.namaDepan || (hasNameFields ? '' : (fallbackUser?.displayName?.split(' ')[0] || ''));
+                const belakang = data.namaBelakang || (hasNameFields ? '' : (fallbackUser?.displayName?.split(' ').slice(1).join(' ') || ''));
+                const namaLengkap = hasNameFields
+                    ? `${depan} ${belakang}`.trim() || 'Mitra Sitenexs'
+                    : (data.namaLengkap || `${depan} ${belakang}`.trim() || fallbackUser?.displayName || 'Mitra Sitenexs');
                 const bioVal = String(data.bio || data.deskripsi || data.tentang || data.keterangan || '').trim();
                 const bisnisNama = (data.bisnis && typeof data.bisnis === 'object') ? (data.bisnis.nama || '') : (data.bisnisNama || '');
                 const bisnisLabel = bisnisNama || 'UMKM / Bisnis Mitra';
