@@ -235,15 +235,17 @@
         .profile-name { font-size: 1.22rem; font-weight: 700; color: var(--text-main); line-height: 1.28; letter-spacing: -0.01em; }
         .verified-badge { width: 16px; height: 16px; object-fit: contain; }
         .profile-email { font-size: 0.8rem; font-weight: 400; color: var(--text-soft); margin-bottom: 0.35rem; word-break: break-all; }
-        .profile-phone-public {
+        .profile-phone-public,
+        .profile-meta-public {
             font-size: 0.78rem;
             font-weight: 500;
             color: var(--text-muted);
-            margin-bottom: 0.45rem;
-            display: inline-flex;
+            margin-bottom: 0.4rem;
+            display: flex;
             align-items: center;
             gap: 0.38rem;
             flex-wrap: wrap;
+            word-break: break-word;
         }
         .profile-phone-public a { color: var(--text-main); font-weight: 600; }
         .profile-phone-public a:hover { color: var(--primary); text-decoration: underline; }
@@ -691,6 +693,24 @@
             </div>
 
             <div class="form-group" style="margin-top: 0.85rem; border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
+                <label class="form-label" for="inputAlamat">Alamat</label>
+                <input type="text" id="inputAlamat" class="form-control" maxlength="180" placeholder="Contoh: Kota Bengkulu / Kecamatan Sungai Serut">
+                <label class="public-phone-toggle" for="inputShowAddressPublic">
+                    <input type="checkbox" id="inputShowAddressPublic">
+                    <span>Tampilkan alamat di profil publik</span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="inputPendidikan">Pendidikan</label>
+                <input type="text" id="inputPendidikan" class="form-control" maxlength="160" placeholder="Contoh: S1 Manajemen / SMK Negeri 1">
+                <label class="public-phone-toggle" for="inputShowEducationPublic">
+                    <input type="checkbox" id="inputShowEducationPublic">
+                    <span>Tampilkan pendidikan di profil publik</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="margin-top: 0.85rem; border-top: 1px solid var(--border-subtle); padding-top: 0.85rem;">
                 <label class="form-label">Nomor Telepon / WhatsApp</label>
                 <div id="sidebarWaStatusArea" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; background: #f9fafb; padding: 0.5rem 0.7rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
                     <span id="sidebarWaNumberText" style="font-size: 0.76rem; font-weight: 600; color: var(--text-main);">Belum diisi</span>
@@ -762,7 +782,7 @@
                             <img id="profileAvatarImg" src="" alt="Avatar" class="profile-avatar" hidden>
                             <div id="avatarInitials" class="avatar-initials"><i class="fas fa-user" style="color: #6b7280;"></i></div>
                         </div>
-                        <button type="button" class="create-post-trigger-btn" id="uploadAvatarBtn" onclick="checkAuthAndOpenModal()" title="Buat Diskusi Baru">
+                        <button type="button" class="create-post-trigger-btn" id="uploadAvatarBtn" onclick="checkAuthAndOpenModal()" title="Buat Postingan">
                             <i class="fas fa-plus"></i>
                         </button>
                     </div>
@@ -771,9 +791,9 @@
                         <button type="button" class="btn btn-secondary" style="padding: 0.42rem 0.8rem; font-size: 0.75rem;" onclick="openSidebar()">
                             <i class="fas fa-pen-to-square"></i> Edit Profil
                         </button>
-                        <button type="button" class="btn btn-primary" style="padding: 0.42rem 0.8rem; font-size: 0.75rem;" onclick="checkAuthAndOpenModal()">
-                            <i class="fas fa-plus"></i> Diskusi Baru
-                        </button>
+                        <a href="https://sitenexs.com/community/create" class="btn btn-primary" style="padding: 0.42rem 0.8rem; font-size: 0.75rem;">
+                            <i class="fas fa-plus"></i> Buat Postingan
+                        </a>
                     </div>
                 </div>
 
@@ -785,6 +805,14 @@
                 <div id="profileHeaderPhonePublic" class="profile-phone-public" hidden>
                     <i class="fas fa-phone-alt" style="font-size: 0.7rem; color: var(--primary);"></i>
                     <a id="profileHeaderPhoneLink" href="#"></a>
+                </div>
+                <div id="profileHeaderAddressPublic" class="profile-meta-public" hidden>
+                    <i class="fas fa-location-dot" style="font-size: 0.72rem; color: var(--primary);"></i>
+                    <span id="profileHeaderAddressText"></span>
+                </div>
+                <div id="profileHeaderEducationPublic" class="profile-meta-public" hidden>
+                    <i class="fas fa-graduation-cap" style="font-size: 0.72rem; color: var(--primary);"></i>
+                    <span id="profileHeaderEducationText"></span>
                 </div>
                 <p id="profileBioText" class="profile-bio" hidden></p>
                 
@@ -837,7 +865,7 @@
         <div class="profile-card" id="panelPosts" hidden>
             <div class="card-title">
                 <span><i class="fas fa-comments text-primary"></i> Postingan Komunitas Saya</span>
-                <button type="button" class="mini-action-btn" onclick="checkAuthAndOpenModal()"><i class="fas fa-plus"></i> Buat Diskusi</button>
+                <a href="https://sitenexs.com/community/create" class="mini-action-btn"><i class="fas fa-plus"></i> Buat Postingan</a>
             </div>
             <div class="my-posts-list" id="myPostsContainer">
                 <div style="text-align:center; padding: 0.75rem; font-size:0.8rem; color:var(--text-muted);">Memuat...</div>
@@ -925,12 +953,12 @@
     <div class="modal-overlay" id="postModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Buat Diskusi Baru</h3>
+                <h3>Buat Postingan</h3>
                 <button type="button" class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
             </div>
             <form id="createPostForm">
                 <div class="form-group">
-                    <input type="text" id="postTitle" class="form-control" placeholder="Judul Diskusi (Opsional)" style="font-weight: 600;">
+                    <input type="text" id="postTitle" class="form-control" placeholder="Judul Postingan (Opsional)" style="font-weight: 600;">
                 </div>
                 <div class="form-group">
                     <textarea id="postContent" class="form-control" rows="4" placeholder="Jelaskan pertanyaan atau bagikan pemikiran Anda secara detail..." required></textarea>
@@ -976,6 +1004,7 @@
         const SESSION_CHECK_ENDPOINT = 'https://account.sitenexs.com/__session';
         const SESSION_LOGOUT_ENDPOINT = 'https://account.sitenexs.com/api/session/logout';
         const SIGN_IN_PAGE_URL = 'https://account.sitenexs.com/sign-in/';
+        const CREATE_POST_PAGE_URL = 'https://sitenexs.com/community/create';
         const BLOG_API_BASE = 'https://blog-sitenexs.sitenexs.workers.dev/api';
         const BLOG_ORIGIN = 'https://blog.sitenexs.com';
 
@@ -1038,6 +1067,10 @@
         const headerEmail = document.getElementById('profileHeaderEmail');
         const profileHeaderPhonePublic = document.getElementById('profileHeaderPhonePublic');
         const profileHeaderPhoneLink = document.getElementById('profileHeaderPhoneLink');
+        const profileHeaderAddressPublic = document.getElementById('profileHeaderAddressPublic');
+        const profileHeaderAddressText = document.getElementById('profileHeaderAddressText');
+        const profileHeaderEducationPublic = document.getElementById('profileHeaderEducationPublic');
+        const profileHeaderEducationText = document.getElementById('profileHeaderEducationText');
         const headerBio = document.getElementById('profileBioText');
         const headerBusiness = document.getElementById('profileHeaderBusiness');
         const profileBadgesContainer = document.getElementById('profileBadgesContainer');
@@ -1049,6 +1082,10 @@
         const inputBio = document.getElementById('inputBio');
         const bioCharCount = document.getElementById('bioCharCount');
         const bioMentionDropdown = document.getElementById('bioMentionDropdown');
+        const inputAlamat = document.getElementById('inputAlamat');
+        const inputShowAddressPublic = document.getElementById('inputShowAddressPublic');
+        const inputPendidikan = document.getElementById('inputPendidikan');
+        const inputShowEducationPublic = document.getElementById('inputShowEducationPublic');
         const inputShowPhonePublic = document.getElementById('inputShowPhonePublic');
         const publicPhoneToggleLabel = document.getElementById('publicPhoneToggleLabel');
         const myPostsContainer = document.getElementById('myPostsContainer');
@@ -1104,6 +1141,28 @@
             } else {
                 headerBio.textContent = '';
                 headerBio.hidden = true;
+            }
+        }
+
+        function updateAddressAndEducationUI(addressText, showAddressPublic, educationText, showEducationPublic) {
+            const cleanAddress = String(addressText || '').trim();
+            const isAddrPublic = Boolean(showAddressPublic);
+            if (cleanAddress && isAddrPublic) {
+                profileHeaderAddressText.textContent = cleanAddress;
+                profileHeaderAddressPublic.hidden = false;
+            } else {
+                profileHeaderAddressText.textContent = '';
+                profileHeaderAddressPublic.hidden = true;
+            }
+
+            const cleanEducation = String(educationText || '').trim();
+            const isEduPublic = Boolean(showEducationPublic);
+            if (cleanEducation && isEduPublic) {
+                profileHeaderEducationText.textContent = cleanEducation;
+                profileHeaderEducationPublic.hidden = false;
+            } else {
+                profileHeaderEducationText.textContent = '';
+                profileHeaderEducationPublic.hidden = true;
             }
         }
 
@@ -1174,6 +1233,44 @@
             inputBio.setSelectionRange(before.length, before.length);
             updateBioCounter();
         };
+
+        inputShowAddressPublic.addEventListener('change', async () => {
+            if (!currentUid) return;
+            const checked = Boolean(inputShowAddressPublic.checked);
+            const addressVal = (inputAlamat.value || '').trim().slice(0, inputAlamat.maxLength || 180);
+            try {
+                await setDoc(doc(db, 'users', currentUid), {
+                    alamat: addressVal,
+                    showAddressPublic: checked,
+                    tampilkanAlamatPublik: checked,
+                    updatedAt: new Date()
+                }, { merge: true });
+                updateAddressAndEducationUI(addressVal, checked, inputPendidikan.value, inputShowEducationPublic.checked);
+                window.showToast(checked ? 'Alamat kini ditampilkan di profil publik.' : 'Alamat disembunyikan dari profil publik.');
+            } catch (_) {
+                inputShowAddressPublic.checked = !checked;
+                window.showToast('Gagal memperbarui pengaturan visibilitas alamat.', 'error');
+            }
+        });
+
+        inputShowEducationPublic.addEventListener('change', async () => {
+            if (!currentUid) return;
+            const checked = Boolean(inputShowEducationPublic.checked);
+            const educationVal = (inputPendidikan.value || '').trim().slice(0, inputPendidikan.maxLength || 160);
+            try {
+                await setDoc(doc(db, 'users', currentUid), {
+                    pendidikan: educationVal,
+                    showEducationPublic: checked,
+                    tampilkanPendidikanPublik: checked,
+                    updatedAt: new Date()
+                }, { merge: true });
+                updateAddressAndEducationUI(inputAlamat.value, inputShowAddressPublic.checked, educationVal, checked);
+                window.showToast(checked ? 'Pendidikan kini ditampilkan di profil publik.' : 'Pendidikan disembunyikan dari profil publik.');
+            } catch (_) {
+                inputShowEducationPublic.checked = !checked;
+                window.showToast('Gagal memperbarui pengaturan visibilitas pendidikan.', 'error');
+            }
+        });
 
         inputShowPhonePublic.addEventListener('change', async () => {
             if (!currentUid || !currentWaVerified) return;
@@ -1613,7 +1710,9 @@
             document.getElementById('sidebarOverlay').classList.remove('active');
             document.getElementById('sidebarDrawer').classList.remove('active');
         };
-        window.checkAuthAndOpenModal = function() { modal.classList.add('active'); document.body.style.overflow = 'hidden'; };
+        window.checkAuthAndOpenModal = function() {
+            window.location.href = CREATE_POST_PAGE_URL;
+        };
         window.closeModal = function() { modal.classList.remove('active'); document.body.style.overflow = ''; removeImage(); };
         window.previewImage = function(ev) {
             const f = ev.target.files[0];
@@ -1678,6 +1777,10 @@
             const depan = inputNamaDepan.value.trim(), belakang = inputNamaBelakang.value.trim();
             const fullName = `${depan} ${belakang}`.trim();
             const bioVal = (inputBio.value || '').trim().slice(0, inputBio.maxLength || 240);
+            const addressVal = (inputAlamat.value || '').trim().slice(0, inputAlamat.maxLength || 180);
+            const showAddress = Boolean(inputShowAddressPublic.checked);
+            const educationVal = (inputPendidikan.value || '').trim().slice(0, inputPendidikan.maxLength || 160);
+            const showEducation = Boolean(inputShowEducationPublic.checked);
             const showPhone = currentWaVerified && Boolean(inputShowPhonePublic.checked);
             try {
                 await setDoc(doc(db, 'users', currentUid), {
@@ -1685,6 +1788,12 @@
                     namaBelakang: belakang,
                     namaLengkap: fullName,
                     bio: bioVal,
+                    alamat: addressVal,
+                    showAddressPublic: showAddress,
+                    tampilkanAlamatPublik: showAddress,
+                    pendidikan: educationVal,
+                    showEducationPublic: showEducation,
+                    tampilkanPendidikanPublik: showEducation,
                     showPhonePublic: showPhone,
                     tampilkanTeleponPublik: showPhone,
                     updatedAt: new Date()
@@ -1692,14 +1801,19 @@
                 if (currentUser) await updateProfile(currentUser, { displayName: fullName }).catch(() => {});
                 headerName.innerText = fullName;
                 renderProfileBio(bioVal);
+                updateAddressAndEducationUI(addressVal, showAddress, educationVal, showEducation);
                 updateWaVerificationUI(currentWaVerified, currentSavedPhone, showPhone);
                 if (currentUserData) {
                     currentUserData.nama = fullName;
                     currentUserData.bio = bioVal;
+                    currentUserData.alamat = addressVal;
+                    currentUserData.showAddressPublic = showAddress;
+                    currentUserData.pendidikan = educationVal;
+                    currentUserData.showEducationPublic = showEducation;
                     syncProfileToBlogServer(currentUserData);
                 }
                 closeSidebar();
-                window.showToast('Profil & bio berhasil diperbarui!');
+                window.showToast('Profil berhasil diperbarui!');
             } catch (err) {
                 window.showToast('Gagal menyimpan perubahan profil.', 'error');
             } finally {
@@ -1745,7 +1859,7 @@
                     isPrivate: false, commentsDisabled: false, hideStats: false, createdAt: serverTimestamp()
                 });
                 form.reset(); removeImage(); closeModal();
-                window.showToast('Diskusi baru berhasil diposting!');
+                window.showToast('Postingan baru berhasil diposting!');
             } finally {
                 submitBtn.disabled = false;
             }
@@ -1820,6 +1934,10 @@
                     ? `${depan} ${belakang}`.trim() || 'Mitra Sitenexs'
                     : (data.namaLengkap || `${depan} ${belakang}`.trim() || fallbackUser?.displayName || 'Mitra Sitenexs');
                 const bioVal = String(data.bio || data.deskripsi || data.tentang || data.keterangan || '').trim();
+                const addressVal = String(data.alamat || data.address || '').trim();
+                const showAddressPublic = Boolean(data.showAddressPublic || data.tampilkanAlamatPublik || data.isAddressPublic || data.alamatPublik);
+                const educationVal = String(data.pendidikan || data.education || '').trim();
+                const showEducationPublic = Boolean(data.showEducationPublic || data.tampilkanPendidikanPublik || data.isEducationPublic || data.pendidikanPublik);
                 const bisnisNama = (data.bisnis && typeof data.bisnis === 'object') ? (data.bisnis.nama || '') : (data.bisnisNama || '');
                 const bisnisLabel = bisnisNama || 'UMKM / Bisnis Mitra';
                 const pkgRaw = String(data.paketLangganan || data.paket || 'Basic').replace(/^(paket\s*)+/i, '').trim() || 'Basic';
@@ -1840,9 +1958,19 @@
                     inputBio.value = bioVal;
                     updateBioCounter();
                 }
+                if (document.activeElement !== inputAlamat) {
+                    inputAlamat.value = addressVal;
+                }
+                inputShowAddressPublic.checked = showAddressPublic;
+                if (document.activeElement !== inputPendidikan) {
+                    inputPendidikan.value = educationVal;
+                }
+                inputShowEducationPublic.checked = showEducationPublic;
+
                 headerName.innerText = namaLengkap;
                 headerEmail.innerText = data.email || fallbackUser?.email || '';
                 renderProfileBio(bioVal);
+                updateAddressAndEducationUI(addressVal, showAddressPublic, educationVal, showEducationPublic);
                 headerBusiness.innerHTML = `<i class="fas fa-store"></i> ${escapeHtml(bisnisLabel)}`;
                 applyPackageTheme(pkgRaw);
                 updateWaVerificationUI(isWaVerified, data.noTelepon || (data.noWa ? `+${data.noWa}` : ''), showPhonePublic);
@@ -1854,6 +1982,10 @@
                     uid,
                     nama: namaLengkap,
                     bio: bioVal,
+                    alamat: addressVal,
+                    showAddressPublic,
+                    pendidikan: educationVal,
+                    showEducationPublic,
                     bisnisNama,
                     isVerified,
                     isPro,
@@ -2046,9 +2178,9 @@
         };
 
         window.deletePost = async function(postId) {
-            if (!confirm('Hapus diskusi ini?')) return;
+            if (!confirm('Hapus postingan ini?')) return;
             await deleteDoc(doc(db, 'forum_posts', postId));
-            window.showToast('Diskusi dihapus.');
+            window.showToast('Postingan dihapus.');
         };
 
         function expireCookie(name) {
