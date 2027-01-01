@@ -1900,8 +1900,9 @@
             refreshNameBioSaveButton();
         };
 
-        function applyAvatarWithGoogleFallback(uid, googleUrl) {
-            const customUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`;
+        function applyAvatarWithGoogleFallback(uid, googleUrl, bustCache = false) {
+            const baseAvUrl = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo`;
+            const customUrl = bustCache ? `${baseAvUrl}?t=${Date.now()}` : baseAvUrl;
             const fallbackGoogle = String(googleUrl || '').trim();
 
             sidebarAvatarPreview.onerror = () => {
@@ -2029,8 +2030,8 @@
             if (!Array.isArray(allPosts)) return;
             const myName = (currentUserData?.nama || headerName.innerText || '').trim().toLowerCase();
             const mine = allPosts.filter(p => {
-                const pUid = p.authorUid || p.author_uid || '';
-                if (pUid && pUid === currentUid) return true;
+                const pUid = String(p.authorUid || p.author_uid || '').trim();
+                if (pUid && pUid === String(currentUid || '').trim()) return true;
                 return myName && String(p.author || '').trim().toLowerCase() === myName;
             }).sort((a, b) => Number(b.id) - Number(a.id));
 
@@ -2054,8 +2055,10 @@
                     .map(tag => `<span class="article-item-cat">${escapeHtml(tag)}</span>`)
                     .join('');
                 const likesNum = Number(art.likes) || 0;
-                const commentsNum = Array.isArray(art.comments) ? art.comments.length : 0;
-                const excerptText = cleanArticleExcerpt(art);
+                const commentsNum = typeof art.commentsCount === 'number'
+                    ? art.commentsCount
+                    : (Array.isArray(art.comments) ? art.comments.length : 0);
+                const excerptText = art.summary || cleanArticleExcerpt(art);
                 const artBusiness = art.businessName || art.business_name || businessDisplay;
 
                 return `
@@ -2102,19 +2105,19 @@
             if (articleFetchInFlight && !forceRefresh) return;
             articleFetchInFlight = true;
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 5000);
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
 
             try {
-                const res = await fetch(`${BLOG_API_BASE}/posts`, {
+                const res = await fetch(`${BLOG_API_BASE}/posts?mode=summary&authorUid=${encodeURIComponent(currentUid)}`, {
                     headers: { 'Accept': 'application/json' },
                     cache: 'no-store',
                     signal: controller.signal
                 });
                 if (!res.ok) return;
                 const data = await res.json();
-                const allPosts = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
-                writeSessionCache(ARTICLES_CACHE_KEY, allPosts);
-                renderUserArticlesList(allPosts);
+                const myPosts = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
+                writeSessionCache(ARTICLES_CACHE_KEY, myPosts);
+                renderUserArticlesList(myPosts);
             } catch (err) {
                 if (err?.name !== 'AbortError') {
                     console.error('Gagal memuat artikel user:', err);
@@ -2125,16 +2128,36 @@
             }
         }
 
-        window.openEditArticleModal = function(articleId) {
+        window.openEditArticleModal = async function(articleId) {
             const art = myArticlesCache.find(item => String(item.id) === String(articleId));
             if (!art) return;
             document.getElementById('editArticleId').value = String(art.id);
             document.getElementById('editArticleTitle').value = art.title || '';
             document.getElementById('editArticleCategory').value = art.category || '#Berita';
-            document.getElementById('editArticleExcerpt').value = art.excerpt || '';
-            document.getElementById('editArticleContent').value = art.content || '';
+            document.getElementById('editArticleExcerpt').value = art.excerpt || art.summary || '';
+            document.getElementById('editArticleContent').value = art.content || 'Memuat isi artikel...';
             document.getElementById('editArticleModal').classList.add('active');
             document.body.style.overflow = 'hidden';
+
+            if (!art.content) {
+                try {
+                    const res = await fetch(`${BLOG_API_BASE}/posts?authorUid=${encodeURIComponent(currentUid)}`, {
+                        headers: { 'Accept': 'application/json' },
+                        cache: 'no-store'
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const fullList = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
+                        const fullArt = fullList.find(item => String(item.id) === String(articleId));
+                        if (fullArt) {
+                            document.getElementById('editArticleExcerpt').value = fullArt.excerpt || '';
+                            document.getElementById('editArticleContent').value = fullArt.content || '';
+                        }
+                    }
+                } catch (_) {
+                    document.getElementById('editArticleContent').value = '';
+                }
+            }
         };
 
         window.closeEditArticleModal = function() {
@@ -2398,11 +2421,11 @@
                 method: 'POST', headers: { apikey: supabasePublishableKey, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: blob
             });
             const url = `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${path}?t=${Date.now()}`;
-            applyAvatarWithGoogleFallback(currentUid, googlePhotoUrl);
+            applyAvatarWithGoogleFallback(currentUid, googlePhotoUrl, true);
             if (currentUserData) currentUserData.avatar = url;
             await setNavbarUserProfile(currentUid);
             cropDialog.close(); closeSidebar(); window.showToast('Foto profil otomatis disimpan!');
-            loadAndSyncUserArticles();
+            loadAndSyncUserArticles(true);
         });
 
         window.uploadBusinessLogo = async function(event) {
@@ -2501,7 +2524,7 @@
                 setDoc(doc(db, 'users', uid), { googlePhotoUrl: fallbackUser.photoURL }, { merge: true }).catch(() => {});
             }
 
-            applyAvatarWithGoogleFallback(uid, googlePhotoUrl);
+            applyAvatarWithGoogleFallback(uid, googlePhotoUrl, false);
             fetchAllUsersForMention();
             subscribeUserPostsRealtime(uid);
             loadAndSyncUserArticles();
@@ -2544,7 +2567,7 @@
                 const resolvedGooglePhoto = data.googlePhotoUrl || fallbackUser?.photoURL || googlePhotoUrl || '';
                 if (resolvedGooglePhoto !== googlePhotoUrl) {
                     googlePhotoUrl = resolvedGooglePhoto;
-                    applyAvatarWithGoogleFallback(uid, googlePhotoUrl);
+                    applyAvatarWithGoogleFallback(uid, googlePhotoUrl, false);
                 }
 
                 savedNameSnapshot = { depan: depan.trim(), belakang: belakang.trim() };
@@ -2589,7 +2612,7 @@
                     bisnisNama,
                     isVerified,
                     isPro,
-                    avatar: `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo?t=${Date.now()}`,
+                    avatar: `${supabaseUrl}/storage/v1/object/public/${avatarBucket}/${encodeURIComponent(uid)}/profile-photo`,
                     fallbackAvatar: googlePhotoUrl || defaultPersonAvatar
                 };
 
@@ -2601,7 +2624,7 @@
                     window.showToast('Status lencana profil diperbarui secara realtime.');
                 }
 
-                const logoUrl = `${supabaseUrl}/storage/v1/object/public/${logoBucket}/${encodeURIComponent(uid)}/business-logo?t=${Date.now()}`;
+                const logoUrl = `${supabaseUrl}/storage/v1/object/public/${logoBucket}/${encodeURIComponent(uid)}/business-logo`;
                 logoPreviewImg.src = logoUrl;
                 logoPreviewImg.onerror = () => { logoPreviewImg.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(bisnisLabel)}&background=e5e7eb&color=4b5563`; };
             });
@@ -2856,82 +2879,74 @@
         }
 
         window.handleSwitchAccount = async function() {
-            try {
-                if (unsubUserDoc) unsubUserDoc();
-                if (unsubPostsDoc) unsubPostsDoc();
-                if (unsubscribeChatsNotify) unsubscribeChatsNotify();
-                if (articlePollTimer) clearInterval(articlePollTimer);
-                if (cleanupIncomingRedirect) cleanupIncomingRedirect();
-                if (cleanupOngoingBanner) cleanupOngoingBanner();
-            } catch (e) {}
-
+            closeSidebar();
             await deleteCloudflareSession();
-            try { await signOut(auth); } catch (e) {}
+            try { await signOut(auth); } catch (_) {}
             redirectToSignIn(true);
         };
 
         window.handleLogout = async function() {
-            if (!confirm('Keluar dari akun Sitenexs di semua layanan?')) return;
-
-            try {
-                if (unsubUserDoc) unsubUserDoc();
-                if (unsubPostsDoc) unsubPostsDoc();
-                if (unsubscribeChatsNotify) unsubscribeChatsNotify();
-                if (articlePollTimer) clearInterval(articlePollTimer);
-                if (cleanupIncomingRedirect) cleanupIncomingRedirect();
-                if (cleanupOngoingBanner) cleanupOngoingBanner();
-            } catch (e) {}
-
+            closeSidebar();
             await deleteCloudflareSession();
-
-            try {
-                await signOut(auth);
-            } catch (e) {}
-
-            purgeAllAuthStorage();
-            window.location.replace('https://sitenexs.com/?logout=true&t=' + Date.now());
+            try { await signOut(auth); } catch (_) {}
+            redirectToSignIn(false);
         };
 
-        async function initProfileWithCloudflareSession() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('logout') === 'true') {
-                await deleteCloudflareSession();
-                purgeAllAuthStorage();
-                await signOut(auth).catch(() => {});
-                window.location.replace('https://account.sitenexs.com/sign-in/?logout=true');
-                return;
-            }
+        function readUidFromUrlOrStorage() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const fromQuery = params.get('uid') || params.get('session_uid') || params.get('auth_uid');
+                if (fromQuery) return fromQuery.trim();
+            } catch (_) {}
 
-            const cfSessionUser = await readCloudflareSession();
-            if (!cfSessionUser || !cfSessionUser.uid) {
-                await signOut(auth).catch(() => {});
-                redirectToSignIn(false);
-                return;
-            }
+            try {
+                const fromStorage = localStorage.getItem('sitenexs_uid');
+                if (fromStorage) return fromStorage.trim();
+            } catch (_) {}
 
-            const cfUid = String(cfSessionUser.uid);
-            const fallbackProfile = {
-                uid: cfUid,
-                email: cfSessionUser.email || '',
-                displayName: 'Mitra Sitenexs'
-            };
-
-            subscribeUserProfileRealtime(cfUid, fallbackProfile);
-
-            onAuthStateChanged(auth, async (fbUser) => {
-                if (fbUser) {
-                    if (fbUser.uid !== cfUid) {
-                        await deleteCloudflareSession();
-                        await signOut(auth).catch(() => {});
-                        redirectToSignIn(false);
-                        return;
-                    }
-                    subscribeUserProfileRealtime(cfUid, fbUser);
-                }
-            });
+            return '';
         }
 
-        initProfileWithCloudflareSession();
+        async function bootstrapSession() {
+            const urlUid = readUidFromUrlOrStorage();
+            if (urlUid) {
+                subscribeUserProfileRealtime(urlUid, null);
+            }
+
+            const cfUser = await readCloudflareSession();
+            if (cfUser && cfUser.uid) {
+                subscribeUserProfileRealtime(String(cfUser.uid), cfUser);
+                return;
+            }
+
+            if (auth.currentUser) {
+                subscribeUserProfileRealtime(auth.currentUser.uid, auth.currentUser);
+                return;
+            }
+
+            if (!urlUid) {
+                redirectToSignIn(false);
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                subscribeUserProfileRealtime(user.uid, user);
+                return;
+            }
+
+            const cfUser = await readCloudflareSession();
+            if (cfUser && cfUser.uid) {
+                subscribeUserProfileRealtime(String(cfUser.uid), cfUser);
+                return;
+            }
+
+            if (!readUidFromUrlOrStorage()) {
+                redirectToSignIn(false);
+            }
+        });
+
+        bootstrapSession();
     </script>
 </body>
 </html>
